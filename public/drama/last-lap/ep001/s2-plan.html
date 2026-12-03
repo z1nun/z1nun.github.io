@@ -1,0 +1,1190 @@
+<!doctype html><html lang="ko" class="locked"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="/drama/gate.css"><script src="/drama/gate.js"></script>
+<title>마지막 랩 EP001 · S2 노드 생성 계획</title>
+<style>
+:root{--bg:#0e1420;--panel:#161e2e;--line:#27324a;--ink:#e7ecf5;--mute:#93a0b8;--acc:#4f8cff;--ok:#3fb98a;--minor:#e0b04a;--bad:#ef6a6a;--new:#b58cff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.7 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;word-break:keep-all}
+.wrap{max-width:1120px;margin:0 auto;padding:32px 22px 120px}
+h1{font-size:30px;margin:0 0 4px;letter-spacing:-.01em}h2{font-size:20px;margin:44px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.sub{color:var(--mute);margin:0 0 22px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}.stat b{display:block;font-size:24px;font-variant-numeric:tabular-nums}.stat span{color:var(--mute);font-size:13px}
+.note{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:10px;padding:14px 18px;margin:14px 0}
+.note.warn{border-left-color:var(--bad)}.note h4{margin:0 0 6px;font-size:15px}.note ul{margin:6px 0 0;padding-left:20px}.note li{margin:3px 0}
+table.spec{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.spec th,table.spec td{padding:9px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}table.spec th{width:190px;color:var(--mute);font-weight:500}table.spec tr:last-child th,table.spec tr:last-child td{border-bottom:0}
+code{font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace;background:#0b101a;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:#b9c7e3}
+pre{font:13px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;background:#0b101a;border:1px solid var(--line);border-radius:10px;padding:14px 16px;white-space:pre-wrap;margin:10px 0 0;color:#cfd9ee}
+.filters{position:sticky;top:0;z-index:5;background:rgba(14,20,32,.94);backdrop-filter:blur(8px);padding:10px 0;margin:0 0 14px;display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.filters button{font:inherit;font-size:13.5px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.shot{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin:0 0 16px;overflow:hidden}
+.shot header{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.shot .no{font:600 12px ui-monospace,monospace;color:var(--mute)}.shot h3{margin:0;font-size:17px}.shot .dur{font-weight:600;color:var(--acc);font-variant-numeric:tabular-nums}
+.badge{font-size:12px;border-radius:999px;padding:2px 10px;border:1px solid}.badge.ok{color:var(--ok);border-color:var(--ok)}.badge.minor{color:var(--minor);border-color:var(--minor)}.badge.bad{color:var(--bad);border-color:var(--bad)}.badge.new{color:var(--new);border-color:var(--new)}.badge.multi,.badge.takes{color:var(--mute);border-color:var(--line)}
+.body{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:18px;padding:16px}
+figure{margin:0}figure img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block;background:#0b101a}
+.noimg{aspect-ratio:16/9;border:1px dashed var(--new);border-radius:10px;display:grid;place-content:center;text-align:center;color:var(--new)}
+figcaption{font-size:13.5px;color:var(--mute);margin-top:8px}figcaption b{color:var(--ink);font-weight:600;margin-right:6px}
+.issue{margin:6px 0 0;color:#f3b0b0}.issue b{color:var(--bad);margin-right:6px}
+.expect{margin:0 0 10px;font-size:16px}
+.speech{background:#0b101a;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 12px}.speech .who{display:block;font-size:12.5px;color:var(--acc)}.speech q{display:block;font-size:17px;quotes:"“" "”"}.speech .calc{font-size:12.5px;color:var(--mute)}.speech.none{color:var(--mute);font-size:13.5px}
+.info table{width:100%;border-collapse:collapse;font-size:14px}.info th{width:118px;color:var(--mute);font-weight:500;text-align:left;vertical-align:top;padding:5px 8px 5px 0}.info td{padding:5px 0}
+details{margin-top:10px}summary{cursor:pointer;color:var(--acc);font-size:14px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--mute);font-size:13.5px;margin:8px 0 0}
+@media(max-width:820px){.body{grid-template-columns:1fr}table.spec th{width:120px}}
+.crumb{font-size:14px;color:var(--mute);margin:0 0 14px}.crumb a{color:var(--acc);text-decoration:none}.crumb a:hover{text-decoration:underline}
+</style></head><body><div class="wrap">
+<nav class="crumb" aria-label="위치"><a href="/drama/">드라마 제작 문서</a> › <a href="/drama/#last-lap">마지막 랩</a> › EP001 › S2</nav>
+<h1>S2 · 시뮬레이터실 첫 만남 — 노드 생성 계획</h1>
+<p class="sub">《마지막 랩》 EP001 · 캔버스 EP001-S2 · 2026-12-03 작성 · 노드 40쌍 생성 완료(샷 51 제외, 영상 생성 전). 캔버스의 노드와 같은 내용입니다.</p>
+<div class="stats">
+<div class="stat"><b>41</b><span>영상 노드(샷)</span></div><div class="stat"><b>227초</b><span>합계 길이 (약 3분 47초)</span></div>
+<div class="stat"><b>약 4,540 cr</b><span>480p 1테이크 기준 (20cr/초)</span></div><div class="stat"><b>22</b><span>말이 있는 샷</span></div>
+<div class="stat"><b>5</b><span>멀티앵글 샷</span></div><div class="stat"><b>17</b><span>시작 이미지를 고쳐야 하는 샷</span></div></div>
+
+<div class="note warn"><h4>영상을 돌리기 전에 남은 일</h4><ul>
+<li><b>시작 이미지 14장이 불량입니다</b> (샷 22A, 24, 25A, 26, 27, 32, 35, 36, 37, 42, 43, 44, 50, 53). 리그 시트가 비어 있거나, 다른 사람 얼굴이거나, 글자·로고가 또렷합니다. 노드에는 지금 이미지가 그대로 연결돼 있습니다. 웹에서 같은 이미지 노드를 다시 뽑으면 연결은 유지됩니다.</li>
+<li><b>샷 51은 노드가 없습니다.</b> “선우가 돌아보며 머쓱하게 씩 웃는다”의 시작 이미지가 없어서 만들지 못했습니다. 이미지가 생기면 추가합니다.</li>
+<li><b>선우 목소리.</b> 샷 26을 먼저 뽑아 채택한 테이크의 목소리를 나머지 선우 대사 8샷(24·34·36·38a·38b·40·45·46)에 연결하고, 그때 “참조 오디오는 음색만…” 줄을 넣습니다.</li>
+<li><b>장갑이 샷마다 다릅니다.</b> 샷 48은 흰 장갑, 샷 19·38·46은 맨손입니다.</li>
+<li><b>캔버스 탭은 닫았다가 새로 엽니다.</b> 열려 있던 탭이 저장하면 MCP로 만든 내용을 덮어씁니다. 노드는 한 줄로 놓여 있어 정리는 웹에서 합니다.</li></ul></div>
+
+<h2>공통 설정 — 모든 노드에 똑같이</h2>
+<table class="spec">
+<tr><th>노드 종류</th><td>디렉터 스튜디오 + 영상 노드 한 쌍. <code>run:false</code>로 만들기만 하고 생성은 웹에서 직접 누르십니다(크레딧 0).</td></tr>
+<tr><th>영상 모델</th><td>Seedance 2.5 <code>star-video2.5</code> · 참조 방식 · 소리 켬 · 480p · 16:9</td></tr>
+<tr><th>장르 · 색감</th><td><code>short_drama</code> · <code>midnight_cyan</code> (어두운 방, 푸른 모니터 빛) — 씬 전체 동일</td></tr>
+<tr><th>카메라 · 렌즈</th><td>ARRI Alexa 35 <code>arri_alexa_35</code> · Cooke S4 <code>cooke_s4</code> — 씬 전체 동일</td></tr>
+<tr><th>리듬</th><td>기본은 한 테이크 <code>one_shot</code>. 멀티앵글 샷만 <code>multi_shot_size</code></td></tr>
+<tr><th>카메라 무브먼트</th><td>샷마다 1개. 디렉터 스튜디오 프리셋과 프롬프트의 「카메라:」 줄이 같은 것을 가리킵니다. 쓰는 프리셋 8종은 Newtake 목록에서 확인했습니다.</td></tr>
+<tr><th>참조 이미지</th><td>시작 이미지 + 화면에 걸리는 인물 전원의 턴어라운드(얼굴이 보이면 표정 시트까지). 헬멧이 나오는 샷 19·42·43·45에는 헬멧 소품도 연결</td></tr>
+<tr><th>목소리</th><td>도하: 내레이션 참조 오디오를 도하가 말하는 모든 샷에 연결.<br>선우: 샷 26을 참조 없이 먼저 뽑고, 그 목소리를 나머지 선우 대사 8샷에 연결(정하신 방식).</td></tr>
+<tr><th>노드 이름</th><td>영상 노드에 <code>V S2-01 · 샷 18</code> 식으로 순서 번호 + 샷 번호. 디렉터 스튜디오 노드는 MCP로 이름을 바꿀 수 없어 “Director Studio” 그대로입니다. 그룹 “S2 · 디렉터 스튜디오”로 묶여 있습니다.</td></tr>
+</table>
+
+<h2>프롬프트를 짜는 방식</h2>
+<div class="note"><h4>형태는 모든 샷이 같습니다 (<code>production/video-prompt.md</code>)</h4>
+<pre>참조 머리말            ← 어느 이미지가 첫 프레임이고 누구의 참조인지
+상황 2~3문장           ← 누가 어디서 무슨 일을 겪고 어떤 분위기인지만
+카메라: 무브먼트 · 샷 크기 · 앵글 — 평문 한 마디
+전환: …                ← 씬의 마지막 샷에만
+대사 또는 내레이션     ← 대본 문장 그대로
+참조 오디오는 음색만 … ← 목소리 참조를 건 샷에만
+음악 없음(No music, no score): …
+사운드: …              ← 씬 안에서는 같은 문구</pre>
+<ul>
+<li><b>동작과 표정을 하나하나 지시하지 않습니다.</b> “여유 있는 미소”, “담담한 말투”처럼 감정만 주고 연기는 모델에 맡깁니다.</li>
+<li><b>뜸이 연기인 샷(36·45)</b>은 “바로 말한다” 대신 머뭇거림을 상황 문장에 적고 1초를 더했습니다.</li>
+<li><b>한 문장은 한 샷에 통째로.</b> 길이는 <code>음절 수 ÷ 3 + 1초</code>를 올림한 값입니다. 말이 실린 샷에는 “샷이 시작되면 바로 말한다”를 넣습니다.</li>
+<li><b>10초 안팎의 긴 대사 5샷은 멀티앵글</b>로, 한 클립 안에서 앵글을 세 번 바꿉니다(Seedance 2.5에서 아직 시험하지 않은 방식).</li>
+<li><b>한 클립에 한 사람만 말합니다.</b> 주고받는 대사는 화자별로 샷을 나눴습니다. 듣는 사람이 화면에 있으면 “말하지 않는다”를 적었습니다.</li>
+<li><b>고유명사를 쓰지 않습니다.</b> 이름과 팀 이름 대신 “레이싱 드라이버”, “신입 엔지니어”로 적습니다. 숫자는 “구번”, “삼 미터”처럼 발음대로 적습니다.</li>
+<li><b>소리는 두 가지 문구만 씁니다.</b> 시뮬레이터가 돌 때(공조음 + 엔진음)와 멈췄을 때(공조음만). 배경음악은 영상에서 만들지 않습니다.</li>
+</ul></div>
+
+<h2>샷별 계획 — 41샷</h2>
+<div class="legend"><span>왼쪽 그림은 캔버스에 지금 있는 시작 이미지입니다(눌러서 원본 보기).</span><span>영상은 이 화면에서 출발합니다.</span></div>
+<div class="filters" role="group" aria-label="샷 걸러 보기">
+<button data-f="all" aria-pressed="true">전체 41</button><button data-f="bad" aria-pressed="false">이미지 불량 17</button><button data-f="minor" aria-pressed="false">이미지 경미 9</button><button data-f="talk" aria-pressed="false">말 있는 샷 22</button><button data-f="multi" aria-pressed="false">멀티앵글 5</button><button data-f="takes" aria-pressed="false">여러 테이크</button></div>
+<article class="shot ok mute" id="s18">
+<header><span class="no">V S2-01</span><h3>샷 18</h3><span class="dur">6초</span><span class="badge ok">이미지 정상</span></header>
+<div class="body">
+<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058409947_f5a0fe51ef214b64ba3add4c94bf7b44.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058409947_f5a0fe51ef214b64ba3add4c94bf7b44.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 18 시작 이미지"></a><figcaption><b>지금 이미지</b> 우측 리그에 앉은 드라이버의 뒷모습, 좌측 데스크의 엔지니어 뒷모습. 전경에 흐린 책상.</figcaption></figure>
+<div class="info">
+<p class="expect">씬을 여는 와이드. 두 사람이 한 방에 있지만 떨어져 있다는 것을 보여 준다.</p>
+<div class="speech none">말 없음 · 현장음만</div>
+<table>
+<tr><th>카메라 무브먼트</th><td>달리 인 (Dolly In) <code>dolly_in</code></td></tr>
+<tr><th>리듬</th><td>한 테이크 <code>one_shot</code></td></tr>
+<tr><th>테이크</th><td>1테이크</td></tr>
+<tr><th>참조</th><td>시작 이미지(샷 18) · 선우 턴어라운드 · 도하 턴어라운드</td></tr>
+</table>
+<details><summary>영상 프롬프트 전문</summary><pre>{{Image 1}}은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+{{Image 2}}은 레이싱 드라이버의 참조(턴어라운드)다.
+{{Image 3}}은 신입 엔지니어의 참조(턴어라운드)다.
+인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
+
+늦은 오후, 모니터 불빛만 켜진 어두운 시뮬레이터실. 방금 경기를 끝낸 레이싱 드라이버가 쉬지도 않고 리그에 앉아 가상 트랙을 달리고 있고, 한쪽 데스크에서는 첫 출근한 신입 엔지니어가 혼자 데이터를 정리하고 있다. 서로를 아직 의식하지 않는 조용한 방이다.
+
+카메라: 달리 인(Dolly In) · 롱 샷(LS) · 리어 샷(Rear Shot) — 방 안쪽의 리그를 향해 아주 느리게 다가간다.
+
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음뿐이다.
+사운드: 조용한 실내의 낮은 공조음, 시뮬레이터 스피커에서 나는 엔진음. 함성·군중 소리·박수 없음, 화면에 없는 사람의 목소리 없음.</pre></details>
+</div></div></article>
+<article class="shot ok mute" id="s19">
+<header><span class="no">V S2-02</span><h3>샷 19</h3><span class="dur">5초</span><span class="badge ok">이미지 정상</span></header>
+<div class="body">
+<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058443979_fe7b9b0d77e64e46ae16c9f42962d76f.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058443979_fe7b9b0d77e64e46ae16c9f42962d76f.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 19 시작 이미지"></a><figcaption><b>지금 이미지</b> 옆얼굴. 두 손으로 휠을 잡고 숨을 내쉰다. 헬멧은 옆 받침대에.</figcaption></figure>
+<div class="info">
+<p class="expect">선우의 등장 컷. 겉으로는 즐거워 보이는, 멈추지 못하는 사람.</p>
+<div class="speech none">말 없음 · 현장음만</div>
+<table>
+<tr><th>카메라 무브먼트</th><td>고정 (Static) <code>static</code></td></tr>
+<tr><th>리듬</th><td>한 테이크 <code>one_shot</code></td></tr>
+<tr><th>테이크</th><td>1테이크</td></tr>
+<tr><th>참조</th><td>시작 이미지(샷 19) · 선우 턴어라운드 · 선우 표정 시트 · 헬멧 소품</td></tr>
+</table>
+<details><summary>영상 프롬프트 전문</summary><pre>{{Image 1}}은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+{{Image 2}}은 레이싱 드라이버의 참조(턴어라운드)다.
+{{Image 3}}은 레이싱 드라이버의 얼굴 참조(표정 시트)다.
+{{Image 4}}은 흰 헬멧의 참조다.
+인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
+
+푸른 모니터 빛 아래, 시뮬레이터로 코너를 연달아 공략하는 레이싱 드라이버. 코너를 돌 때마다 엔진음을 따라 하듯 숨을 내뱉으며, 지친 기색 없이 주행에 몰입해 있다.
+
+카메라: 정지샷(Static Shot) · 미디엄 샷(MS) · 측면 — 고정된 화면 안에서 드라이버가 코너를 공략한다.
+
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음뿐이다.
+사운드: 조용한 실내의 낮은 공조음, 시뮬레이터 스피커에서 나는 엔진음. 함성·군중 소리·박수 없음, 화면에 없는 사람의 목소리 없음.</pre></details>
+</div></div></article>
+<article class="shot minor mute" id="s19A">
+<header><span class="no">V S2-03</span><h3>샷 19A</h3><span class="dur">4초</span><span class="badge minor">이미지 경미</span></header>
+<div class="body">
+<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058444628_2c466b357ebf4327bf03964286b040b3.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058444628_2c466b357ebf4327bf03964286b040b3.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 19A 시작 이미지"></a><figcaption><b>지금 이미지</b> 손등으로 젖은 앞머리를 올리며 옅게 웃는다.<p class="issue"><b>문제</b> 전경에 스티어링 휠 대신 자동차 바퀴 휠이 흐리게 보인다.</p></figcaption></figure>
+<div class="info">
+<p class="expect">선우의 매력 컷. 잘생기고 밝은 얼굴을 한 번 제대로 보여 준다.</p>
+<div class="speech none">말 없음 · 현장음만</div>
+<table>
+<tr><th>카메라 무브먼트</th><td>줌 인 (Zoom In) <code>zoom_in</code></td></tr>
+<tr><th>리듬</th><td>한 테이크 <code>one_shot</code></td></tr>
+<tr><th>테이크</th><td>1테이크</td></tr>
+<tr><th>참조</th><td>시작 이미지(샷 19A) · 선우 턴어라운드 · 선우 표정 시트</td></tr>
+</table>
+<details><summary>영상 프롬프트 전문</summary><pre>{{Image 1}}은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+{{Image 2}}은 레이싱 드라이버의 참조(턴어라운드)다.
+{{Image 3}}은 레이싱 드라이버의 얼굴 참조(표정 시트)다.
+인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
+
+직선 구간에서 잠깐 숨을 돌리는 레이싱 드라이버. 땀에 젖은 앞머리를 쓸어 올리고 다시 화면에 집중한다. 환하고 여유로운 얼굴이다.
+
+카메라: 슬로 줌 인(Slow Zoom In) · 미디엄 클로즈업(MCU) — 얼굴 쪽으로 아주 조금 좁혀 들어간다.
+
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음뿐이다.
+사운드: 조용한 실내의 낮은 공조음, 시뮬레이터 스피커에서 나는 엔진음. 함성·군중 소리·박수 없음, 화면에 없는 사람의 목소리 없음.</pre></details>
+</div></div></article>
+<article class="shot minor mute" id="s20">
+<header><span class="no">V S2-04</span><h3>샷 20</h3><span class="dur">6초</span><span class="badge minor">이미지 경미</span></header>
+<div class="body">
+<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058423516_e6684156a09a4b8e9cbcbefc657492c1.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058423516_e6684156a09a4b8e9cbcbefc657492c1.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 20 시작 이미지"></a><figcaption><b>지금 이미지</b> 데스크에 몸을 숙여 마우스를 잡은 엔지니어. 뒤에 흐린 드라이버.<p class="issue"><b>문제</b> 위아래에 얇은 검은 띠가 있다.</p></figcaption></figure>
+<div class="info">
+<p class="expect">도하의 등장 컷. 뒤에 흐리게 선우가 걸려 두 사람의 거리가 보인다.</p>
+<div class="speech none">말 없음 · 현장음만</div>
+<table>
+<tr><th>카메라 무브먼트</th><td>사이드 트래킹 (Track Right) <code>truck_right</code></td></tr>
+<tr><th>리듬</th><td>한 테이크 <code>one_shot</code></td></tr>
+<tr><th>테이크</th><td>1테이크</td></tr>
+<tr><th>참조</th><td>시작 이미지(샷 20) · 선우 턴어라운드 · 도하 턴어라운드 · 도하 표정 시트</td></tr>
+</table>
+<details><summary>영상 프롬프트 전문</summary><pre>{{Image 1}}은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+{{Image 2}}은 레이싱 드라이버의 참조(턴어라운드)다.
+{{Image 3}}은 신입 엔지니어의 참조(턴어라운드)다.
+{{Image 4}}은 신입 엔지니어의 얼굴 참조(표정 시트)다.
+인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
+
+첫 출근한 신입 엔지니어가 데스크에서 오늘 레이스의 주행 기록을 넘겨 보고 있다. 등 뒤에서는 드라이버의 시뮬레이터 소리가 계속 들린다. 낯선 곳에서 맡은 일에만 조용히 집중하는 모습이다.
+
+카메라: 사이드 트래킹(Side Tracking) · 미디엄 샷(MS) — 데스크를 따라 옆으로 아주 느리게 미끄러진다.
+
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음뿐이다.
+사운드: 조용한 실내의 낮은 공조음, 시뮬레이터 스피커에서 나는 엔진음. 함성·군중 소리·박수 없음, 화면에 없는 사람의 목소리 없음.</pre></details>
+</div></div></article>
+<article class="shot minor mute" id="s21">
+<header><span class="no">V S2-05</span><h3>샷 21</h3><span class="dur">4초</span><span class="badge minor">이미지 경미</span></header>
+<div class="body">
+<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058423699_943db6be872d47e5801270c8184ab0b1.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058423699_943db6be872d47e5801270c8184ab0b1.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 21 시작 이미지"></a><figcaption><b>지금 이미지</b> 모니터 속 곡선과 커서. 글자 없음.<p class="issue"><b>문제</b> 뒤의 흐린 리그가 비어 있다(이 시점에 드라이버는 주행 중).</p></figcaption></figure>
+<div class="info">
+<p class="expect">9번 코너를 발견하는 순간. 글자와 숫자는 넣지 않고 곡선과 커서만.</p>
+<div class="speech none">말 없음 · 현장음만</div>
+<table>
+<tr><th>카메라 무브먼트</th><td>달리 인 (Dolly In) <code>dolly_in</code></td></tr>
+<tr><th>리듬</th><td>한 테이크 <code>one_shot</code></td></tr>
+<tr><th>테이크</th><td>1테이크</td></tr>
+<tr><th>참조</th><td>시작 이미지(샷 21)</td></tr>
+</table>
+<details><summary>영상 프롬프트 전문</summary><pre>{{Image 1}}은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+
+모니터 속 제동 곡선 위를 움직이던 커서가 한 자리에서 멈춘다. 다른 곳과 달리 곡선이 늦게, 급하게 꺾이는 지점이다.
+
+카메라: 달리 인(Dolly In) · 인서트(Insert) — 화면 속 곡선이 꺾이는 자리로 느리게 다가간다.
+
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음뿐이다.
+사운드: 조용한 실내의 낮은 공조음, 시뮬레이터 스피커에서 나는 엔진음. 함성·군중 소리·박수 없음, 화면에 없는 사람의 목소리 없음.</pre></details>
+</div></div></article>
+<article class="shot bad mute" id="s22A">
+<header><span class="no">V S2-06</span><h3>샷 22A</h3><span class="dur">4초</span><span class="badge bad">이미지 불량</span></header>
+<div class="body">
+<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058547445_8506a48df89c481caf39c762621d6388.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058547445_8506a48df89c481caf39c762621d6388.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 22A 시작 이미지"></a><figcaption><b>지금 이미지</b> 랜야드와 패스를 꽉 쥔 손, 턱과 입술까지.<p class="issue"><b>문제</b> 랜야드와 패스에 팀 이름 글자가 세 군데 또렷하다.</p></figcaption></figure>
+<div class="info">
+<p class="expect">말을 걸기 전의 망설임을 손으로 보여 주는 인서트.</p>
+<div class="speech none">말 없음 · 현장음만</div>
+<table>
+<tr><th>카메라 무브먼트</th><td>고정 (Static) <code>static</code></td></tr>
+<tr><th>리듬</th><td>한 테이크 <code>one_shot</code></td></tr>
+<tr><th>테이크</th><td>1테이크</td></tr>
+<tr><th>참조</th><td>시작 이미지(샷 22A) · 도하 턴어라운드</td></tr>
+</table>
+<details><summary>영상 프롬프트 전문</summary><pre>{{Image 1}}은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+{{Image 2}}은 신입 엔지니어의 참조(턴어라운드)다.
+인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
+
+데스크 앞에 선 신입 엔지니어가 목에 건 출입 패스를 손으로 꽉 쥔다. 말을 꺼낼지 망설이다 마음을 정하는 순간이다.
+
+카메라: 정지샷(Static Shot) · 인서트(Insert) — 패스를 쥔 손을 고정해서 본다.
+
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음뿐이다.
+사운드: 조용한 실내의 낮은 공조음, 시뮬레이터 스피커에서 나는 엔진음. 함성·군중 소리·박수 없음, 화면에 없는 사람의 목소리 없음.</pre></details>
+</div></div></article>
+<article class="shot minor mute" id="s22">
+<header><span class="no">V S2-07</span><h3>샷 22</h3><span class="dur">5초</span><span class="badge minor">이미지 경미</span></header>
+<div class="body">
+<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058424112_583197fef74e4849af993cf11b7cd790.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058424112_583197fef74e4849af993cf11b7cd790.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 22 시작 이미지"></a><figcaption><b>지금 이미지</b> 좌측에 선 엔지니어, 우측에 앉은 드라이버. 옆모습 2인.<p class="issue"><b>문제</b> 헤드레스트에 작은 글자, 뒤 모니터에 글자 줄.</p></figcaption></figure>
+<div class="info">
+<p class="expect">이음 샷. 도하가 데스크에서 리그 옆으로 옮겨 온 것을 보여 준다.</p>
+<div class="speech none">말 없음 · 현장음만</div>
+<table>
+<tr><th>카메라 무브먼트</th><td>핸드헬드 (Handheld) <code>handheld</code></td></tr>
+<tr><th>리듬</th><td>한 테이크 <code>one_shot</code></td></tr>
+<tr><th>테이크</th><td>1테이크</td></tr>
+<tr><th>참조</th><td>시작 이미지(샷 22) · 선우 턴어라운드 · 선우 표정 시트 · 도하 턴어라운드 · 도하 표정 시트</td></tr>
+</table>
+<details><summary>영상 프롬프트 전문</summary><pre>{{Image 1}}은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+{{Image 2}}은 레이싱 드라이버의 참조(턴어라운드)다.
+{{Image 3}}은 레이싱 드라이버의 얼굴 참조(표정 시트)다.
+{{Image 4}}은 신입 엔지니어의 참조(턴어라운드)다.
+{{Image 5}}은 신입 엔지니어의 얼굴 참조(표정 시트)다.
+인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
+
+신입 엔지니어가 시뮬레이터 리그 옆으로 다가와 선다. 드라이버는 아직 모르고 주행 화면만 보고 있다. 말을 걸기 직전의 어색한 긴장이 흐른다.
+
+카메라: 핸드헬드(Handheld) · 미디엄 롱 샷(MLS) · 투 샷(Two Shot) — 아주 미세하게만 흔들리며 두 사람을 옆에서 본다.
+
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음뿐이다.
+사운드: 조용한 실내의 낮은 공조음, 시뮬레이터 스피커에서 나는 엔진음. 함성·군중 소리·박수 없음, 화면에 없는 사람의 목소리 없음.</pre></details>
+</div></div></article>
+<article class="shot ok talk" id="s23">
+<header><span class="no">V S2-08</span><h3>샷 23</h3><span class="dur">4초</span><span class="badge ok">이미지 정상</span></header>
+<div class="body">
+<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058424385_0aaf5d579416423683b6e2b3fe55b321.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058424385_0aaf5d579416423683b6e2b3fe55b321.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 23 시작 이미지"></a><figcaption><b>지금 이미지</b> 검지로 모니터를 가리키는 엔지니어.</figcaption></figure>
+<div class="info">
+<p class="expect">첫 대사. 짧고 정확하게.</p>
+<div class="speech"><span class="who">도하 · 대사</span><q>여기요.</q><span class="calc">3음절 ÷ 3 + 1 → 4초</span></div>
+<table>
+<tr><th>카메라 무브먼트</th><td>고정 (Static) <code>static</code></td></tr>
+<tr><th>리듬</th><td>한 테이크 <code>one_shot</code></td></tr>
+<tr><th>테이크</th><td>1테이크</td></tr>
+<tr><th>참조</th><td>시작 이미지(샷 23) · 도하 턴어라운드 · 도하 표정 시트 · 도하 목소리(오디오)</td></tr>
+</table>
+<details><summary>영상 프롬프트 전문</summary><pre>{{Image 1}}은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+{{Image 2}}은 신입 엔지니어의 참조(턴어라운드)다.
+{{Image 3}}은 신입 엔지니어의 얼굴 참조(표정 시트)다.
+인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
+
+신입 엔지니어가 리그 옆의 모니터를 손가락으로 가리키며 드라이버에게 말을 건다. 샷이 시작되면 바로 말한다. 조심스럽지만 물러서지 않는 태도다.
+
+카메라: 정지샷(Static Shot) · 미디엄 클로즈업(MCU) — 고정된 화면에서 엔지니어가 모니터를 가리킨다.
+
+신입 엔지니어(드라이버에게, 조심스럽지만 또렷하게): 여기요.
+참조 오디오는 목소리의 음색만 알려 준다. 그 안의 말·문장·소리는 영상에 넣지 않고, 위에 적힌 문장만 새로 말한다.
+
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음과 위에 적힌 말뿐이다.
+사운드: 조용한 실내의 낮은 공조음. 함성·군중 소리·박수 없음, 화면에 없는 사람의 목소리 없음.</pre></details>
+</div></div></article>
+<article class="shot bad talk" id="s24">
+<header><span class="no">V S2-09</span><h3>샷 24</h3><span class="dur">4초</span><span class="badge bad">이미지 불량</span></header>
+<div class="body">
+<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058444681_8304554a8e1e4398ae685e38becb5c1e.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058444681_8304554a8e1e4398ae685e38becb5c1e.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 24 시작 이미지"></a><figcaption><b>지금 이미지</b> 시트에 앉아 왼쪽 위를 보며 활짝 웃는 드라이버.<p class="issue"><b>문제</b> 뒤에 빈 리그가 한 대 더 있다(리그 두 대).</p></figcaption></figure>
+<div class="info">
+<p class="expect">선우의 첫 반응. 앉아서 올려다보는 눈높이.</p>
+<div class="speech"><span class="who">선우 · 대사</span><q>어디요?</q><span class="calc">3음절 ÷ 3 + 1 → 4초</span></div>
+<table>
+<tr><th>카메라 무브먼트</th><td>줌 인 (Zoom In) <code>zoom_in</code></td></tr>
+<tr><th>리듬</th><td>한 테이크 <code>one_shot</code></td></tr>
+<tr><th>테이크</th><td>1테이크</td></tr>
+<tr><th>참조</th><td>시작 이미지(샷 24) · 선우 턴어라운드 · 선우 표정 시트 · 선우 목소리(오디오) — 샷 26을 뽑은 뒤 연결</td></tr>
+</table>
+<details><summary>영상 프롬프트 전문</summary><pre>{{Image 1}}은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+{{Image 2}}은 레이싱 드라이버의 참조(턴어라운드)다.
+{{Image 3}}은 레이싱 드라이버의 얼굴 참조(표정 시트)다.
+인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
+
+주행을 멈춘 레이싱 드라이버가 시트에 앉은 채 고개를 돌려, 옆에 선 처음 보는 신입을 올려다본다. 샷이 시작되면 바로 말한다. 여유 있는 미소다.
+
+카메라: 슬로 줌 인(Slow Zoom In) · 미디엄 샷(MS) — 올려다보는 얼굴 쪽으로 아주 조금 좁힌다.
+
+레이싱 드라이버(엔지니어에게, 씩 웃으며 여유 있게): 어디요?
+
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음과 위에 적힌 말뿐이다.
+사운드: 조용한 실내의 낮은 공조음. 함성·군중 소리·박수 없음, 화면에 없는 사람의 목소리 없음.</pre></details>
+</div></div></article>
+<article class="shot ok talk multi takes" id="s25">
+<header><span class="no">V S2-10</span><h3>샷 25</h3><span class="dur">10초</span><span class="badge ok">이미지 정상</span><span class="badge multi">멀티앵글</span><span class="badge takes">2테이크</span></header>
+<div class="body">
+<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058426246_2eb5f73f3c424f21bb499bb8e5da5829.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058426246_2eb5f73f3c424f21bb499bb8e5da5829.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 25 시작 이미지"></a><figcaption><b>지금 이미지</b> 좌측에 선 엔지니어가 작은 모니터에 손을 얹고 드라이버를 본다. 전경에 드라이버 뒷머리.</figcaption></figure>
+<div class="info">
+<p class="expect">‘3미터’가 처음 나오는 대사. 말이 길어 한 클립 안에서 앵글을 세 번 바꾼다.</p>
+<div class="speech"><span class="who">도하 · 대사</span><q>9번 코너. 여기서만 브레이킹을 3미터 늦게 밟으시잖아요. … 매번.</q><span class="calc">26음절 ÷ 3 + 1 → 10초</span></div>
+<table>
+<tr><th>카메라 무브먼트</th><td>달리 인 (Dolly In) <code>dolly_in</code></td></tr>
+<tr><th>멀티앵글</th><td>미디엄 클로즈업(MCU) → 모니터를 짚는 손 인서트 → 듣는 드라이버의 클로즈업(CU)</td></tr><tr><th>리듬</th><td>멀티 샷 <code>multi_shot_size</code></td></tr>
+<tr><th>테이크</th><td>2테이크</td></tr>
+<tr><th>참조</th><td>시작 이미지(샷 25) · 선우 턴어라운드 · 도하 턴어라운드 · 도하 표정 시트 · 도하 목소리(오디오)</td></tr>
+</table>
+<details><summary>영상 프롬프트 전문</summary><pre>{{Image 1}}은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+{{Image 2}}은 레이싱 드라이버의 참조(턴어라운드)다.
+{{Image 3}}은 신입 엔지니어의 참조(턴어라운드)다.
+{{Image 4}}은 신입 엔지니어의 얼굴 참조(표정 시트)다.
+인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
+
+신입 엔지니어가 작은 모니터의 한 지점을 짚으며, 시트에 앉은 드라이버에게 그의 주행 버릇을 짚어 말한다. 샷이 시작되면 바로 말한다. 드라이버는 말하지 않고 듣는다. 숫자를 읽듯 담담한 말투다.
+
+카메라: 달리 인(Dolly In) · 오버 더 숄더(OTS) · 멀티앵글(Multi-angle): 미디엄 클로즈업(MCU) → 모니터를 짚는 손 인서트 → 듣는 드라이버의 클로즈업(CU) — 한 장면을 세 앵글로 이어 보여 주고, 각 앵글에서 아주 느리게 다가간다.
+
+신입 엔지니어(드라이버에게, 담담하고 정확하게): 구번 코너. 여기서만 브레이킹을 삼 미터 늦게 밟으시잖아요. … 매번.
+참조 오디오는 목소리의 음색만 알려 준다. 그 안의 말·문장·소리는 영상에 넣지 않고, 위에 적힌 문장만 새로 말한다.
+
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음과 위에 적힌 말뿐이다.
+사운드: 조용한 실내의 낮은 공조음. 함성·군중 소리·박수 없음, 화면에 없는 사람의 목소리 없음.</pre></details>
+</div></div></article>
+<article class="shot bad mute" id="s25A">
+<header><span class="no">V S2-11</span><h3>샷 25A</h3><span class="dur">4초</span><span class="badge bad">이미지 불량</span></header>
+<div class="body">
+<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058426429_23673a67f02b47b8b63cce31eeca8c02.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058426429_23673a67f02b47b8b63cce31eeca8c02.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 25A 시작 이미지"></a><figcaption><b>지금 이미지</b> 굳어 가는 옅은 미소, 이마의 땀.<p class="issue"><b>문제</b> 어깨 패치에 실제 브랜드를 닮은 로고가 또렷하다.</p></figcaption></figure>
+<div class="info">
+<p class="expect">리액션. 흔들렸다가 덮는 얼굴.</p>
+<div class="speech none">말 없음 · 현장음만</div>
+<table>
+<tr><th>카메라 무브먼트</th><td>고정 (Static) <code>static</code></td></tr>
+<tr><th>리듬</th><td>한 테이크 <code>one_shot</code></td></tr>
+<tr><th>테이크</th><td>1테이크</td></tr>
+<tr><th>참조</th><td>시작 이미지(샷 25A) · 선우 턴어라운드 · 선우 표정 시트</td></tr>
+</table>
+<details><summary>영상 프롬프트 전문</summary><pre>{{Image 1}}은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+{{Image 2}}은 레이싱 드라이버의 참조(턴어라운드)다.
+{{Image 3}}은 레이싱 드라이버의 얼굴 참조(표정 시트)다.
+인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
+
+방금 들은 말에 레이싱 드라이버의 여유가 아주 잠깐 흔들린다. 그러나 곧 더 환한 웃음으로 덮는다. 말하지 않는다.
+
+카메라: 정지샷(Static Shot) · 클로즈업(CU) — 고정된 화면에서 얼굴만 본다.
+
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음뿐이다.
+사운드: 조용한 실내의 낮은 공조음. 함성·군중 소리·박수 없음, 화면에 없는 사람의 목소리 없음.</pre></details>
+</div></div></article>
+<article class="shot bad talk takes" id="s26">
+<header><span class="no">V S2-12</span><h3>샷 26</h3><span class="dur">7초</span><span class="badge bad">이미지 불량</span><span class="badge takes">2테이크</span></header>
+<div class="body">
+<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058447503_04158951b4ff4d2c9403a1a82fa0eb40.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058447503_04158951b4ff4d2c9403a1a82fa0eb40.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 26 시작 이미지"></a><figcaption><b>지금 이미지</b> 왼쪽 위를 보며 환하게 웃는 드라이버.<p class="issue"><b>문제</b> 헤드레스트에 큰 글자가 또렷하다.</p></figcaption></figure>
+<div class="info">
+<p class="expect">선우의 방어 1. 이 샷을 먼저 뽑아 선우 목소리의 기준으로 쓴다.</p>
+<div class="speech"><span class="who">선우 · 대사</span><q>그게 빠른 거예요. 늦게 밟을수록 빨리 가거든.</q><span class="calc">18음절 ÷ 3 + 1 → 7초</span></div>
+<table>
+<tr><th>카메라 무브먼트</th><td>줌 인 (Zoom In) <code>zoom_in</code></td></tr>
+<tr><th>리듬</th><td>한 테이크 <code>one_shot</code></td></tr>
+<tr><th>테이크</th><td>2테이크</td></tr>
+<tr><th>참조</th><td>시작 이미지(샷 26) · 선우 턴어라운드 · 선우 표정 시트</td></tr>
+</table>
+<details><summary>영상 프롬프트 전문</summary><pre>{{Image 1}}은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+{{Image 2}}은 레이싱 드라이버의 참조(턴어라운드)다.
+{{Image 3}}은 레이싱 드라이버의 얼굴 참조(표정 시트)다.
+인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
+
+레이싱 드라이버가 시트에 앉은 채 옆에 선 신입을 올려다보며, 당연한 걸 알려 주듯 웃으며 말한다. 샷이 시작되면 바로 말한다. 자신만만하고 환한 얼굴이다.
+
+카메라: 슬로 줌 인(Slow Zoom In) · 미디엄 클로즈업(MCU) — 웃는 얼굴 쪽으로 아주 느리게 좁힌다.
+
+레이싱 드라이버(엔지니어에게, 가르치듯 환하게): 그게 빠른 거예요. 늦게 밟을수록 빨리 가거든.
+
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음과 위에 적힌 말뿐이다.
+사운드: 조용한 실내의 낮은 공조음. 함성·군중 소리·박수 없음, 화면에 없는 사람의 목소리 없음.</pre></details>
+</div></div></article>
+<article class="shot bad talk multi" id="s27">
+<header><span class="no">V S2-13</span><h3>샷 27</h3><span class="dur">10초</span><span class="badge bad">이미지 불량</span><span class="badge multi">멀티앵글</span></header>
+<div class="body">
+<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058426843_52312bf00e2648428ce04a2dbca506b5.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058426843_52312bf00e2648428ce04a2dbca506b5.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 27 시작 이미지"></a><figcaption><b>지금 이미지</b> 방 가운데 서서 아래를 보는 엔지니어의 옆모습.<p class="issue"><b>문제</b> 뒤 리그 시트가 비어 있다(드라이버 없음).</p></figcaption></figure>
+<div class="info">
+<p class="expect">도하의 반박 1. 웃지도 흥분하지도 않는 말투.</p>
+<div class="speech"><span class="who">도하 · 대사</span><q>근데 9번만 진입 속도가 오히려 떨어져요. 다른 코너는 안 그런데.</q><span class="calc">26음절 ÷ 3 + 1 → 10초</span></div>
+<table>
+<tr><th>카메라 무브먼트</th><td>고정 (Static) <code>static</code></td></tr>
+<tr><th>멀티앵글</th><td>미디엄 샷(MS) 옆모습 → 클로즈업(CU) → 말없이 듣는 드라이버</td></tr><tr><th>리듬</th><td>멀티 샷 <code>multi_shot_size</code></td></tr>
+<tr><th>테이크</th><td>1테이크</td></tr>
+<tr><th>참조</th><td>시작 이미지(샷 27) · 선우 턴어라운드 · 도하 턴어라운드 · 도하 표정 시트 · 도하 목소리(오디오)</td></tr>
+</table>
+<details><summary>영상 프롬프트 전문</summary><pre>{{Image 1}}은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+{{Image 2}}은 레이싱 드라이버의 참조(턴어라운드)다.
+{{Image 3}}은 신입 엔지니어의 참조(턴어라운드)다.
+{{Image 4}}은 신입 엔지니어의 얼굴 참조(표정 시트)다.
+인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
+
+신입 엔지니어가 리그 옆에 서서 데이터를 내려다보며, 드라이버의 설명이 숫자와 맞지 않는다고 차분히 되받는다. 샷이 시작되면 바로 말한다. 드라이버는 말이 없다.
+
+카메라: 정지샷(Static Shot) · 멀티앵글(Multi-angle): 미디엄 샷(MS) 옆모습 → 클로즈업(CU) → 말없이 듣는 드라이버 — 한 장면을 세 앵글로 이어 보여 주고, 각 앵글은 고정이다.
+
+신입 엔지니어(드라이버에게, 물러서지 않고 차분하게): 근데 구번만 진입 속도가 오히려 떨어져요. 다른 코너는 안 그런데.
+참조 오디오는 목소리의 음색만 알려 준다. 그 안의 말·문장·소리는 영상에 넣지 않고, 위에 적힌 문장만 새로 말한다.
+
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음과 위에 적힌 말뿐이다.
+사운드: 조용한 실내의 낮은 공조음. 함성·군중 소리·박수 없음, 화면에 없는 사람의 목소리 없음.</pre></details>
+</div></div></article>
+<article class="shot ok mute" id="s29">
+<header><span class="no">V S2-14</span><h3>샷 29</h3><span class="dur">4초</span><span class="badge ok">이미지 정상</span></header>
+<div class="body">
+<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058427053_4b582c28f5604fb7a53d97f1725d76ef.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058427053_4b582c28f5604fb7a53d97f1725d76ef.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 29 시작 이미지"></a><figcaption><b>지금 이미지</b> 한 손이 모니터 테두리를 잡고 다른 손 검지가 곡선의 꺾인 곳을 짚는다.</figcaption></figure>
+<div class="info">
+<p class="expect">그래프를 선우 쪽으로 돌려 보여 주는 인서트.</p>
+<div class="speech none">말 없음 · 현장음만</div>
+<table>
+<tr><th>카메라 무브먼트</th><td>고정 (Static) <code>static</code></td></tr>
+<tr><th>리듬</th><td>한 테이크 <code>one_shot</code></td></tr>
+<tr><th>테이크</th><td>1테이크</td></tr>
+<tr><th>참조</th><td>시작 이미지(샷 29) · 도하 턴어라운드</td></tr>
+</table>
+<details><summary>영상 프롬프트 전문</summary><pre>{{Image 1}}은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+{{Image 2}}은 신입 엔지니어의 참조(턴어라운드)다.
+인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
+
+신입 엔지니어가 작은 모니터를 드라이버 쪽으로 돌리고, 곡선이 꺾이는 자리를 손가락으로 짚는다.
+
+카메라: 정지샷(Static Shot) · 인서트(Insert) — 곡선을 짚는 손가락을 고정해서 본다.
+
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음뿐이다.
+사운드: 조용한 실내의 낮은 공조음. 함성·군중 소리·박수 없음, 화면에 없는 사람의 목소리 없음.</pre></details>
+</div></div></article>
+<article class="shot minor talk multi takes" id="s30">
+<header><span class="no">V S2-15</span><h3>샷 30</h3><span class="dur">10초</span><span class="badge minor">이미지 경미</span><span class="badge multi">멀티앵글</span><span class="badge takes">2테이크</span></header>
+<div class="body">
+<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058447858_30c31cbaa22a4261b62cd97be01f2e19.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058447858_30c31cbaa22a4261b62cd97be01f2e19.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 30 시작 이미지"></a><figcaption><b>지금 이미지</b> 오른쪽 아래를 내려다보는 엔지니어. 전경에 모니터 윗변.<p class="issue"><b>문제</b> 데스크 구역처럼 보여 리그 옆인지 모호하다.</p></figcaption></figure>
+<div class="info">
+<p class="expect">추론이 한 단계 더 들어가는 대사. ‘버티시는’에서 선우의 손으로.</p>
+<div class="speech"><span class="who">도하 · 대사</span><q>늦게 밟는 게 아니라, … 마지막까지 못 밟고 버티시는 것 같은데요.</q><span class="calc">25음절 ÷ 3 + 1 → 10초</span></div>
+<table>
+<tr><th>카메라 무브먼트</th><td>달리 인 (Dolly In) <code>dolly_in</code></td></tr>
+<tr><th>멀티앵글</th><td>미디엄 클로즈업(MCU) → 클로즈업(CU) → 휠을 쥔 드라이버의 손 인서트</td></tr><tr><th>리듬</th><td>멀티 샷 <code>multi_shot_size</code></td></tr>
+<tr><th>테이크</th><td>2테이크</td></tr>
+<tr><th>참조</th><td>시작 이미지(샷 30) · 선우 턴어라운드 · 도하 턴어라운드 · 도하 표정 시트 · 도하 목소리(오디오)</td></tr>
+</table>
+<details><summary>영상 프롬프트 전문</summary><pre>{{Image 1}}은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+{{Image 2}}은 레이싱 드라이버의 참조(턴어라운드)다.
+{{Image 3}}은 신입 엔지니어의 참조(턴어라운드)다.
+{{Image 4}}은 신입 엔지니어의 얼굴 참조(표정 시트)다.
+인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
+
+신입 엔지니어가 시트에 앉은 드라이버를 내려다보며, 그가 브레이크를 늦게 밟는 진짜 이유를 조심스럽게 짚는다. 샷이 시작되면 바로 말한다. 방 안이 조용해진다.
+
+카메라: 달리 인(Dolly In) · 멀티앵글(Multi-angle): 미디엄 클로즈업(MCU) → 클로즈업(CU) → 휠을 쥔 드라이버의 손 인서트 — 한 장면을 세 앵글로 이어 보여 주고, 각 앵글에서 아주 느리게 다가간다.
+
+신입 엔지니어(드라이버에게, 조심스럽게 그러나 끝까지): 늦게 밟는 게 아니라, … 마지막까지 못 밟고 버티시는 것 같은데요.
+참조 오디오는 목소리의 음색만 알려 준다. 그 안의 말·문장·소리는 영상에 넣지 않고, 위에 적힌 문장만 새로 말한다.
+
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음과 위에 적힌 말뿐이다.
+사운드: 조용한 실내의 낮은 공조음. 함성·군중 소리·박수 없음, 화면에 없는 사람의 목소리 없음.</pre></details>
+</div></div></article>
+<article class="shot bad talk multi takes" id="s32">
+<header><span class="no">V S2-16</span><h3>샷 32</h3><span class="dur">10초</span><span class="badge bad">이미지 불량</span><span class="badge multi">멀티앵글</span><span class="badge takes">3테이크</span></header>
+<div class="body">
+<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058448388_00230c0a960547cfb07776cb7fad4fe9.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058448388_00230c0a960547cfb07776cb7fad4fe9.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 32 시작 이미지"></a><figcaption><b>지금 이미지</b> 주행 화면 앞에 서서 아래를 보는 엔지니어.<p class="issue"><b>문제</b> 없어야 할 뒷머리, 숫자 계기판, 자동차 실내 같은 프레임.</p></figcaption></figure>
+<div class="info">
+<p class="expect">이 화의 핵심 대사(오프닝에서 먼저 보여 준 그 순간). 3테이크.</p>
+<div class="speech"><span class="who">도하 · 대사</span><q>빠르려고 늦게 밟는 게 아니라, … 무서워서 늦게 밟으시는 것 같은데요.</q><span class="calc">27음절 ÷ 3 + 1 → 10초</span></div>
+<table>
+<tr><th>카메라 무브먼트</th><td>줌 인 (Zoom In) <code>zoom_in</code></td></tr>
+<tr><th>멀티앵글</th><td>클로즈업(CU) → 드라이버의 눈 익스트림 클로즈업(ECU) → 다시 엔지니어의 클로즈업(CU)</td></tr><tr><th>리듬</th><td>멀티 샷 <code>multi_shot_size</code></td></tr>
+<tr><th>테이크</th><td>3테이크</td></tr>
+<tr><th>참조</th><td>시작 이미지(샷 32) · 선우 턴어라운드 · 도하 턴어라운드 · 도하 표정 시트 · 도하 목소리(오디오)</td></tr>
+</table>
+<details><summary>영상 프롬프트 전문</summary><pre>{{Image 1}}은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+{{Image 2}}은 레이싱 드라이버의 참조(턴어라운드)다.
+{{Image 3}}은 신입 엔지니어의 참조(턴어라운드)다.
+{{Image 4}}은 신입 엔지니어의 얼굴 참조(표정 시트)다.
+인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
+
+신입 엔지니어가 드라이버의 눈을 똑바로 보며, 아무도 그에게 한 적 없는 말을 한다. 샷이 시작되면 바로 말한다. 비난이 아니라 본 것을 그대로 말하는 담담한 목소리다.
+
+카메라: 슬로 줌 인(Slow Zoom In) · 멀티앵글(Multi-angle): 클로즈업(CU) → 드라이버의 눈 익스트림 클로즈업(ECU) → 다시 엔지니어의 클로즈업(CU) — 한 장면을 세 앵글로 이어 보여 주고, 각 앵글에서 아주 느리게 좁힌다.
+
+신입 엔지니어(드라이버의 눈을 똑바로 보며, 낮고 또렷하게): 빠르려고 늦게 밟는 게 아니라, … 무서워서 늦게 밟으시는 것 같은데요.
+참조 오디오는 목소리의 음색만 알려 준다. 그 안의 말·문장·소리는 영상에 넣지 않고, 위에 적힌 문장만 새로 말한다.
+
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음과 위에 적힌 말뿐이다.
+사운드: 조용한 실내의 낮은 공조음. 함성·군중 소리·박수 없음, 화면에 없는 사람의 목소리 없음.</pre></details>
+</div></div></article>
+<article class="shot ok mute takes" id="s33">
+<header><span class="no">V S2-17</span><h3>샷 33</h3><span class="dur">5초</span><span class="badge ok">이미지 정상</span><span class="badge takes">3테이크</span></header>
+<div class="body">
+<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058447554_e9d0ba8337564c32b1306af28b264da2.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058447554_e9d0ba8337564c32b1306af28b264da2.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 33 시작 이미지"></a><figcaption><b>지금 이미지</b> 웃음이 사라진 얼굴로 왼쪽 위를 본다.</figcaption></figure>
+<div class="info">
+<p class="expect">감정 정점. 웃음이 멎는 얼굴. 3테이크.</p>
+<div class="speech none">말 없음 · 현장음만</div>
+<table>
+<tr><th>카메라 무브먼트</th><td>달리 인 (Dolly In) <code>dolly_in</code></td></tr>
+<tr><th>리듬</th><td>한 테이크 <code>one_shot</code></td></tr>
+<tr><th>테이크</th><td>3테이크</td></tr>
+<tr><th>참조</th><td>시작 이미지(샷 33) · 선우 턴어라운드 · 선우 표정 시트</td></tr>
+</table>
+<details><summary>영상 프롬프트 전문</summary><pre>{{Image 1}}은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+{{Image 2}}은 레이싱 드라이버의 참조(턴어라운드)다.
+{{Image 3}}은 레이싱 드라이버의 얼굴 참조(표정 시트)다.
+인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
+
+방금 들은 말에 레이싱 드라이버의 얼굴에서 웃음이 사라진다. 누구에게도 보인 적 없는 얼굴이다. 말하지 않는다.
+
+카메라: 달리 인(Dolly In) · 클로즈업(CU) — 얼굴 쪽으로 아주 느리게 다가간다.
+
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음뿐이다.
+사운드: 조용한 실내의 낮은 공조음. 함성·군중 소리·박수 없음, 화면에 없는 사람의 목소리 없음.</pre></details>
+</div></div></article>
+<article class="shot ok mute" id="s33A">
+<header><span class="no">V S2-18</span><h3>샷 33A</h3><span class="dur">5초</span><span class="badge ok">이미지 정상</span></header>
+<div class="body">
+<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058430664_ec89b7bde4cb4075a7f3d66e7bc09404.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058430664_ec89b7bde4cb4075a7f3d66e7bc09404.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 33A 시작 이미지"></a><figcaption><b>지금 이미지</b> 방 한가운데 리그에 앉은 드라이버와 그 옆에 선 엔지니어. 위에서 내려다본 와이드.</figcaption></figure>
+<div class="info">
+<p class="expect">씬의 와이드. 말이 끊긴 정적을 공간으로 보여 준다.</p>
+<div class="speech none">말 없음 · 현장음만</div>
+<table>
+<tr><th>카메라 무브먼트</th><td>고정 (Static) <code>static</code></td></tr>
+<tr><th>리듬</th><td>한 테이크 <code>one_shot</code></td></tr>
+<tr><th>테이크</th><td>1테이크</td></tr>
+<tr><th>참조</th><td>시작 이미지(샷 33A) · 선우 턴어라운드 · 선우 표정 시트 · 도하 턴어라운드 · 도하 표정 시트</td></tr>
+</table>
+<details><summary>영상 프롬프트 전문</summary><pre>{{Image 1}}은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+{{Image 2}}은 레이싱 드라이버의 참조(턴어라운드)다.
+{{Image 3}}은 레이싱 드라이버의 얼굴 참조(표정 시트)다.
+{{Image 4}}은 신입 엔지니어의 참조(턴어라운드)다.
+{{Image 5}}은 신입 엔지니어의 얼굴 참조(표정 시트)다.
+인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
+
+어두운 시뮬레이터실 한가운데, 리그에 앉은 드라이버와 그 옆에 선 신입 엔지니어 사이에 정적이 흐른다. 아무도 움직이지 않는다.
+
+카메라: 정지샷(Static Shot) · 롱 샷(LS) · 하이 앵글(High Angle) — 위에서 내려다본 방을 고정해서 본다.
+
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음뿐이다.
+사운드: 조용한 실내의 낮은 공조음. 함성·군중 소리·박수 없음, 화면에 없는 사람의 목소리 없음.</pre></details>
+</div></div></article>
+<article class="shot ok talk" id="s34">
+<header><span class="no">V S2-19</span><h3>샷 34</h3><span class="dur">5초</span><span class="badge ok">이미지 정상</span></header>
+<div class="body">
+<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058430882_e6ae8d393df44ab4b1a96a166d1c4a50.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058430882_e6ae8d393df44ab4b1a96a166d1c4a50.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 34 시작 이미지"></a><figcaption><b>지금 이미지</b> 고개를 숙여 휠을 보는 드라이버의 옆모습.</figcaption></figure>
+<div class="info">
+<p class="expect">선우의 방어 2. 인정 대신 딴 곳을 본다.</p>
+<div class="speech"><span class="who">선우 · 대사</span><q>… 그날 트랙 상태가 안 좋았겠죠.</q><span class="calc">12음절 ÷ 3 + 1 → 5초</span></div>
+<table>
+<tr><th>카메라 무브먼트</th><td>줌 인 (Zoom In) <code>zoom_in</code></td></tr>
+<tr><th>리듬</th><td>한 테이크 <code>one_shot</code></td></tr>
+<tr><th>테이크</th><td>1테이크</td></tr>
+<tr><th>참조</th><td>시작 이미지(샷 34) · 선우 턴어라운드 · 선우 표정 시트 · 선우 목소리(오디오) — 샷 26을 뽑은 뒤 연결</td></tr>
+</table>
+<details><summary>영상 프롬프트 전문</summary><pre>{{Image 1}}은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+{{Image 2}}은 레이싱 드라이버의 참조(턴어라운드)다.
+{{Image 3}}은 레이싱 드라이버의 얼굴 참조(표정 시트)다.
+인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
+
+레이싱 드라이버가 시선을 휠 쪽으로 돌린 채 핑계를 댄다. 샷이 시작되면 바로 말한다. 인정하지 않으려는 낮은 목소리다.
+
+카메라: 슬로 줌 인(Slow Zoom In) · 미디엄 샷(MS) · 측면 — 숙인 옆얼굴 쪽으로 아주 조금 좁힌다.
+
+레이싱 드라이버(시선을 피한 채, 낮게): … 그날 트랙 상태가 안 좋았겠죠.
+
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음과 위에 적힌 말뿐이다.
+사운드: 조용한 실내의 낮은 공조음. 함성·군중 소리·박수 없음, 화면에 없는 사람의 목소리 없음.</pre></details>
+</div></div></article>
+<article class="shot bad talk multi" id="s35">
+<header><span class="no">V S2-20</span><h3>샷 35</h3><span class="dur">12초</span><span class="badge bad">이미지 불량</span><span class="badge multi">멀티앵글</span></header>
+<div class="body">
+<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058431082_37b648aecfee4f77ac827856fb15b105.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058431082_37b648aecfee4f77ac827856fb15b105.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 35 시작 이미지"></a><figcaption><b>지금 이미지</b> 모니터 윗변에 손을 얹고 왼쪽 아래를 보는 엔지니어.<p class="issue"><b>문제</b> 리그 시트가 비어 있다(드라이버 없음). 위아래 검은 띠.</p></figcaption></figure>
+<div class="info">
+<p class="expect">도하의 반박 2. 이 씬에서 가장 긴 대사(12초).</p>
+<div class="speech"><span class="who">도하 · 대사</span><q>트랙 상태였으면 다른 코너도 같이 늦었을 거예요. 9번만 그래요. 매 랩, 똑같이.</q><span class="calc">31음절 ÷ 3 + 1 → 12초</span></div>
+<table>
+<tr><th>카메라 무브먼트</th><td>달리 인 (Dolly In) <code>dolly_in</code></td></tr>
+<tr><th>멀티앵글</th><td>미디엄 샷(MS) → 클로즈업(CU) → 반박하려다 마는 드라이버의 클로즈업(CU)</td></tr><tr><th>리듬</th><td>멀티 샷 <code>multi_shot_size</code></td></tr>
+<tr><th>테이크</th><td>1테이크</td></tr>
+<tr><th>참조</th><td>시작 이미지(샷 35) · 선우 턴어라운드 · 도하 턴어라운드 · 도하 표정 시트 · 도하 목소리(오디오)</td></tr>
+</table>
+<details><summary>영상 프롬프트 전문</summary><pre>{{Image 1}}은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+{{Image 2}}은 레이싱 드라이버의 참조(턴어라운드)다.
+{{Image 3}}은 신입 엔지니어의 참조(턴어라운드)다.
+{{Image 4}}은 신입 엔지니어의 얼굴 참조(표정 시트)다.
+인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
+
+신입 엔지니어가 드라이버의 핑계를 숫자로 차분히 되받는다. 샷이 시작되면 바로 말한다. 이기려는 게 아니라 사실을 말하는 태도이고, 드라이버는 반박하려다 만다.
+
+카메라: 달리 인(Dolly In) · 멀티앵글(Multi-angle): 미디엄 샷(MS) → 클로즈업(CU) → 반박하려다 마는 드라이버의 클로즈업(CU) — 한 장면을 세 앵글로 이어 보여 주고, 각 앵글에서 아주 느리게 다가간다.
+
+신입 엔지니어(드라이버에게, 차분하게 하나씩): 트랙 상태였으면 다른 코너도 같이 늦었을 거예요. 구번만 그래요. 매 랩, 똑같이.
+참조 오디오는 목소리의 음색만 알려 준다. 그 안의 말·문장·소리는 영상에 넣지 않고, 위에 적힌 문장만 새로 말한다.
+
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음과 위에 적힌 말뿐이다.
+사운드: 조용한 실내의 낮은 공조음. 함성·군중 소리·박수 없음, 화면에 없는 사람의 목소리 없음.</pre></details>
+</div></div></article>
+<article class="shot bad talk takes" id="s36">
+<header><span class="no">V S2-21</span><h3>샷 36</h3><span class="dur">5초</span><span class="badge bad">이미지 불량</span><span class="badge takes">2테이크</span></header>
+<div class="body">
+<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058433496_0c5630b5cd324c97b4b6aeb532b7e905.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058433496_0c5630b5cd324c97b4b6aeb532b7e905.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 36 시작 이미지"></a><figcaption><b>지금 이미지</b> 한쪽 입꼬리로 웃는 드라이버.<p class="issue"><b>문제</b> 리그가 아니라 데스크 옆 사무용 의자에 앉아 있다. 뒤에 빈 리그.</p></figcaption></figure>
+<div class="info">
+<p class="expect">방어에서 호기심으로 넘어가는 순간.</p>
+<div class="speech"><span class="who">선우 · 대사</span><q>… 재밌네.</q><span class="calc">3음절 ÷ 3 + 1 + 뜸 1 → 5초</span></div>
+<table>
+<tr><th>카메라 무브먼트</th><td>달리 인 (Dolly In) <code>dolly_in</code></td></tr>
+<tr><th>리듬</th><td>한 테이크 <code>one_shot</code></td></tr>
+<tr><th>테이크</th><td>2테이크</td></tr>
+<tr><th>참조</th><td>시작 이미지(샷 36) · 선우 턴어라운드 · 선우 표정 시트 · 선우 목소리(오디오) — 샷 26을 뽑은 뒤 연결</td></tr>
+</table>
+<details><summary>영상 프롬프트 전문</summary><pre>{{Image 1}}은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+{{Image 2}}은 레이싱 드라이버의 참조(턴어라운드)다.
+{{Image 3}}은 레이싱 드라이버의 얼굴 참조(표정 시트)다.
+인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
+
+자존심이 긁힌 레이싱 드라이버가 반박할 말을 찾다가 그만두고, 들킨 걸 덮듯 피식 웃은 뒤에야 입을 뗀다. 긁힌 만큼 이 신입이 궁금해진 얼굴이다.
+
+카메라: 달리 인(Dolly In) · 미디엄 샷(MS) — 웃는 얼굴 쪽으로 아주 느리게 다가간다.
+
+레이싱 드라이버(혼잣말처럼, 피식 웃으며): … 재밌네.
+
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음과 위에 적힌 말뿐이다.
+사운드: 조용한 실내의 낮은 공조음. 함성·군중 소리·박수 없음, 화면에 없는 사람의 목소리 없음.</pre></details>
+</div></div></article>
+<article class="shot bad talk" id="s37a">
+<header><span class="no">V S2-22</span><h3>샷 37a</h3><span class="dur">4초</span><span class="badge bad">이미지 불량</span></header>
+<div class="body">
+<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058447611_efbcaad0f265405a96cde77a01f89be2.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058447611_efbcaad0f265405a96cde77a01f89be2.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 37 시작 이미지"></a><figcaption><b>지금 이미지</b> 놀란 얼굴로 아래를 보는 엔지니어.<p class="issue"><b>문제</b> 얼굴과 머리가 참조와 다른 사람이다. 재킷 색도 다르고 뒤 시트가 비어 있다.</p></figcaption></figure>
+<div class="info">
+<p class="expect">짧은 주고받기 1.</p>
+<div class="speech"><span class="who">도하 · 대사</span><q>네?</q><span class="calc">1음절 ÷ 3 + 1 → 4초</span></div>
+<table>
+<tr><th>카메라 무브먼트</th><td>고정 (Static) <code>static</code></td></tr>
+<tr><th>리듬</th><td>한 테이크 <code>one_shot</code></td></tr>
+<tr><th>테이크</th><td>1테이크</td></tr>
+<tr><th>참조</th><td>시작 이미지(샷 37) · 도하 턴어라운드 · 도하 표정 시트 · 도하 목소리(오디오)</td></tr>
+</table>
+<details><summary>영상 프롬프트 전문</summary><pre>{{Image 1}}은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+{{Image 2}}은 신입 엔지니어의 참조(턴어라운드)다.
+{{Image 3}}은 신입 엔지니어의 얼굴 참조(표정 시트)다.
+인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
+
+신입 엔지니어가 드라이버의 말을 못 알아듣고 되묻는다. 샷이 시작되면 바로 말한다. 당황한 얼굴이다.
+
+카메라: 정지샷(Static Shot) · 미디엄 클로즈업(MCU) — 고정된 화면에서 얼굴을 본다.
+
+신입 엔지니어(드라이버에게, 못 알아듣고): 네?
+참조 오디오는 목소리의 음색만 알려 준다. 그 안의 말·문장·소리는 영상에 넣지 않고, 위에 적힌 문장만 새로 말한다.
+
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음과 위에 적힌 말뿐이다.
+사운드: 조용한 실내의 낮은 공조음. 함성·군중 소리·박수 없음, 화면에 없는 사람의 목소리 없음.</pre></details>
+</div></div></article>
+<article class="shot ok talk" id="s38a">
+<header><span class="no">V S2-23</span><h3>샷 38a</h3><span class="dur">5초</span><span class="badge ok">이미지 정상</span></header>
+<div class="body">
+<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058433881_21348ea9fd5e4ba29883a5f3b349a447.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058433881_21348ea9fd5e4ba29883a5f3b349a447.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 38 시작 이미지"></a><figcaption><b>지금 이미지</b> 두 손을 휠에 얹고 왼쪽 위를 보며 장난스럽게 웃는 드라이버. 전경에 엔지니어 어깨.</figcaption></figure>
+<div class="info">
+<p class="expect">짧은 주고받기 2. 선우가 주도권을 되찾으려 한다.</p>
+<div class="speech"><span class="who">선우 · 대사</span><q>첫날부터 남의 운전 평가하고.</q><span class="calc">12음절 ÷ 3 + 1 → 5초</span></div>
+<table>
+<tr><th>카메라 무브먼트</th><td>줌 인 (Zoom In) <code>zoom_in</code></td></tr>
+<tr><th>리듬</th><td>한 테이크 <code>one_shot</code></td></tr>
+<tr><th>테이크</th><td>1테이크</td></tr>
+<tr><th>참조</th><td>시작 이미지(샷 38) · 선우 턴어라운드 · 선우 표정 시트 · 도하 턴어라운드 · 선우 목소리(오디오) — 샷 26을 뽑은 뒤 연결</td></tr>
+</table>
+<details><summary>영상 프롬프트 전문</summary><pre>{{Image 1}}은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+{{Image 2}}은 레이싱 드라이버의 참조(턴어라운드)다.
+{{Image 3}}은 레이싱 드라이버의 얼굴 참조(표정 시트)다.
+{{Image 4}}은 신입 엔지니어의 참조(턴어라운드)다.
+인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
+
+레이싱 드라이버가 휠에 손을 얹은 채 옆에 선 신입을 올려다보며 놀리듯 말한다. 샷이 시작되면 바로 말한다. 장난기가 돌아온 얼굴이다.
+
+카메라: 슬로 줌 인(Slow Zoom In) · 미디엄 클로즈업(MCU) · 오버 더 숄더(OTS) — 엔지니어의 어깨 너머로 드라이버 쪽으로 아주 조금 좁힌다.
+
+레이싱 드라이버(엔지니어에게, 놀리듯): 첫날부터 남의 운전 평가하고.
+
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음과 위에 적힌 말뿐이다.
+사운드: 조용한 실내의 낮은 공조음. 함성·군중 소리·박수 없음, 화면에 없는 사람의 목소리 없음.</pre></details>
+</div></div></article>
+<article class="shot bad talk" id="s37b">
+<header><span class="no">V S2-24</span><h3>샷 37b</h3><span class="dur">4초</span><span class="badge bad">이미지 불량</span></header>
+<div class="body">
+<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058447611_efbcaad0f265405a96cde77a01f89be2.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058447611_efbcaad0f265405a96cde77a01f89be2.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 37 시작 이미지"></a><figcaption><b>지금 이미지</b> 놀란 얼굴로 아래를 보는 엔지니어.<p class="issue"><b>문제</b> 얼굴과 머리가 참조와 다른 사람이다. 재킷 색도 다르고 뒤 시트가 비어 있다.</p></figcaption></figure>
+<div class="info">
+<p class="expect">짧은 주고받기 3.</p>
+<div class="speech"><span class="who">도하 · 대사</span><q>평가한 건 아닌데요.</q><span class="calc">8음절 ÷ 3 + 1 → 4초</span></div>
+<table>
+<tr><th>카메라 무브먼트</th><td>고정 (Static) <code>static</code></td></tr>
+<tr><th>리듬</th><td>한 테이크 <code>one_shot</code></td></tr>
+<tr><th>테이크</th><td>1테이크</td></tr>
+<tr><th>참조</th><td>시작 이미지(샷 37) · 도하 턴어라운드 · 도하 표정 시트 · 도하 목소리(오디오)</td></tr>
+</table>
+<details><summary>영상 프롬프트 전문</summary><pre>{{Image 1}}은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+{{Image 2}}은 신입 엔지니어의 참조(턴어라운드)다.
+{{Image 3}}은 신입 엔지니어의 얼굴 참조(표정 시트)다.
+인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
+
+신입 엔지니어가 놀림을 진지하게 받아 정정한다. 샷이 시작되면 바로 말한다. 꾸밈없는 말투다.
+
+카메라: 정지샷(Static Shot) · 미디엄 클로즈업(MCU) — 고정된 화면에서 얼굴을 본다.
+
+신입 엔지니어(드라이버에게, 억울한 듯 담담하게): 평가한 건 아닌데요.
+참조 오디오는 목소리의 음색만 알려 준다. 그 안의 말·문장·소리는 영상에 넣지 않고, 위에 적힌 문장만 새로 말한다.
+
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음과 위에 적힌 말뿐이다.
+사운드: 조용한 실내의 낮은 공조음. 함성·군중 소리·박수 없음, 화면에 없는 사람의 목소리 없음.</pre></details>
+</div></div></article>
+<article class="shot ok talk" id="s38b">
+<header><span class="no">V S2-25</span><h3>샷 38b</h3><span class="dur">4초</span><span class="badge ok">이미지 정상</span></header>
+<div class="body">
+<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058433881_21348ea9fd5e4ba29883a5f3b349a447.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058433881_21348ea9fd5e4ba29883a5f3b349a447.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 38 시작 이미지"></a><figcaption><b>지금 이미지</b> 두 손을 휠에 얹고 왼쪽 위를 보며 장난스럽게 웃는 드라이버. 전경에 엔지니어 어깨.</figcaption></figure>
+<div class="info">
+<p class="expect">짧은 주고받기 4.</p>
+<div class="speech"><span class="who">선우 · 대사</span><q>그럼?</q><span class="calc">2음절 ÷ 3 + 1 → 4초</span></div>
+<table>
+<tr><th>카메라 무브먼트</th><td>달리 인 (Dolly In) <code>dolly_in</code></td></tr>
+<tr><th>리듬</th><td>한 테이크 <code>one_shot</code></td></tr>
+<tr><th>테이크</th><td>1테이크</td></tr>
+<tr><th>참조</th><td>시작 이미지(샷 38) · 선우 턴어라운드 · 선우 표정 시트 · 도하 턴어라운드 · 선우 목소리(오디오) — 샷 26을 뽑은 뒤 연결</td></tr>
+</table>
+<details><summary>영상 프롬프트 전문</summary><pre>{{Image 1}}은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+{{Image 2}}은 레이싱 드라이버의 참조(턴어라운드)다.
+{{Image 3}}은 레이싱 드라이버의 얼굴 참조(표정 시트)다.
+{{Image 4}}은 신입 엔지니어의 참조(턴어라운드)다.
+인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
+
+레이싱 드라이버가 재미있다는 듯 웃으며 짧게 되묻는다. 샷이 시작되면 바로 말한다.
+
+카메라: 달리 인(Dolly In) · 미디엄 클로즈업(MCU) · 오버 더 숄더(OTS) — 드라이버 쪽으로 아주 느리게 다가간다.
+
+레이싱 드라이버(엔지니어에게, 웃으며 되묻는다): 그럼?
+
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음과 위에 적힌 말뿐이다.
+사운드: 조용한 실내의 낮은 공조음. 함성·군중 소리·박수 없음, 화면에 없는 사람의 목소리 없음.</pre></details>
+</div></div></article>
+<article class="shot bad talk" id="s37c">
+<header><span class="no">V S2-26</span><h3>샷 37c</h3><span class="dur">4초</span><span class="badge bad">이미지 불량</span></header>
+<div class="body">
+<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058447611_efbcaad0f265405a96cde77a01f89be2.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058447611_efbcaad0f265405a96cde77a01f89be2.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 37 시작 이미지"></a><figcaption><b>지금 이미지</b> 놀란 얼굴로 아래를 보는 엔지니어.<p class="issue"><b>문제</b> 얼굴과 머리가 참조와 다른 사람이다. 재킷 색도 다르고 뒤 시트가 비어 있다.</p></figcaption></figure>
+<div class="info">
+<p class="expect">짧은 주고받기 5. 도하다운 한마디.</p>
+<div class="speech"><span class="who">도하 · 대사</span><q>데이터가 그래서요.</q><span class="calc">8음절 ÷ 3 + 1 → 4초</span></div>
+<table>
+<tr><th>카메라 무브먼트</th><td>줌 인 (Zoom In) <code>zoom_in</code></td></tr>
+<tr><th>리듬</th><td>한 테이크 <code>one_shot</code></td></tr>
+<tr><th>테이크</th><td>1테이크</td></tr>
+<tr><th>참조</th><td>시작 이미지(샷 37) · 도하 턴어라운드 · 도하 표정 시트 · 도하 목소리(오디오)</td></tr>
+</table>
+<details><summary>영상 프롬프트 전문</summary><pre>{{Image 1}}은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+{{Image 2}}은 신입 엔지니어의 참조(턴어라운드)다.
+{{Image 3}}은 신입 엔지니어의 얼굴 참조(표정 시트)다.
+인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
+
+신입 엔지니어가 있는 그대로 답한다. 샷이 시작되면 바로 말한다. 변명도 자랑도 아닌 담백한 얼굴이다.
+
+카메라: 슬로 줌 인(Slow Zoom In) · 미디엄 클로즈업(MCU) — 얼굴 쪽으로 아주 조금 좁힌다.
+
+신입 엔지니어(드라이버에게, 꾸밈없이): 데이터가 그래서요.
+참조 오디오는 목소리의 음색만 알려 준다. 그 안의 말·문장·소리는 영상에 넣지 않고, 위에 적힌 문장만 새로 말한다.
+
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음과 위에 적힌 말뿐이다.
+사운드: 조용한 실내의 낮은 공조음. 함성·군중 소리·박수 없음, 화면에 없는 사람의 목소리 없음.</pre></details>
+</div></div></article>
+<article class="shot minor mute" id="s39">
+<header><span class="no">V S2-27</span><h3>샷 39</h3><span class="dur">5초</span><span class="badge minor">이미지 경미</span></header>
+<div class="body">
+<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058447686_cb804bbed464406ea19ef65995af6f54.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058447686_cb804bbed464406ea19ef65995af6f54.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 39 시작 이미지"></a><figcaption><b>지금 이미지</b> 선 엔지니어가 내려다보고 앉은 드라이버가 올려다본다. 눈이 마주친다.<p class="issue"><b>문제</b> 전경의 페달과 검은 시트가 두 번째 리그로 읽힐 수 있다.</p></figcaption></figure>
+<div class="info">
+<p class="expect">두 사람이 처음 제대로 마주 보는 투 샷.</p>
+<div class="speech none">말 없음 · 현장음만</div>
+<table>
+<tr><th>카메라 무브먼트</th><td>사이드 트래킹 (Track Right) <code>truck_right</code></td></tr>
+<tr><th>리듬</th><td>한 테이크 <code>one_shot</code></td></tr>
+<tr><th>테이크</th><td>1테이크</td></tr>
+<tr><th>참조</th><td>시작 이미지(샷 39) · 선우 턴어라운드 · 선우 표정 시트 · 도하 턴어라운드 · 도하 표정 시트</td></tr>
+</table>
+<details><summary>영상 프롬프트 전문</summary><pre>{{Image 1}}은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+{{Image 2}}은 레이싱 드라이버의 참조(턴어라운드)다.
+{{Image 3}}은 레이싱 드라이버의 얼굴 참조(표정 시트)다.
+{{Image 4}}은 신입 엔지니어의 참조(턴어라운드)다.
+{{Image 5}}은 신입 엔지니어의 얼굴 참조(표정 시트)다.
+인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
+
+시트에 앉은 드라이버가 옆에 선 신입 엔지니어를 오래 올려다본다. 처음으로 이 신입의 얼굴을 제대로 본다. 두 사람 모두 말하지 않는다.
+
+카메라: 사이드 트래킹(Side Tracking) · 미디엄 롱 샷(MLS) · 로우 앵글(Low Angle) · 투 샷(Two Shot) — 두 사람 옆을 아주 느리게 미끄러진다.
+
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음뿐이다.
+사운드: 조용한 실내의 낮은 공조음. 함성·군중 소리·박수 없음, 화면에 없는 사람의 목소리 없음.</pre></details>
+</div></div></article>
+<article class="shot minor talk takes" id="s40">
+<header><span class="no">V S2-28</span><h3>샷 40</h3><span class="dur">4초</span><span class="badge minor">이미지 경미</span><span class="badge takes">2테이크</span></header>
+<div class="body">
+<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058434413_0e70175f7e5a4415b11dbc8129c51720.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058434413_0e70175f7e5a4415b11dbc8129c51720.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 40 시작 이미지"></a><figcaption><b>지금 이미지</b> 땀 맺힌 진지한 얼굴로 왼쪽 위를 본다.<p class="issue"><b>문제</b> 칼라에 세로 글자 일부가 보인다.</p></figcaption></figure>
+<div class="info">
+<p class="expect">관심이 생긴 순간. 2테이크.</p>
+<div class="speech"><span class="who">선우 · 대사</span><q>… 이름이 뭐예요?</q><span class="calc">6음절 ÷ 3 + 1 → 4초</span></div>
+<table>
+<tr><th>카메라 무브먼트</th><td>달리 인 (Dolly In) <code>dolly_in</code></td></tr>
+<tr><th>리듬</th><td>한 테이크 <code>one_shot</code></td></tr>
+<tr><th>테이크</th><td>2테이크</td></tr>
+<tr><th>참조</th><td>시작 이미지(샷 40) · 선우 턴어라운드 · 선우 표정 시트 · 선우 목소리(오디오) — 샷 26을 뽑은 뒤 연결</td></tr>
+</table>
+<details><summary>영상 프롬프트 전문</summary><pre>{{Image 1}}은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+{{Image 2}}은 레이싱 드라이버의 참조(턴어라운드)다.
+{{Image 3}}은 레이싱 드라이버의 얼굴 참조(표정 시트)다.
+인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
+
+레이싱 드라이버가 웃음을 거두고 신입을 올려다보며 묻는다. 샷이 시작되면 바로 말한다. 장난이 빠진 진지한 눈이다.
+
+카메라: 달리 인(Dolly In) · 클로즈업(CU) — 얼굴 쪽으로 아주 느리게 다가간다.
+
+레이싱 드라이버(엔지니어에게, 낮고 진지하게): … 이름이 뭐예요?
+
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음과 위에 적힌 말뿐이다.
+사운드: 조용한 실내의 낮은 공조음. 함성·군중 소리·박수 없음, 화면에 없는 사람의 목소리 없음.</pre></details>
+</div></div></article>
+<article class="shot minor mute" id="s41">
+<header><span class="no">V S2-29</span><h3>샷 41</h3><span class="dur">4초</span><span class="badge minor">이미지 경미</span></header>
+<div class="body">
+<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058491346_7cd25932581a4c0183a6f7aae816fe1f.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058491346_7cd25932581a4c0183a6f7aae816fe1f.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 41 시작 이미지"></a><figcaption><b>지금 이미지</b> 입술을 조금 벌리고 오른쪽 아래를 보는 엔지니어.<p class="issue"><b>문제</b> 방이 더 밝은 청록빛이고 모니터 월이 없다.</p></figcaption></figure>
+<div class="info">
+<p class="expect">리액션. 이름은 다음 씬에서 답한다.</p>
+<div class="speech none">말 없음 · 현장음만</div>
+<table>
+<tr><th>카메라 무브먼트</th><td>고정 (Static) <code>static</code></td></tr>
+<tr><th>리듬</th><td>한 테이크 <code>one_shot</code></td></tr>
+<tr><th>테이크</th><td>1테이크</td></tr>
+<tr><th>참조</th><td>시작 이미지(샷 41) · 도하 턴어라운드 · 도하 표정 시트</td></tr>
+</table>
+<details><summary>영상 프롬프트 전문</summary><pre>{{Image 1}}은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+{{Image 2}}은 신입 엔지니어의 참조(턴어라운드)다.
+{{Image 3}}은 신입 엔지니어의 얼굴 참조(표정 시트)다.
+인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
+
+이름을 물어 올 줄 몰랐던 신입 엔지니어가 잠깐 멈칫한다. 말하지 않는다.
+
+카메라: 정지샷(Static Shot) · 미디엄 클로즈업(MCU) — 고정된 화면에서 얼굴을 본다.
+
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음뿐이다.
+사운드: 조용한 실내의 낮은 공조음. 함성·군중 소리·박수 없음, 화면에 없는 사람의 목소리 없음.</pre></details>
+</div></div></article>
+<article class="shot bad mute" id="s42">
+<header><span class="no">V S2-30</span><h3>샷 42</h3><span class="dur">5초</span><span class="badge bad">이미지 불량</span></header>
+<div class="body">
+<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058444169_632e367032d7400aba7b202f88b976c4.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058444169_632e367032d7400aba7b202f88b976c4.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 42 시작 이미지"></a><figcaption><b>지금 이미지</b> 무릎 위 흰 헬멧을 두 손으로 잡고 내려다본다.<p class="issue"><b>문제</b> 머리와 얼굴이 참조와 다른 사람이다. 방도 다르다.</p></figcaption></figure>
+<div class="info">
+<p class="expect">헬멧 버릇으로 넘어가는 이음 샷.</p>
+<div class="speech none">말 없음 · 현장음만</div>
+<table>
+<tr><th>카메라 무브먼트</th><td>틸트 다운 (Tilt Down) <code>tilt_down</code></td></tr>
+<tr><th>리듬</th><td>한 테이크 <code>one_shot</code></td></tr>
+<tr><th>테이크</th><td>1테이크</td></tr>
+<tr><th>참조</th><td>시작 이미지(샷 42) · 선우 턴어라운드 · 선우 표정 시트 · 헬멧 소품</td></tr>
+</table>
+<details><summary>영상 프롬프트 전문</summary><pre>{{Image 1}}은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+{{Image 2}}은 레이싱 드라이버의 참조(턴어라운드)다.
+{{Image 3}}은 레이싱 드라이버의 얼굴 참조(표정 시트)다.
+{{Image 4}}은 흰 헬멧의 참조다.
+인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
+
+레이싱 드라이버가 옆에 둔 흰 헬멧을 집어 무릎에 올린다. 방금 들은 말을 속으로 되새기는 듯 헬멧을 내려다본다.
+
+카메라: 틸트 다운(Tilt Down) · 미디엄 샷(MS) · 측면 — 얼굴에서 무릎 위 헬멧으로 느리게 내려간다.
+
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음뿐이다.
+사운드: 조용한 실내의 낮은 공조음. 함성·군중 소리·박수 없음, 화면에 없는 사람의 목소리 없음.</pre></details>
+</div></div></article>
+<article class="shot bad mute" id="s43">
+<header><span class="no">V S2-31</span><h3>샷 43</h3><span class="dur">4초</span><span class="badge bad">이미지 불량</span></header>
+<div class="body">
+<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058444334_28834cd15e2447ac941fbd66f621046a.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058444334_28834cd15e2447ac941fbd66f621046a.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 43 시작 이미지"></a><figcaption><b>지금 이미지</b> 장갑 낀 손이 턱끈을 조인다.<p class="issue"><b>문제</b> 헬멧을 다른 사람이 쓰고 있다(사람이 한 명 더). 헬멧 모양도 참조와 다르다.</p></figcaption></figure>
+<div class="info">
+<p class="expect">헬멧 턱끈을 두 번 조이는 버릇을 심는 인서트. 불길하지 않게, 귀여운 습관으로.</p>
+<div class="speech none">말 없음 · 현장음만</div>
+<table>
+<tr><th>카메라 무브먼트</th><td>고정 (Static) <code>static</code></td></tr>
+<tr><th>리듬</th><td>한 테이크 <code>one_shot</code></td></tr>
+<tr><th>테이크</th><td>1테이크</td></tr>
+<tr><th>참조</th><td>시작 이미지(샷 43) · 선우 턴어라운드 · 헬멧 소품</td></tr>
+</table>
+<details><summary>영상 프롬프트 전문</summary><pre>{{Image 1}}은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+{{Image 2}}은 레이싱 드라이버의 참조(턴어라운드)다.
+{{Image 3}}은 흰 헬멧의 참조다.
+인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
+
+무릎 위에 놓인 흰 헬멧의 턱끈을 드라이버의 손이 두 번 당겨 조인다. 몸에 밴 버릇이다.
+
+카메라: 정지샷(Static Shot) · 인서트(Insert) — 턱끈을 조이는 손을 고정해서 본다.
+
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음뿐이다.
+사운드: 조용한 실내의 낮은 공조음. 함성·군중 소리·박수 없음, 화면에 없는 사람의 목소리 없음.</pre></details>
+</div></div></article>
+<article class="shot bad talk" id="s44">
+<header><span class="no">V S2-32</span><h3>샷 44</h3><span class="dur">6초</span><span class="badge bad">이미지 불량</span></header>
+<div class="body">
+<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058530535_6ee12df01eab42a4bb563e74df6f9cf1.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058530535_6ee12df01eab42a4bb563e74df6f9cf1.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 44 시작 이미지"></a><figcaption><b>지금 이미지</b> 모니터 뭉치 뒤에 서서 오른쪽 아래를 보는 엔지니어.<p class="issue"><b>문제</b> 뒤 리그 시트가 비어 있다(드라이버 없음).</p></figcaption></figure>
+<div class="info">
+<p class="expect">도하가 버릇을 알아본다.</p>
+<div class="speech"><span class="who">도하 · 대사</span><q>그거 두 번 조이는 거, 징크스예요?</q><span class="calc">13음절 ÷ 3 + 1 → 6초</span></div>
+<table>
+<tr><th>카메라 무브먼트</th><td>줌 인 (Zoom In) <code>zoom_in</code></td></tr>
+<tr><th>리듬</th><td>한 테이크 <code>one_shot</code></td></tr>
+<tr><th>테이크</th><td>1테이크</td></tr>
+<tr><th>참조</th><td>시작 이미지(샷 44) · 도하 턴어라운드 · 도하 표정 시트 · 도하 목소리(오디오)</td></tr>
+</table>
+<details><summary>영상 프롬프트 전문</summary><pre>{{Image 1}}은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+{{Image 2}}은 신입 엔지니어의 참조(턴어라운드)다.
+{{Image 3}}은 신입 엔지니어의 얼굴 참조(표정 시트)다.
+인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
+
+신입 엔지니어가 드라이버의 손을 보다가 무심코 묻는다. 샷이 시작되면 바로 말한다. 관찰하는 게 몸에 밴 사람의 순수한 호기심이다.
+
+카메라: 슬로 줌 인(Slow Zoom In) · 미디엄 샷(MS) — 얼굴 쪽으로 아주 조금 좁힌다.
+
+신입 엔지니어(드라이버에게, 무심코 궁금해서): 그거 두 번 조이는 거, 징크스예요?
+참조 오디오는 목소리의 음색만 알려 준다. 그 안의 말·문장·소리는 영상에 넣지 않고, 위에 적힌 문장만 새로 말한다.
+
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음과 위에 적힌 말뿐이다.
+사운드: 조용한 실내의 낮은 공조음. 함성·군중 소리·박수 없음, 화면에 없는 사람의 목소리 없음.</pre></details>
+</div></div></article>
+<article class="shot ok talk" id="s45">
+<header><span class="no">V S2-33</span><h3>샷 45</h3><span class="dur">7초</span><span class="badge ok">이미지 정상</span></header>
+<div class="body">
+<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058444543_bbc87bbd65b74fd6947236ef15de33e3.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058444543_bbc87bbd65b74fd6947236ef15de33e3.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 45 시작 이미지"></a><figcaption><b>지금 이미지</b> 멋쩍게 웃으며 앞 거치대의 헬멧에 한 손을 얹은 드라이버.</figcaption></figure>
+<div class="info">
+<p class="expect">선우의 귀여운 면.</p>
+<div class="speech"><span class="who">선우 · 대사</span><q>… 안 조이면 찝찝해서. 버릇이에요.</q><span class="calc">13음절 ÷ 3 + 1 + 뜸 1 → 7초</span></div>
+<table>
+<tr><th>카메라 무브먼트</th><td>고정 (Static) <code>static</code></td></tr>
+<tr><th>리듬</th><td>한 테이크 <code>one_shot</code></td></tr>
+<tr><th>테이크</th><td>1테이크</td></tr>
+<tr><th>참조</th><td>시작 이미지(샷 45) · 선우 턴어라운드 · 선우 표정 시트 · 헬멧 소품 · 선우 목소리(오디오) — 샷 26을 뽑은 뒤 연결</td></tr>
+</table>
+<details><summary>영상 프롬프트 전문</summary><pre>{{Image 1}}은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+{{Image 2}}은 레이싱 드라이버의 참조(턴어라운드)다.
+{{Image 3}}은 레이싱 드라이버의 얼굴 참조(표정 시트)다.
+{{Image 4}}은 흰 헬멧의 참조다.
+인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
+
+버릇을 들킨 레이싱 드라이버가 헬멧에 손을 얹은 채 멋쩍게 웃으며 잠깐 머뭇거리다가, 옆에 선 신입에게 답한다. 들킨 게 조금 부끄러운 얼굴이다.
+
+카메라: 정지샷(Static Shot) · 미디엄 샷(MS) · 측면 — 고정된 화면에서 헬멧에 손을 얹은 드라이버를 본다.
+
+레이싱 드라이버(엔지니어에게, 멋쩍게 웃으며): … 안 조이면 찝찝해서. 버릇이에요.
+
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음과 위에 적힌 말뿐이다.
+사운드: 조용한 실내의 낮은 공조음. 함성·군중 소리·박수 없음, 화면에 없는 사람의 목소리 없음.</pre></details>
+</div></div></article>
+<article class="shot ok talk takes" id="s46">
+<header><span class="no">V S2-34</span><h3>샷 46</h3><span class="dur">4초</span><span class="badge ok">이미지 정상</span><span class="badge takes">2테이크</span></header>
+<div class="body">
+<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058436865_03978ed536ca4acea8b65118202dd027.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058436865_03978ed536ca4acea8b65118202dd027.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 46 시작 이미지"></a><figcaption><b>지금 이미지</b> 한 손을 휠에 얹고 왼쪽 위를 보며 편안하게 웃는 드라이버. 전경에 엔지니어 어깨.<p class="issue"><b>문제</b> 주행 화면이 꺼져 있다(다음 샷 48은 켜져 있음).</p></figcaption></figure>
+<div class="info">
+<p class="expect">새로 넣은 대사. 선우가 먼저 손을 내민다.</p>
+<div class="speech"><span class="who">선우 · 대사</span><q>9번, 한 번 더 가볼까요?</q><span class="calc">9음절 ÷ 3 + 1 → 4초</span></div>
+<table>
+<tr><th>카메라 무브먼트</th><td>달리 아웃 (Dolly Out) <code>dolly_out</code></td></tr>
+<tr><th>리듬</th><td>한 테이크 <code>one_shot</code></td></tr>
+<tr><th>테이크</th><td>2테이크</td></tr>
+<tr><th>참조</th><td>시작 이미지(샷 46) · 선우 턴어라운드 · 선우 표정 시트 · 도하 턴어라운드 · 선우 목소리(오디오) — 샷 26을 뽑은 뒤 연결</td></tr>
+</table>
+<details><summary>영상 프롬프트 전문</summary><pre>{{Image 1}}은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+{{Image 2}}은 레이싱 드라이버의 참조(턴어라운드)다.
+{{Image 3}}은 레이싱 드라이버의 얼굴 참조(표정 시트)다.
+{{Image 4}}은 신입 엔지니어의 참조(턴어라운드)다.
+인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
+
+레이싱 드라이버가 눈을 들어 옆에 선 신입을 보며 먼저 제안한다. 샷이 시작되면 바로 말한다. 방어가 풀린 편안한 미소다.
+
+카메라: 달리 아웃(Dolly Out) · 미디엄 샷(MS) · 오버 더 숄더(OTS) — 드라이버에게서 아주 느리게 물러나 두 사람을 함께 담는다.
+
+레이싱 드라이버(엔지니어에게, 편안하게 웃으며): 구번, 한 번 더 가볼까요?
+
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음과 위에 적힌 말뿐이다.
+사운드: 조용한 실내의 낮은 공조음. 함성·군중 소리·박수 없음, 화면에 없는 사람의 목소리 없음.</pre></details>
+</div></div></article>
+<article class="shot minor mute" id="s47">
+<header><span class="no">V S2-35</span><h3>샷 47</h3><span class="dur">4초</span><span class="badge minor">이미지 경미</span></header>
+<div class="body">
+<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058547320_c805b4bf38ee45f0b1ffe1b00606ef2a.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058547320_c805b4bf38ee45f0b1ffe1b00606ef2a.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 47 시작 이미지"></a><figcaption><b>지금 이미지</b> 곡면 모니터 뒤에서 오른쪽 아래를 보는 엔지니어.<p class="issue"><b>문제</b> 옆 모니터에 글자 줄(판독 불가).</p></figcaption></figure>
+<div class="info">
+<p class="expect">도하의 대답은 끄덕임.</p>
+<div class="speech none">말 없음 · 현장음만</div>
+<table>
+<tr><th>카메라 무브먼트</th><td>고정 (Static) <code>static</code></td></tr>
+<tr><th>리듬</th><td>한 테이크 <code>one_shot</code></td></tr>
+<tr><th>테이크</th><td>1테이크</td></tr>
+<tr><th>참조</th><td>시작 이미지(샷 47) · 도하 턴어라운드 · 도하 표정 시트</td></tr>
+</table>
+<details><summary>영상 프롬프트 전문</summary><pre>{{Image 1}}은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+{{Image 2}}은 신입 엔지니어의 참조(턴어라운드)다.
+{{Image 3}}은 신입 엔지니어의 얼굴 참조(표정 시트)다.
+인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
+
+뜻밖의 제안에 신입 엔지니어가 잠깐 놀랐다가, 작게 고개를 끄덕인다. 말하지 않는다.
+
+카메라: 정지샷(Static Shot) · 미디엄 클로즈업(MCU) — 고정된 화면에서 얼굴을 본다.
+
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음뿐이다.
+사운드: 조용한 실내의 낮은 공조음. 함성·군중 소리·박수 없음, 화면에 없는 사람의 목소리 없음.</pre></details>
+</div></div></article>
+<article class="shot ok mute" id="s48">
+<header><span class="no">V S2-36</span><h3>샷 48</h3><span class="dur">6초</span><span class="badge ok">이미지 정상</span></header>
+<div class="body">
+<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058437285_61ab328c028f4149bb02c8cacdf67b39.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058437285_61ab328c028f4149bb02c8cacdf67b39.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 48 시작 이미지"></a><figcaption><b>지금 이미지</b> 드라이버의 뒷머리와 어깨 너머로 삼면 화면의 트랙과 다가오는 코너.<p class="issue"><b>문제</b> 흰 장갑을 꼈다(샷 19·38·46은 맨손).</p></figcaption></figure>
+<div class="info">
+<p class="expect">다시 9번 코너로. 속도감이 돌아온다.</p>
+<div class="speech none">말 없음 · 현장음만</div>
+<table>
+<tr><th>카메라 무브먼트</th><td>달리 인 (Dolly In) <code>dolly_in</code></td></tr>
+<tr><th>리듬</th><td>한 테이크 <code>one_shot</code></td></tr>
+<tr><th>테이크</th><td>1테이크</td></tr>
+<tr><th>참조</th><td>시작 이미지(샷 48) · 선우 턴어라운드</td></tr>
+</table>
+<details><summary>영상 프롬프트 전문</summary><pre>{{Image 1}}은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+{{Image 2}}은 레이싱 드라이버의 참조(턴어라운드)다.
+인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
+
+레이싱 드라이버가 시뮬레이터를 다시 켜고 가상 트랙을 달린다. 화면 속에서 문제의 코너가 빠르게 다가온다.
+
+카메라: 달리 인(Dolly In) · 오버 더 숄더(OTS) · 리어 샷(Rear Shot) — 드라이버의 어깨 너머로 주행 화면을 향해 느리게 다가간다.
+
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음뿐이다.
+사운드: 조용한 실내의 낮은 공조음, 시뮬레이터 스피커에서 나는 엔진음. 함성·군중 소리·박수 없음, 화면에 없는 사람의 목소리 없음.</pre></details>
+</div></div></article>
+<article class="shot ok mute" id="s49">
+<header><span class="no">V S2-37</span><h3>샷 49</h3><span class="dur">4초</span><span class="badge ok">이미지 정상</span></header>
+<div class="body">
+<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058437474_9c0a8e52ab564b87bdb28d3166b4a976.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058437474_9c0a8e52ab564b87bdb28d3166b4a976.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 49 시작 이미지"></a><figcaption><b>지금 이미지</b> 흰·파랑 레이싱화가 페달을 밟는다.</figcaption></figure>
+<div class="info">
+<p class="expect">이번엔 일찍 밟는다. 발로 보여 주는 변화.</p>
+<div class="speech none">말 없음 · 현장음만</div>
+<table>
+<tr><th>카메라 무브먼트</th><td>고정 (Static) <code>static</code></td></tr>
+<tr><th>리듬</th><td>한 테이크 <code>one_shot</code></td></tr>
+<tr><th>테이크</th><td>1테이크</td></tr>
+<tr><th>참조</th><td>시작 이미지(샷 49) · 선우 턴어라운드</td></tr>
+</table>
+<details><summary>영상 프롬프트 전문</summary><pre>{{Image 1}}은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+{{Image 2}}은 레이싱 드라이버의 참조(턴어라운드)다.
+인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
+
+코너 앞에서 드라이버의 발이 브레이크 페달을 밟는다. 조금 전보다 아주 조금 이르게.
+
+카메라: 정지샷(Static Shot) · 인서트(Insert) · 로우 앵글(Low Angle) — 페달 위의 발을 고정해서 본다.
+
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음뿐이다.
+사운드: 조용한 실내의 낮은 공조음, 시뮬레이터 스피커에서 나는 엔진음. 함성·군중 소리·박수 없음, 화면에 없는 사람의 목소리 없음.</pre></details>
+</div></div></article>
+<article class="shot bad talk" id="s50">
+<header><span class="no">V S2-38</span><h3>샷 50</h3><span class="dur">7초</span><span class="badge bad">이미지 불량</span></header>
+<div class="body">
+<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058439646_6074cf8bbdd74142a1ed9ae3428a9472.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058439646_6074cf8bbdd74142a1ed9ae3428a9472.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 50 시작 이미지"></a><figcaption><b>지금 이미지</b> 방 가운데 서서 오른쪽을 보는 엔지니어.<p class="issue"><b>문제</b> 뒤 리그 시트가 비어 있다(화면은 주행 중인데 드라이버 없음).</p></figcaption></figure>
+<div class="info">
+<p class="expect">내레이션 1. 도하는 입을 열지 않는다.</p>
+<div class="speech"><span class="who">도하 · 내레이션</span><q>방금 저 사람, 9번에서 일찍 밟았어. 내 말 듣고.</q><span class="calc">18음절 ÷ 3 + 1 → 7초</span></div>
+<table>
+<tr><th>카메라 무브먼트</th><td>줌 인 (Zoom In) <code>zoom_in</code></td></tr>
+<tr><th>리듬</th><td>한 테이크 <code>one_shot</code></td></tr>
+<tr><th>테이크</th><td>1테이크</td></tr>
+<tr><th>참조</th><td>시작 이미지(샷 50) · 도하 턴어라운드 · 도하 표정 시트 · 도하 목소리(오디오)</td></tr>
+</table>
+<details><summary>영상 프롬프트 전문</summary><pre>{{Image 1}}은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+{{Image 2}}은 신입 엔지니어의 참조(턴어라운드)다.
+{{Image 3}}은 신입 엔지니어의 얼굴 참조(표정 시트)다.
+인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
+
+신입 엔지니어가 리그 옆에 서서 드라이버의 주행을 지켜본다. 샷이 시작되면 바로 내레이션이 나온다. 입은 다물고 있고, 방금 본 것을 알아챈 조용한 놀람이 얼굴에 스친다.
+
+카메라: 슬로 줌 인(Slow Zoom In) · 미디엄 샷(MS) — 지켜보는 얼굴 쪽으로 아주 느리게 좁힌다.
+
+신입 엔지니어(내레이션, 화면 밖 목소리, 속으로 하는 말): 방금 저 사람, 구번에서 일찍 밟았어. 내 말 듣고.
+참조 오디오는 목소리의 음색만 알려 준다. 그 안의 말·문장·소리는 영상에 넣지 않고, 위에 적힌 문장만 새로 말한다.
+
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음과 위에 적힌 말뿐이다.
+사운드: 조용한 실내의 낮은 공조음, 시뮬레이터 스피커에서 나는 엔진음. 함성·군중 소리·박수 없음, 화면에 없는 사람의 목소리 없음.</pre></details>
+</div></div></article>
+<article class="shot new talk takes" id="s51">
+<header><span class="no">노드 없음</span><h3>샷 51</h3><span class="dur">5초</span><span class="badge new">이미지 없음</span><span class="badge takes">2테이크</span></header>
+<div class="body">
+<figure><div class="noimg">시작 이미지 없음<br><small>새로 만들어야 하는 샷</small></div><figcaption><b>지금 이미지</b> 시작 이미지가 아직 없다.<p class="issue"><b>문제</b> 새로 만들어야 한다: 코너를 지난 드라이버가 어깨 너머로 돌아보며 머쓱하게 웃는 미디엄 클로즈업.</p></figcaption></figure>
+<div class="info">
+<p class="expect">내레이션 2. 선우가 돌아보며 웃는 얼굴. 시작 이미지를 새로 만들어야 한다.</p>
+<div class="speech"><span class="who">도하 · 내레이션</span><q>약점 들킨 것 같은데, 왜 웃지.</q><span class="calc">11음절 ÷ 3 + 1 → 5초</span></div>
+<table>
+<tr><th>카메라 무브먼트</th><td>고정 (Static) <code>static</code></td></tr>
+<tr><th>리듬</th><td>한 테이크 <code>one_shot</code></td></tr>
+<tr><th>테이크</th><td>2테이크</td></tr>
+<tr><th>참조</th><td>시작 이미지(샷 51) · 선우 턴어라운드 · 선우 표정 시트 · 도하 목소리(오디오)</td></tr>
+</table>
+<details><summary>영상 프롬프트 전문</summary><pre>{{Image 1}}은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+{{Image 2}}은 레이싱 드라이버의 참조(턴어라운드)다.
+{{Image 3}}은 레이싱 드라이버의 얼굴 참조(표정 시트)다.
+인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
+
+코너를 지난 레이싱 드라이버가 어깨 너머로 돌아보며, 들켜서 머쓱한 듯 씩 웃는다. 샷이 시작되면 바로 내레이션이 나온다. 드라이버는 말하지 않는다.
+
+카메라: 정지샷(Static Shot) · 미디엄 클로즈업(MCU) — 고정된 화면에서 돌아보는 얼굴을 본다.
+
+신입 엔지니어(내레이션, 화면 밖 목소리, 속으로 하는 말): 약점 들킨 것 같은데, 왜 웃지.
+참조 오디오는 목소리의 음색만 알려 준다. 그 안의 말·문장·소리는 영상에 넣지 않고, 위에 적힌 문장만 새로 말한다.
+
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음과 위에 적힌 말뿐이다.
+사운드: 조용한 실내의 낮은 공조음, 시뮬레이터 스피커에서 나는 엔진음. 함성·군중 소리·박수 없음, 화면에 없는 사람의 목소리 없음.</pre></details>
+</div></div></article>
+<article class="shot ok mute" id="s52">
+<header><span class="no">V S2-40</span><h3>샷 52</h3><span class="dur">4초</span><span class="badge ok">이미지 정상</span></header>
+<div class="body">
+<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058439857_8fd901664ff24fc1855949b17dada8d4.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058439857_8fd901664ff24fc1855949b17dada8d4.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 52 시작 이미지"></a><figcaption><b>지금 이미지</b> 모니터 뒤에서 오른쪽 아래를 보며 옅게 웃는 엔지니어.</figcaption></figure>
+<div class="info">
+<p class="expect">도하의 미소. 설렘의 시작.</p>
+<div class="speech none">말 없음 · 현장음만</div>
+<table>
+<tr><th>카메라 무브먼트</th><td>달리 인 (Dolly In) <code>dolly_in</code></td></tr>
+<tr><th>리듬</th><td>한 테이크 <code>one_shot</code></td></tr>
+<tr><th>테이크</th><td>1테이크</td></tr>
+<tr><th>참조</th><td>시작 이미지(샷 52) · 도하 턴어라운드 · 도하 표정 시트</td></tr>
+</table>
+<details><summary>영상 프롬프트 전문</summary><pre>{{Image 1}}은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+{{Image 2}}은 신입 엔지니어의 참조(턴어라운드)다.
+{{Image 3}}은 신입 엔지니어의 얼굴 참조(표정 시트)다.
+인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
+
+그 웃음을 본 신입 엔지니어의 입가에도 옅은 미소가 번진다. 스스로도 모르게 나온 표정이다. 말하지 않는다.
+
+카메라: 달리 인(Dolly In) · 미디엄 클로즈업(MCU) — 얼굴 쪽으로 아주 느리게 다가간다.
+
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음뿐이다.
+사운드: 조용한 실내의 낮은 공조음, 시뮬레이터 스피커에서 나는 엔진음. 함성·군중 소리·박수 없음, 화면에 없는 사람의 목소리 없음.</pre></details>
+</div></div></article>
+<article class="shot bad talk" id="s53">
+<header><span class="no">V S2-41</span><h3>샷 53</h3><span class="dur">8초</span><span class="badge bad">이미지 불량</span></header>
+<div class="body">
+<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058547382_6f706f79eec24cec94d8e9d4e64e3ac7.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058547382_6f706f79eec24cec94d8e9d4e64e3ac7.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 53 시작 이미지"></a><figcaption><b>지금 이미지</b> 선 엔지니어와 앉은 드라이버의 뒷모습, 앞에 주행 화면.<p class="issue"><b>문제</b> 엔지니어 재킷과 머리가 다르다. 모니터에 팀 이름 글자와 숫자표. 방이 다르다.</p></figcaption></figure>
+<div class="info">
+<p class="expect">씬의 마지막. 내레이션이 끝나면 페이드 아웃.</p>
+<div class="speech"><span class="who">도하 · 내레이션</span><q>근데 아까 트랙에서랑, 좀 다르게 웃었어.</q><span class="calc">16음절 ÷ 3 + 1 + 전환 1 → 8초</span></div>
+<table>
+<tr><th>카메라 무브먼트</th><td>달리 아웃 (Dolly Out) <code>dolly_out</code></td></tr>
+<tr><th>전환</th><td>페이드 아웃 (씬의 끝)</td></tr><tr><th>리듬</th><td>한 테이크 <code>one_shot</code></td></tr>
+<tr><th>테이크</th><td>1테이크</td></tr>
+<tr><th>참조</th><td>시작 이미지(샷 53) · 선우 턴어라운드 · 도하 턴어라운드 · 도하 목소리(오디오)</td></tr>
+</table>
+<details><summary>영상 프롬프트 전문</summary><pre>{{Image 1}}은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+{{Image 2}}은 레이싱 드라이버의 참조(턴어라운드)다.
+{{Image 3}}은 신입 엔지니어의 참조(턴어라운드)다.
+인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
+
+주행 화면 앞에 나란히 있는 두 사람의 뒷모습. 드라이버는 다시 달리고, 신입 엔지니어는 그 옆에 서서 지켜본다. 샷이 시작되면 바로 내레이션이 나온다. 처음보다 가까워진 거리다.
+
+카메라: 달리 아웃(Dolly Out) · 미디엄 롱 샷(MLS) · 리어 샷(Rear Shot) — 두 사람의 뒷모습에서 아주 느리게 물러난다.
+전환: 페이드 아웃(Fade Out) — 내레이션이 끝난 뒤 화면이 천천히 검게 어두워지며 끝난다.
+
+신입 엔지니어(내레이션, 화면 밖 목소리, 속으로 하는 말): 근데 아까 트랙에서랑, 좀 다르게 웃었어.
+참조 오디오는 목소리의 음색만 알려 준다. 그 안의 말·문장·소리는 영상에 넣지 않고, 위에 적힌 문장만 새로 말한다.
+
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음과 위에 적힌 말뿐이다.
+사운드: 조용한 실내의 낮은 공조음, 시뮬레이터 스피커에서 나는 엔진음. 함성·군중 소리·박수 없음, 화면에 없는 사람의 목소리 없음.</pre></details>
+</div></div></article>
+</div>
+<script>
+document.querySelectorAll('.filters button').forEach(function(b){b.addEventListener('click',function(){
+ document.querySelectorAll('.filters button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+ var f=b.dataset.f;document.querySelectorAll('.shot').forEach(function(s){s.style.display=(f==='all'||s.classList.contains(f)||(f==='bad'&&s.classList.contains('new')))?'':'none'})})});
+</script></body></html>
