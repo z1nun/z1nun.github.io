@@ -38,17 +38,16 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--acc);font-size:14px}
 </style></head><body><div class="wrap">
 <nav class="crumb" aria-label="위치"><a href="/drama/">드라마 제작 문서</a> › <a href="/drama/#last-lap">마지막 랩</a> › EP001 › S2</nav>
 <h1>S2 · 시뮬레이터실 첫 만남 — 노드 생성 계획</h1>
-<p class="sub">《마지막 랩》 EP001 · 캔버스 EP001-S2 · 2026-12-03 캔버스와 대조해 갱신 · 영상 노드 40개 생성 완료, 영상은 아직 하나도 뽑지 않았습니다. 시작 이미지 37장과 노드 설정이 캔버스와 같습니다.</p>
+<p class="sub">《마지막 랩》 EP001 · 캔버스 EP001-S2 · 2026-12-03 캔버스와 대조해 갱신 · 영상 노드 41개 생성 완료, 영상은 아직 하나도 뽑지 않았습니다. 불량 시작 이미지 15장을 다시 만들고 샷 51을 추가했습니다. 시작 이미지 38장과 노드 설정이 캔버스와 같습니다.</p>
 <div class="stats">
-<div class="stat"><b>40</b><span>영상 노드 (샷 51은 노드 없음)</span></div><div class="stat"><b>222초</b><span>노드 합계 길이 (약 3분 42초) · 샷 51 포함 시 +5초</span></div>
-<div class="stat"><b>약 4,440 cr</b><span>480p 1테이크 기준 (20cr/초)</span></div><div class="stat"><b>22</b><span>말이 있는 샷 (샷 51 포함)</span></div>
-<div class="stat"><b>5</b><span>멀티앵글 샷</span></div><div class="stat"><b>16</b><span>시작 이미지를 고쳐야 하는 샷</span></div></div>
+<div class="stat"><b>41</b><span>영상 노드</span></div><div class="stat"><b>227초</b><span>노드 합계 길이 (약 3분 47초)</span></div>
+<div class="stat"><b>약 4,540 cr</b><span>480p 1테이크 기준 (20cr/초)</span></div><div class="stat"><b>22</b><span>말이 있는 샷</span></div>
+<div class="stat"><b>5</b><span>멀티앵글 샷</span></div><div class="stat"><b>0</b><span>시작 이미지가 불량인 샷</span></div></div>
 
-<div class="note warn"><h4>영상을 돌리기 전에 남은 일</h4><ul>
-<li><b>시작 이미지 15장이 불량입니다</b> (샷 22, 22A, 24, 25A, 26, 27, 32, 35, 36, 39, 42, 43, 44, 50, 53). 리그 시트가 비어 있거나, 다른 사람 얼굴이거나, 글자·로고가 또렷합니다. 노드에는 지금 이미지가 그대로 연결돼 있습니다. 웹에서 같은 이미지 노드를 다시 뽑으면 연결은 유지됩니다.</li>
-<li><b>샷 51은 노드가 없습니다.</b> “선우가 돌아보며 머쓱하게 씩 웃는다”의 시작 이미지가 없어서 만들지 못했습니다. 이미지가 생기면 추가합니다.</li>
+<div class="note"><h4>영상을 돌리기 전에 남은 일</h4><ul>
+<li><b>불량 이미지는 없습니다.</b> 15장을 다시 만들었고 샷 51을 새로 만들었습니다. “경미”로 남은 샷은 카드에 이유를 적었습니다. 그중 샷 32(핵심 대사)는 얼굴만 크게 잡은 클로즈업이 아니라 조금 넓게 나왔습니다.</li>
 <li><b>선우 목소리.</b> 샷 26을 먼저 뽑아 채택한 테이크의 목소리를 나머지 선우 대사 8샷(24·34·36·38a·38b·40·45·46)에 연결하고, 그때 “참조 오디오는 음색만…” 줄을 넣습니다.</li>
-<li><b>장갑이 샷마다 다릅니다.</b> 샷 48은 흰 장갑, 샷 19·38·46은 맨손입니다.</li>
+<li><b>장갑.</b> 샷 48만 흰 장갑이고 나머지는 맨손입니다.</li>
 <li><b>캔버스 탭은 닫았다가 새로 엽니다.</b> 열려 있던 탭이 저장하면 MCP로 만든 내용을 덮어씁니다. 노드는 한 줄로 놓여 있어 정리는 웹에서 합니다.</li></ul></div>
 
 <h2>공통 설정 — 모든 노드에 똑같이</h2>
@@ -87,7 +86,7 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--acc);font-size:14px}
 <h2>샷별 계획 — 41샷</h2>
 <div class="legend"><span>왼쪽 그림은 캔버스에 지금 있는 시작 이미지입니다(눌러서 원본 보기).</span><span>영상은 이 화면에서 출발합니다.</span></div>
 <div class="filters" role="group" aria-label="샷 걸러 보기">
-<button data-f="all" aria-pressed="true">전체 41</button><button data-f="bad" aria-pressed="false">이미지 불량 16</button><button data-f="minor" aria-pressed="false">이미지 경미 10</button><button data-f="talk" aria-pressed="false">말 있는 샷 22</button><button data-f="multi" aria-pressed="false">멀티앵글 5</button><button data-f="takes" aria-pressed="false">여러 테이크</button></div>
+<button data-f="all" aria-pressed="true">전체 41</button><button data-f="bad" aria-pressed="false">이미지 불량 0</button><button data-f="minor" aria-pressed="false">이미지 경미 15</button><button data-f="talk" aria-pressed="false">말 있는 샷 22</button><button data-f="multi" aria-pressed="false">멀티앵글 5</button><button data-f="takes" aria-pressed="false">여러 테이크</button></div>
 <article class="shot ok mute" id="s18">
 <header><span class="no">V S2-01</span><h3>샷 18</h3><span class="dur">6초</span><span class="badge ok">이미지 정상</span></header>
 <div class="body">
@@ -212,10 +211,10 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--acc);font-size:14px}
 음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음뿐이다.
 사운드: 조용한 실내의 낮은 공조음, 시뮬레이터 스피커에서 나는 엔진음. 함성·군중 소리·박수 없음, 화면에 없는 사람의 목소리 없음.</pre></details>
 </div></div></article>
-<article class="shot bad mute" id="s22A">
-<header><span class="no">V S2-06</span><h3>샷 22A</h3><span class="dur">4초</span><span class="badge bad">이미지 불량</span></header>
+<article class="shot minor mute" id="s22A">
+<header><span class="no">V S2-06</span><h3>샷 22A</h3><span class="dur">4초</span><span class="badge minor">이미지 경미</span></header>
 <div class="body">
-<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058547445_8506a48df89c481caf39c762621d6388.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058547445_8506a48df89c481caf39c762621d6388.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 22A 시작 이미지"></a><figcaption><b>지금 이미지</b> 랜야드와 패스를 꽉 쥔 손, 턱과 입술까지.<p class="issue"><b>문제</b> 랜야드와 패스에 팀 이름 글자가 세 군데 또렷하다.</p></figcaption></figure>
+<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1059938966_f8552baae60d48f4867add83c59f951f.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1059938966_f8552baae60d48f4867add83c59f951f.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 22A 시작 이미지"></a><figcaption><b>지금 이미지</b> 가슴만 보이는 인서트. 손이 파란 끈을 카드 바로 위에서 움켜쥔다. 글자 없는 빈 카드. (재생성)<p class="issue"><b>문제</b> 쥔 곳이 카드가 아니라 끈이다. 재킷 어깨 색이 참조보다 밝다.</p></figcaption></figure>
 <div class="info">
 <p class="expect">말을 걸기 전의 망설임을 손으로 보여 주는 인서트.</p>
 <div class="speech none">말 없음 · 현장음만</div>
@@ -236,10 +235,10 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--acc);font-size:14px}
 음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음뿐이다.
 사운드: 조용한 실내의 낮은 공조음, 시뮬레이터 스피커에서 나는 엔진음. 함성·군중 소리·박수 없음, 화면에 없는 사람의 목소리 없음.</pre></details>
 </div></div></article>
-<article class="shot bad mute" id="s22">
-<header><span class="no">V S2-07</span><h3>샷 22</h3><span class="dur">5초</span><span class="badge bad">이미지 불량</span></header>
+<article class="shot ok mute" id="s22">
+<header><span class="no">V S2-07</span><h3>샷 22</h3><span class="dur">5초</span><span class="badge ok">이미지 정상</span></header>
 <div class="body">
-<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058424112_583197fef74e4849af993cf11b7cd790.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058424112_583197fef74e4849af993cf11b7cd790.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 22 시작 이미지"></a><figcaption><b>지금 이미지</b> 좌측에 선 엔지니어, 우측에 앉은 드라이버. 옆모습 2인.<p class="issue"><b>문제</b> 엔지니어가 시트 옆이 아니라 드라이버의 모니터 건너편에 서 있다(화면을 볼 수 없는 자리, 다음 샷들과 위치가 안 이어진다). 시트 머리 받침에 실제 브랜드를 닮은 글자, 뒤 모니터에 글자 줄.</p></figcaption></figure>
+<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1059903166_b0be723851df4bfa9de676c7fd5e3373.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1059903166_b0be723851df4bfa9de676c7fd5e3373.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 22 시작 이미지"></a><figcaption><b>지금 이미지</b> 리그 왼쪽 뒤에서 본 2인. 드라이버는 시트에서 휠을 잡고, 엔지니어는 시트 바로 옆에서 몸을 숙여 같은 주행 화면을 본다. (재생성)</figcaption></figure>
 <div class="info">
 <p class="expect">이음 샷. 도하가 데스크에서 리그 옆으로 옮겨 온 것을 보여 준다.</p>
 <div class="speech none">말 없음 · 현장음만</div>
@@ -291,10 +290,10 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--acc);font-size:14px}
 음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음과 위에 적힌 말뿐이다.
 사운드: 조용한 실내의 낮은 공조음. 함성·군중 소리·박수 없음, 화면에 없는 사람의 목소리 없음.</pre></details>
 </div></div></article>
-<article class="shot bad talk" id="s24">
-<header><span class="no">V S2-09</span><h3>샷 24</h3><span class="dur">4초</span><span class="badge bad">이미지 불량</span></header>
+<article class="shot ok talk" id="s24">
+<header><span class="no">V S2-09</span><h3>샷 24</h3><span class="dur">4초</span><span class="badge ok">이미지 정상</span></header>
 <div class="body">
-<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058444681_8304554a8e1e4398ae685e38becb5c1e.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058444681_8304554a8e1e4398ae685e38becb5c1e.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 24 시작 이미지"></a><figcaption><b>지금 이미지</b> 시트에 앉아 왼쪽 위를 보며 활짝 웃는 드라이버.<p class="issue"><b>문제</b> 뒤에 빈 리그가 한 대 더 있다(리그 두 대).</p></figcaption></figure>
+<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1059924975_928e4e13ad8c4fe4824b6945ba549543.jpg" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1059924975_928e4e13ad8c4fe4824b6945ba549543.jpg?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 24 시작 이미지"></a><figcaption><b>지금 이미지</b> 시트에 앉아 한 손을 휠에 두고 옅은 미소로 옆을 보는 드라이버. 뒤는 벽과 모니터 월. (재생성)<p class="issue"><b>문제</b> 시선이 위쪽보다는 옆에 가깝다.</p></figcaption></figure>
 <div class="info">
 <p class="expect">선우의 첫 반응. 앉아서 올려다보는 눈높이.</p>
 <div class="speech"><span class="who">선우 · 대사</span><q>어디요?</q><span class="calc">3음절 ÷ 3 + 1 → 4초</span></div>
@@ -347,10 +346,10 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--acc);font-size:14px}
 음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음과 위에 적힌 말뿐이다.
 사운드: 조용한 실내의 낮은 공조음. 함성·군중 소리·박수 없음, 화면에 없는 사람의 목소리 없음.</pre></details>
 </div></div></article>
-<article class="shot bad mute" id="s25A">
-<header><span class="no">V S2-11</span><h3>샷 25A</h3><span class="dur">4초</span><span class="badge bad">이미지 불량</span></header>
+<article class="shot ok mute" id="s25A">
+<header><span class="no">V S2-11</span><h3>샷 25A</h3><span class="dur">4초</span><span class="badge ok">이미지 정상</span></header>
 <div class="body">
-<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058426429_23673a67f02b47b8b63cce31eeca8c02.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058426429_23673a67f02b47b8b63cce31eeca8c02.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 25A 시작 이미지"></a><figcaption><b>지금 이미지</b> 굳어 가는 옅은 미소, 이마의 땀.<p class="issue"><b>문제</b> 어깨 패치에 실제 브랜드를 닮은 로고가 또렷하다.</p></figcaption></figure>
+<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1059905381_184ea2ee5e7b415b8b1efdf6e5529139.jpg" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1059905381_184ea2ee5e7b415b8b1efdf6e5529139.jpg?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 25A 시작 이미지"></a><figcaption><b>지금 이미지</b> 왼쪽 위를 보는 옅은 미소, 이마의 땀. 패치 없는 슈트. (재생성)</figcaption></figure>
 <div class="info">
 <p class="expect">리액션. 흔들렸다가 덮는 얼굴.</p>
 <div class="speech none">말 없음 · 현장음만</div>
@@ -372,10 +371,10 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--acc);font-size:14px}
 음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음뿐이다.
 사운드: 조용한 실내의 낮은 공조음. 함성·군중 소리·박수 없음, 화면에 없는 사람의 목소리 없음.</pre></details>
 </div></div></article>
-<article class="shot bad talk takes" id="s26">
-<header><span class="no">V S2-12</span><h3>샷 26</h3><span class="dur">7초</span><span class="badge bad">이미지 불량</span><span class="badge takes">2테이크</span></header>
+<article class="shot ok talk takes" id="s26">
+<header><span class="no">V S2-12</span><h3>샷 26</h3><span class="dur">7초</span><span class="badge ok">이미지 정상</span><span class="badge takes">2테이크</span></header>
 <div class="body">
-<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058447503_04158951b4ff4d2c9403a1a82fa0eb40.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058447503_04158951b4ff4d2c9403a1a82fa0eb40.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 26 시작 이미지"></a><figcaption><b>지금 이미지</b> 왼쪽 위를 보며 환하게 웃는 드라이버.<p class="issue"><b>문제</b> 헤드레스트에 큰 글자가 또렷하다.</p></figcaption></figure>
+<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1059925900_4d74d6725a21426092dd6c53973d599c.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1059925900_4d74d6725a21426092dd6c53973d599c.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 26 시작 이미지"></a><figcaption><b>지금 이미지</b> 왼쪽 위를 보며 환하게 웃는 드라이버. 머리 받침은 무늬 없는 검정. (재생성)</figcaption></figure>
 <div class="info">
 <p class="expect">선우의 방어 1. 이 샷을 먼저 뽑아 선우 목소리의 기준으로 쓴다.</p>
 <div class="speech"><span class="who">선우 · 대사</span><q>그게 빠른 거예요. 늦게 밟을수록 빨리 가거든.</q><span class="calc">18음절 ÷ 3 + 1 → 7초</span></div>
@@ -399,10 +398,10 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--acc);font-size:14px}
 음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음과 위에 적힌 말뿐이다.
 사운드: 조용한 실내의 낮은 공조음. 함성·군중 소리·박수 없음, 화면에 없는 사람의 목소리 없음.</pre></details>
 </div></div></article>
-<article class="shot bad talk multi" id="s27">
-<header><span class="no">V S2-13</span><h3>샷 27</h3><span class="dur">10초</span><span class="badge bad">이미지 불량</span><span class="badge multi">멀티앵글</span></header>
+<article class="shot minor talk multi" id="s27">
+<header><span class="no">V S2-13</span><h3>샷 27</h3><span class="dur">10초</span><span class="badge minor">이미지 경미</span><span class="badge multi">멀티앵글</span></header>
 <div class="body">
-<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058426843_52312bf00e2648428ce04a2dbca506b5.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058426843_52312bf00e2648428ce04a2dbca506b5.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 27 시작 이미지"></a><figcaption><b>지금 이미지</b> 방 가운데 서서 아래를 보는 엔지니어의 옆모습.<p class="issue"><b>문제</b> 뒤 리그 시트가 비어 있다(드라이버 없음).</p></figcaption></figure>
+<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1059951009_938db2f52569472ba99eadfadfa1fffd.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1059951009_938db2f52569472ba99eadfadfa1fffd.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 27 시작 이미지"></a><figcaption><b>지금 이미지</b> 시트 바로 옆에 서서 태블릿을 내려다보는 엔지니어. 전경에 앉은 드라이버의 옆얼굴. (재생성)<p class="issue"><b>문제</b> 전경의 드라이버가 뒷머리가 아니라 옆얼굴로 꽤 또렷하다.</p></figcaption></figure>
 <div class="info">
 <p class="expect">도하의 반박 1. 웃지도 흥분하지도 않는 말투.</p>
 <div class="speech"><span class="who">도하 · 대사</span><q>근데 9번만 진입 속도가 오히려 떨어져요. 다른 코너는 안 그런데.</q><span class="calc">26음절 ÷ 3 + 1 → 10초</span></div>
@@ -481,10 +480,10 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--acc);font-size:14px}
 음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음과 위에 적힌 말뿐이다.
 사운드: 조용한 실내의 낮은 공조음. 함성·군중 소리·박수 없음, 화면에 없는 사람의 목소리 없음.</pre></details>
 </div></div></article>
-<article class="shot bad talk multi takes" id="s32">
-<header><span class="no">V S2-16</span><h3>샷 32</h3><span class="dur">10초</span><span class="badge bad">이미지 불량</span><span class="badge multi">멀티앵글</span><span class="badge takes">3테이크</span></header>
+<article class="shot minor talk multi takes" id="s32">
+<header><span class="no">V S2-16</span><h3>샷 32</h3><span class="dur">10초</span><span class="badge minor">이미지 경미</span><span class="badge multi">멀티앵글</span><span class="badge takes">3테이크</span></header>
 <div class="body">
-<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058448388_00230c0a960547cfb07776cb7fad4fe9.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058448388_00230c0a960547cfb07776cb7fad4fe9.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 32 시작 이미지"></a><figcaption><b>지금 이미지</b> 주행 화면 앞에 서서 아래를 보는 엔지니어.<p class="issue"><b>문제</b> 없어야 할 뒷머리, 숫자 계기판, 자동차 실내 같은 프레임.</p></figcaption></figure>
+<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1059926847_a4ccc4bbeb344c0ea328679282611ba9.jpg" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1059926847_a4ccc4bbeb344c0ea328679282611ba9.jpg?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 32 시작 이미지"></a><figcaption><b>지금 이미지</b> 오른쪽 아래를 내려다보는 엔지니어, 입을 다물었다. 전경 오른쪽에 드라이버의 흐린 뒷머리와 등받이. (재생성)<p class="issue"><b>문제</b> 얼굴만 크게 잡은 클로즈업이 아니라 조금 넓고, 전경에 뒷머리가 걸린다. 세 번 뽑은 것 중 얼굴이 맞는 첫 결과를 남겼다.</p></figcaption></figure>
 <div class="info">
 <p class="expect">이 화의 핵심 대사(오프닝에서 먼저 보여 준 그 순간). 3테이크.</p>
 <div class="speech"><span class="who">도하 · 대사</span><q>빠르려고 늦게 밟는 게 아니라, … 무서워서 늦게 밟으시는 것 같은데요.</q><span class="calc">27음절 ÷ 3 + 1 → 10초</span></div>
@@ -589,10 +588,10 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--acc);font-size:14px}
 음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음과 위에 적힌 말뿐이다.
 사운드: 조용한 실내의 낮은 공조음. 함성·군중 소리·박수 없음, 화면에 없는 사람의 목소리 없음.</pre></details>
 </div></div></article>
-<article class="shot bad talk multi" id="s35">
-<header><span class="no">V S2-20</span><h3>샷 35</h3><span class="dur">12초</span><span class="badge bad">이미지 불량</span><span class="badge multi">멀티앵글</span></header>
+<article class="shot ok talk multi" id="s35">
+<header><span class="no">V S2-20</span><h3>샷 35</h3><span class="dur">12초</span><span class="badge ok">이미지 정상</span><span class="badge multi">멀티앵글</span></header>
 <div class="body">
-<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058431082_37b648aecfee4f77ac827856fb15b105.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058431082_37b648aecfee4f77ac827856fb15b105.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 35 시작 이미지"></a><figcaption><b>지금 이미지</b> 모니터 윗변에 손을 얹고 왼쪽 아래를 보는 엔지니어.<p class="issue"><b>문제</b> 리그 시트가 비어 있다(드라이버 없음). 위아래 검은 띠.</p></figcaption></figure>
+<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1059965455_d3c8a78d956d4fe49eed6dc89c34877c.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1059965455_d3c8a78d956d4fe49eed6dc89c34877c.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 35 시작 이미지"></a><figcaption><b>지금 이미지</b> 드라이버의 어깨 너머로, 바로 옆에 선 엔지니어가 모니터 모서리에 손을 얹고 내려다본다. (재생성)</figcaption></figure>
 <div class="info">
 <p class="expect">도하의 반박 2. 이 씬에서 가장 긴 대사(12초).</p>
 <div class="speech"><span class="who">도하 · 대사</span><q>트랙 상태였으면 다른 코너도 같이 늦었을 거예요. 9번만 그래요. 매 랩, 똑같이.</q><span class="calc">31음절 ÷ 3 + 1 → 12초</span></div>
@@ -618,10 +617,10 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--acc);font-size:14px}
 음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음과 위에 적힌 말뿐이다.
 사운드: 조용한 실내의 낮은 공조음. 함성·군중 소리·박수 없음, 화면에 없는 사람의 목소리 없음.</pre></details>
 </div></div></article>
-<article class="shot bad talk takes" id="s36">
-<header><span class="no">V S2-21</span><h3>샷 36</h3><span class="dur">5초</span><span class="badge bad">이미지 불량</span><span class="badge takes">2테이크</span></header>
+<article class="shot minor talk takes" id="s36">
+<header><span class="no">V S2-21</span><h3>샷 36</h3><span class="dur">5초</span><span class="badge minor">이미지 경미</span><span class="badge takes">2테이크</span></header>
 <div class="body">
-<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058433496_0c5630b5cd324c97b4b6aeb532b7e905.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058433496_0c5630b5cd324c97b4b6aeb532b7e905.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 36 시작 이미지"></a><figcaption><b>지금 이미지</b> 한쪽 입꼬리로 웃는 드라이버.<p class="issue"><b>문제</b> 리그가 아니라 데스크 옆 사무용 의자에 앉아 있다. 뒤에 빈 리그.</p></figcaption></figure>
+<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1059958744_677bcdd97deb45bd9253a79bc22eefab.jpg" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1059958744_677bcdd97deb45bd9253a79bc22eefab.jpg?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 36 시작 이미지"></a><figcaption><b>지금 이미지</b> 버킷 시트에서 한 손을 휠에 얹고 눈을 내리깐 채 피식 웃는 드라이버. (재생성)<p class="issue"><b>문제</b> 거의 정면이고 앞머리가 참조보다 무겁다.</p></figcaption></figure>
 <div class="info">
 <p class="expect">방어에서 호기심으로 넘어가는 순간.</p>
 <div class="speech"><span class="who">선우 · 대사</span><q>… 재밌네.</q><span class="calc">3음절 ÷ 3 + 1 + 뜸 1 → 5초</span></div>
@@ -788,10 +787,10 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--acc);font-size:14px}
 음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음과 위에 적힌 말뿐이다.
 사운드: 조용한 실내의 낮은 공조음. 함성·군중 소리·박수 없음, 화면에 없는 사람의 목소리 없음.</pre></details>
 </div></div></article>
-<article class="shot bad mute" id="s39">
-<header><span class="no">V S2-27</span><h3>샷 39</h3><span class="dur">5초</span><span class="badge bad">이미지 불량</span></header>
+<article class="shot ok mute" id="s39">
+<header><span class="no">V S2-27</span><h3>샷 39</h3><span class="dur">5초</span><span class="badge ok">이미지 정상</span></header>
 <div class="body">
-<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058447686_cb804bbed464406ea19ef65995af6f54.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058447686_cb804bbed464406ea19ef65995af6f54.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 39 시작 이미지"></a><figcaption><b>지금 이미지</b> 선 엔지니어가 내려다보고 앉은 드라이버가 올려다본다. 눈이 마주친다.<p class="issue"><b>문제</b> 엔지니어가 시트 옆이 아니라 드라이버의 모니터 건너편에 서 있다(두 사람은 나란히 있다가 고개만 돌려 봐야 한다). 전경의 페달과 검은 시트가 두 번째 리그로 읽힌다.</p></figcaption></figure>
+<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1059959965_039c68e8df3f4cbe9811921499bec8ab.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1059959965_039c68e8df3f4cbe9811921499bec8ab.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 39 시작 이미지"></a><figcaption><b>지금 이미지</b> 앉은 드라이버가 올려다보고, 시트 옆에 선 엔지니어가 내려다본다. 눈이 마주친다. (재생성)<p class="issue"><b>문제</b> 엔지니어는 거의 옆얼굴이다. 드라이버 어깨에 작은 삼각 문양.</p></figcaption></figure>
 <div class="info">
 <p class="expect">두 사람이 처음 제대로 마주 보는 투 샷.</p>
 <div class="speech none">말 없음 · 현장음만</div>
@@ -867,10 +866,10 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--acc);font-size:14px}
 음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음뿐이다.
 사운드: 조용한 실내의 낮은 공조음. 함성·군중 소리·박수 없음, 화면에 없는 사람의 목소리 없음.</pre></details>
 </div></div></article>
-<article class="shot bad mute" id="s42">
-<header><span class="no">V S2-30</span><h3>샷 42</h3><span class="dur">5초</span><span class="badge bad">이미지 불량</span></header>
+<article class="shot ok mute" id="s42">
+<header><span class="no">V S2-30</span><h3>샷 42</h3><span class="dur">5초</span><span class="badge ok">이미지 정상</span></header>
 <div class="body">
-<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058444169_632e367032d7400aba7b202f88b976c4.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058444169_632e367032d7400aba7b202f88b976c4.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 42 시작 이미지"></a><figcaption><b>지금 이미지</b> 무릎 위 흰 헬멧을 두 손으로 잡고 내려다본다.<p class="issue"><b>문제</b> 머리와 얼굴이 참조와 다른 사람이다. 방도 다르다.</p></figcaption></figure>
+<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1059961021_4ec26fa06cc24823a61d20d8817925ee.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1059961021_4ec26fa06cc24823a61d20d8817925ee.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 42 시작 이미지"></a><figcaption><b>지금 이미지</b> 시트에 앉아 무릎 위 흰 헬멧을 맨손으로 잡고 내려다보는 드라이버. (재생성)</figcaption></figure>
 <div class="info">
 <p class="expect">헬멧 버릇으로 넘어가는 이음 샷.</p>
 <div class="speech none">말 없음 · 현장음만</div>
@@ -893,10 +892,10 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--acc);font-size:14px}
 음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음뿐이다.
 사운드: 조용한 실내의 낮은 공조음. 함성·군중 소리·박수 없음, 화면에 없는 사람의 목소리 없음.</pre></details>
 </div></div></article>
-<article class="shot bad mute" id="s43">
-<header><span class="no">V S2-31</span><h3>샷 43</h3><span class="dur">4초</span><span class="badge bad">이미지 불량</span></header>
+<article class="shot ok mute" id="s43">
+<header><span class="no">V S2-31</span><h3>샷 43</h3><span class="dur">4초</span><span class="badge ok">이미지 정상</span></header>
 <div class="body">
-<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058444334_28834cd15e2447ac941fbd66f621046a.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058444334_28834cd15e2447ac941fbd66f621046a.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 43 시작 이미지"></a><figcaption><b>지금 이미지</b> 장갑 낀 손이 턱끈을 조인다.<p class="issue"><b>문제</b> 헬멧을 다른 사람이 쓰고 있다(사람이 한 명 더). 헬멧 모양도 참조와 다르다.</p></figcaption></figure>
+<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1059983761_c05498025fd04910a10944de43f68f38.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1059983761_c05498025fd04910a10944de43f68f38.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 43 시작 이미지"></a><figcaption><b>지금 이미지</b> 무릎 위에 놓인 빈 헬멧의 턱끈을 맨손 두 개가 잡고 있다. 얼굴 없음. (재생성)<p class="issue"><b>문제</b> 어깨 견장에 작은 문양.</p></figcaption></figure>
 <div class="info">
 <p class="expect">헬멧 턱끈을 두 번 조이는 버릇을 심는 인서트. 불길하지 않게, 귀여운 습관으로.</p>
 <div class="speech none">말 없음 · 현장음만</div>
@@ -918,10 +917,10 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--acc);font-size:14px}
 음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음뿐이다.
 사운드: 조용한 실내의 낮은 공조음. 함성·군중 소리·박수 없음, 화면에 없는 사람의 목소리 없음.</pre></details>
 </div></div></article>
-<article class="shot bad talk" id="s44">
-<header><span class="no">V S2-32</span><h3>샷 44</h3><span class="dur">6초</span><span class="badge bad">이미지 불량</span></header>
+<article class="shot minor talk" id="s44">
+<header><span class="no">V S2-32</span><h3>샷 44</h3><span class="dur">6초</span><span class="badge minor">이미지 경미</span></header>
 <div class="body">
-<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058530535_6ee12df01eab42a4bb563e74df6f9cf1.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058530535_6ee12df01eab42a4bb563e74df6f9cf1.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 44 시작 이미지"></a><figcaption><b>지금 이미지</b> 모니터 뭉치 뒤에 서서 오른쪽 아래를 보는 엔지니어.<p class="issue"><b>문제</b> 뒤 리그 시트가 비어 있다(드라이버 없음).</p></figcaption></figure>
+<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1060032455_f64a87a772e446e4aaa092045587680c.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1060032455_f64a87a772e446e4aaa092045587680c.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 44 시작 이미지"></a><figcaption><b>지금 이미지</b> 시트 옆에 서서 드라이버 무릎 위의 헬멧을 내려다보는 엔지니어. 전경에 고개 숙인 드라이버와 헬멧. (재생성)<p class="issue"><b>문제</b> 전경의 드라이버가 초점 밖이라기엔 또렷하다. 위쪽에 작은 천장 조명.</p></figcaption></figure>
 <div class="info">
 <p class="expect">도하가 버릇을 알아본다.</p>
 <div class="speech"><span class="who">도하 · 대사</span><q>그거 두 번 조이는 거, 징크스예요?</q><span class="calc">13음절 ÷ 3 + 1 → 6초</span></div>
@@ -929,14 +928,16 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--acc);font-size:14px}
 <tr><th>카메라 무브먼트</th><td>줌 인 (Zoom In) <code>zoom_in</code></td></tr>
 <tr><th>리듬</th><td>한 테이크 <code>one_shot</code></td></tr>
 <tr><th>테이크</th><td>1테이크</td></tr>
-<tr><th>참조</th><td>시작 이미지(샷 44) · 도하 턴어라운드 · 도하 표정 시트 · 도하 목소리(오디오)</td></tr>
+<tr><th>참조</th><td>시작 이미지(샷 44) · 도하 턴어라운드 · 도하 표정 시트 · 선우 턴어라운드 · 헬멧 소품 · 도하 목소리(오디오)</td></tr>
 </table>
 <details><summary>영상 프롬프트 전문</summary><pre>{{Image 1}}은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
 {{Image 2}}은 신입 엔지니어의 참조(턴어라운드)다.
 {{Image 3}}은 신입 엔지니어의 얼굴 참조(표정 시트)다.
+{{Image 4}}은 레이싱 드라이버의 참조(턴어라운드)다.
+{{Image 5}}은 흰 헬멧의 참조다.
 인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
 
-신입 엔지니어가 드라이버의 손을 보다가 무심코 묻는다. 샷이 시작되면 바로 말한다. 관찰하는 게 몸에 밴 사람의 순수한 호기심이다.
+신입 엔지니어가 드라이버의 손을 보다가 무심코 묻는다. 샷이 시작되면 바로 말한다. 관찰하는 게 몸에 밴 사람의 순수한 호기심이다. 전경의 드라이버는 헬멧을 내려다본 채 말하지 않는다.
 
 카메라: 슬로 줌 인(Slow Zoom In) · 미디엄 샷(MS) — 얼굴 쪽으로 아주 조금 좁힌다.
 
@@ -1075,10 +1076,10 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--acc);font-size:14px}
 음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음뿐이다.
 사운드: 조용한 실내의 낮은 공조음, 시뮬레이터 스피커에서 나는 엔진음. 함성·군중 소리·박수 없음, 화면에 없는 사람의 목소리 없음.</pre></details>
 </div></div></article>
-<article class="shot bad talk" id="s50">
-<header><span class="no">V S2-38</span><h3>샷 50</h3><span class="dur">7초</span><span class="badge bad">이미지 불량</span></header>
+<article class="shot ok talk" id="s50">
+<header><span class="no">V S2-38</span><h3>샷 50</h3><span class="dur">7초</span><span class="badge ok">이미지 정상</span></header>
 <div class="body">
-<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058439646_6074cf8bbdd74142a1ed9ae3428a9472.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058439646_6074cf8bbdd74142a1ed9ae3428a9472.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 50 시작 이미지"></a><figcaption><b>지금 이미지</b> 방 가운데 서서 오른쪽을 보는 엔지니어.<p class="issue"><b>문제</b> 뒤 리그 시트가 비어 있다(화면은 주행 중인데 드라이버 없음).</p></figcaption></figure>
+<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1060011970_0f0ddbdd8911440a86aef8e39932ab85.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1060011970_0f0ddbdd8911440a86aef8e39932ab85.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 50 시작 이미지"></a><figcaption><b>지금 이미지</b> 시트 옆에서 몸을 숙여 주행 화면을 지켜보는 엔지니어, 입을 다물었다. 전경에 휠을 잡은 드라이버. (재생성)<p class="issue"><b>문제</b> 엔지니어가 곧게 선 자세가 아니라 숙인 자세다.</p></figcaption></figure>
 <div class="info">
 <p class="expect">내레이션 1. 도하는 입을 열지 않는다.</p>
 <div class="speech"><span class="who">도하 · 내레이션</span><q>방금 저 사람, 9번에서 일찍 밟았어. 내 말 듣고.</q><span class="calc">18음절 ÷ 3 + 1 → 7초</span></div>
@@ -1086,14 +1087,15 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--acc);font-size:14px}
 <tr><th>카메라 무브먼트</th><td>줌 인 (Zoom In) <code>zoom_in</code></td></tr>
 <tr><th>리듬</th><td>한 테이크 <code>one_shot</code></td></tr>
 <tr><th>테이크</th><td>1테이크</td></tr>
-<tr><th>참조</th><td>시작 이미지(샷 50) · 도하 턴어라운드 · 도하 표정 시트 · 도하 목소리(오디오)</td></tr>
+<tr><th>참조</th><td>시작 이미지(샷 50) · 도하 턴어라운드 · 도하 표정 시트 · 선우 턴어라운드 · 도하 목소리(오디오)</td></tr>
 </table>
 <details><summary>영상 프롬프트 전문</summary><pre>{{Image 1}}은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
 {{Image 2}}은 신입 엔지니어의 참조(턴어라운드)다.
 {{Image 3}}은 신입 엔지니어의 얼굴 참조(표정 시트)다.
+{{Image 4}}은 레이싱 드라이버의 참조(턴어라운드)다.
 인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
 
-신입 엔지니어가 리그 옆에 서서 드라이버의 주행을 지켜본다. 샷이 시작되면 바로 내레이션이 나온다. 입은 다물고 있고, 방금 본 것을 알아챈 조용한 놀람이 얼굴에 스친다.
+신입 엔지니어가 리그 옆에서 드라이버의 주행을 지켜본다. 샷이 시작되면 바로 내레이션이 나온다. 입은 다물고 있고, 방금 본 것을 알아챈 조용한 놀람이 얼굴에 스친다. 전경의 드라이버는 초점 밖에서 계속 주행하며 말하지 않는다.
 
 카메라: 슬로 줌 인(Slow Zoom In) · 미디엄 샷(MS) — 지켜보는 얼굴 쪽으로 아주 느리게 좁힌다.
 
@@ -1103,12 +1105,12 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--acc);font-size:14px}
 음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음과 위에 적힌 말뿐이다.
 사운드: 조용한 실내의 낮은 공조음, 시뮬레이터 스피커에서 나는 엔진음. 함성·군중 소리·박수 없음, 화면에 없는 사람의 목소리 없음.</pre></details>
 </div></div></article>
-<article class="shot new talk takes" id="s51">
-<header><span class="no">노드 없음</span><h3>샷 51</h3><span class="dur">5초</span><span class="badge new">이미지 없음</span><span class="badge takes">2테이크</span></header>
+<article class="shot ok talk takes" id="s51">
+<header><span class="no">V S2-39</span><h3>샷 51</h3><span class="dur">5초</span><span class="badge ok">이미지 정상</span><span class="badge takes">2테이크</span></header>
 <div class="body">
-<figure><div class="noimg">시작 이미지 없음<br><small>새로 만들어야 하는 샷</small></div><figcaption><b>지금 이미지</b> 시작 이미지가 아직 없다.<p class="issue"><b>문제</b> 새로 만들어야 한다: 코너를 지난 드라이버가 어깨 너머로 돌아보며 머쓱하게 웃는 미디엄 클로즈업.</p></figcaption></figure>
+<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1060033586_b0a7951f82bf48ffb249fe3d90e489c1.jpg" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1060033586_b0a7951f82bf48ffb249fe3d90e489c1.jpg?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 51 시작 이미지"></a><figcaption><b>지금 이미지</b> 시트에서 휠을 잡은 채 어깨 너머로 돌아보며 씩 웃는 드라이버. 뒤에 주행 화면. (새로 생성)</figcaption></figure>
 <div class="info">
-<p class="expect">내레이션 2. 선우가 돌아보며 웃는 얼굴. 시작 이미지를 새로 만들어야 한다.</p>
+<p class="expect">내레이션 2. 선우가 돌아보며 웃는 얼굴.</p>
 <div class="speech"><span class="who">도하 · 내레이션</span><q>약점 들킨 것 같은데, 왜 웃지.</q><span class="calc">11음절 ÷ 3 + 1 → 5초</span></div>
 <table>
 <tr><th>카메라 무브먼트</th><td>고정 (Static) <code>static</code></td></tr>
@@ -1156,10 +1158,10 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--acc);font-size:14px}
 음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음뿐이다.
 사운드: 조용한 실내의 낮은 공조음, 시뮬레이터 스피커에서 나는 엔진음. 함성·군중 소리·박수 없음, 화면에 없는 사람의 목소리 없음.</pre></details>
 </div></div></article>
-<article class="shot bad talk" id="s53">
-<header><span class="no">V S2-41</span><h3>샷 53</h3><span class="dur">8초</span><span class="badge bad">이미지 불량</span></header>
+<article class="shot ok talk" id="s53">
+<header><span class="no">V S2-41</span><h3>샷 53</h3><span class="dur">8초</span><span class="badge ok">이미지 정상</span></header>
 <div class="body">
-<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058547382_6f706f79eec24cec94d8e9d4e64e3ac7.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058547382_6f706f79eec24cec94d8e9d4e64e3ac7.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 53 시작 이미지"></a><figcaption><b>지금 이미지</b> 선 엔지니어와 앉은 드라이버의 뒷모습, 앞에 주행 화면.<p class="issue"><b>문제</b> 엔지니어 재킷과 머리가 다르다. 모니터에 팀 이름 글자와 숫자표. 방이 다르다.</p></figcaption></figure>
+<figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1060031183_99775bac26a24eb89b61d64585633f91.jpg" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1060031183_99775bac26a24eb89b61d64585633f91.jpg?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 53 시작 이미지"></a><figcaption><b>지금 이미지</b> 주행 화면 앞에 앉은 드라이버와 시트 옆에 붙어 선 엔지니어의 뒷모습. 화면에 글자 없음. (재생성)</figcaption></figure>
 <div class="info">
 <p class="expect">씬의 마지막. 내레이션이 끝나면 페이드 아웃.</p>
 <div class="speech"><span class="who">도하 · 내레이션</span><q>근데 아까 트랙에서랑, 좀 다르게 웃었어.</q><span class="calc">16음절 ÷ 3 + 1 + 전환 1 → 8초</span></div>
