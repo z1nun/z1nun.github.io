@@ -1,0 +1,542 @@
+<!doctype html><html lang="ko" class="locked"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="/drama/gate.css?v=2"><script src="/drama/gate.js?v=2"></script>
+<title>마지막 랩 EP001 · 오프닝·S1 제작 현황</title>
+<style>
+:root{--bg:#0e1420;--panel:#161e2e;--line:#27324a;--ink:#e7ecf5;--mute:#93a0b8;--acc:#4f8cff;--ok:#3fb98a;--minor:#e0b04a;--bad:#ef6a6a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.7 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;word-break:keep-all}
+.wrap{max-width:1120px;margin:0 auto;padding:32px 22px 120px}
+h1{font-size:30px;margin:0 0 4px;letter-spacing:-.01em}h2{font-size:20px;margin:44px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.sub{color:var(--mute);margin:0 0 22px}
+.crumb{font-size:14px;color:var(--mute);margin:0 0 14px}.crumb a{color:var(--acc);text-decoration:none}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}.stat b{display:block;font-size:24px;font-variant-numeric:tabular-nums}.stat span{color:var(--mute);font-size:13px}
+.note{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:10px;padding:14px 18px;margin:14px 0}.note h4{margin:0 0 6px;font-size:15px}.note ul{margin:6px 0 0;padding-left:20px}
+code{font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace;background:#0b101a;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:#b9c7e3}
+pre{font:13px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;background:#0b101a;border:1px solid var(--line);border-radius:10px;padding:14px 16px;white-space:pre-wrap;margin:10px 0 0;color:#cfd9ee}
+.copybox{position:relative}.copybox button{position:absolute;top:10px;right:10px;font:inherit;font-size:13px;color:#fff;background:var(--acc);border:0;border-radius:8px;padding:6px 14px;cursor:pointer}
+.filters{position:sticky;top:0;z-index:5;background:rgba(14,20,32,.94);backdrop-filter:blur(8px);padding:10px 0;margin:0 0 14px;display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.filters button{font:inherit;font-size:13.5px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}.filters button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.shot{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin:0 0 16px;overflow:hidden}
+.shot header{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.shot .no{font:600 12px ui-monospace,monospace;color:var(--mute)}.shot h3{margin:0;font-size:17px}.shot .dur{font-weight:600;color:var(--acc)}
+.badge{font-size:12px;border-radius:999px;padding:2px 10px;border:1px solid}.badge.ok{color:var(--ok);border-color:var(--ok)}.badge.reuse{color:var(--minor);border-color:var(--minor)}
+.body{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:18px;padding:16px}
+figure{margin:0}video{width:100%;aspect-ratio:16/9;border-radius:10px;border:1px solid var(--line);background:#0b101a;display:block}
+figcaption{font-size:13px;margin-top:6px}figcaption a{color:var(--mute)}
+.expect{margin:0 0 10px;font-size:15.5px}
+.speech{background:#0b101a;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 12px}.speech .who{display:block;font-size:12.5px;color:var(--acc)}.speech q{display:block;font-size:17px;quotes:"“" "”"}.speech .en{display:block;color:#cfd9ee;font-style:italic}.speech.none{color:var(--mute);font-size:13.5px}
+.issue{margin:0 0 10px;color:#f3d29a}.issue b{color:var(--minor);margin-right:6px}
+.info table{width:100%;border-collapse:collapse;font-size:14px}.info th{width:96px;color:var(--mute);font-weight:500;text-align:left;vertical-align:top;padding:5px 8px 5px 0}.info td{padding:5px 0}
+details{margin-top:10px}summary{cursor:pointer;color:var(--acc);font-size:14px}
+@media(max-width:820px){.body{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<nav class="crumb" aria-label="위치"><a href="/drama/">드라마 제작 문서</a> › <a href="/drama/#last-lap">마지막 랩</a> › <a href="/drama/last-lap/ep001/">EP001</a> › 오프닝·S1</nav>
+<h1>오프닝·S1 · 콜드오픈과 레이스 당일 — 제작 현황</h1>
+<p class="sub">《마지막 랩》 EP001 · 캔버스 EP001-1 · 2026-12-04 캔버스에서 읽어 정리. 이어 붙일 노드 32개 모두 영상이 있습니다(디렉터 스튜디오로 새로 뽑은 것 26개 + 기존 영상 재사용 6개).</p>
+<div class="stats"><div class="stat"><b>32</b><span>노드 (이음 순서)</span></div><div class="stat"><b>약 156초</b><span>노드 설정 길이 합계</span></div><div class="stat"><b>20</b><span>말이 있는 노드</span></div><div class="stat"><b>32</b><span>영상 생성됨</span></div></div>
+
+<div class="note"><h4>확인할 것</h4><ul>
+<li><b>이음 05(샷 02A)</b>에 목소리 참조 오디오가 연결돼 있지 않습니다. 다른 내레이션 노드는 모두 도하 목소리 참조가 걸려 있습니다.</li>
+<li>S1 프롬프트의 사운드 줄은 12-02 문구(“함성·박수 없음” 같은 나열)입니다. 12-04에 S2에서 바꾼 규칙으로는 들려야 할 소리만 적습니다. 영상은 이미 있으니, 다시 뽑는 노드만 그때 고칩니다.</li>
+<li>재사용 6개(이음 08·09·11·22·23·26)는 사본 노드라 프롬프트가 비어 있습니다. 카드에는 원본 노드의 프롬프트를 실었습니다.</li></ul></div>
+
+<h2>영어 자막 — 복사용</h2>
+<p class="sub">이음 순서대로 한 줄이 한 노드입니다. 내레이션은 노드마다 나뉘어 있어 이어 읽으면 한 문장이 됩니다. 자동 번역 대신 이 문장을 그대로 얹습니다.</p>
+<div class="copybox"><button type="button" data-copy="subs-s1">복사</button><pre id="subs-s1">You don&#x27;t brake late to go fast. …
+I think you brake late because you&#x27;re scared.
+The day I said this to him.
+The fastest man alive —
+the day I uncovered what no one knew about him.
+How I got here —
+My first day as an engineer —
+and of all days, it&#x27;s race day.
+Everyone&#x27;s cheering —
+but the speed scares me.
+Honestly, kind of a lot.
+But that one car keeps bothering me.
+It brakes late.
+Every lap, always the same spot.
+… No other car does it — just that one.
+Everyone says it&#x27;s bold. Brave.
+So why does it look like fear to me?
+The finish. When that flag drops, everyone smiles —
+like the speed never scared them at all.
+… Will I ever be one of them, smiling?</pre></div>
+
+<h2>노드별 — 이음 순서</h2>
+<div class="filters" role="group" aria-label="걸러 보기"><button data-f="all" aria-pressed="true">전체 32</button><button data-f="talk" aria-pressed="false">말 있는 노드 20</button><button data-f="mute" aria-pressed="false">말 없는 노드 12</button></div>
+<article class="shot mute" id="n01">
+<header><span class="no">이음 01</span><h3>샷 00A</h3><span class="dur">4초</span><span class="badge ok">영상 있음</span></header>
+<div class="body"><figure><video controls preload="none" playsinline poster="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1047594718_5c8d84e53b39420ba7be1f207d2e0bab.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/f90bbee2674196cb9cd64cf2214a5454c03cfbdcc0d2ab27d56c01f57fd1dc93.mp4"></video><figcaption><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/f90bbee2674196cb9cd64cf2214a5454c03cfbdcc0d2ab27d56c01f57fd1dc93.mp4" target="_blank">영상 새 창에서 열기</a></figcaption></figure>
+<div class="info"><p class="expect">푸른 모니터 빛 아래, 시뮬레이터로 코너를 공략하는 레이싱 드라이버의 얼굴. 속도를 즐기는 여유로운 표정으로 주행 화면에 몰입해 있다. 말하지 않는다.</p><div class="speech none">말 없음 · 현장음만</div>
+<table><tr><th>카메라</th><td>달리 인(Dolly In) · 클로즈업(CU) · 아이 레벨 — 얼굴 쪽으로 아주 느리게 다가간다.</td></tr><tr><th>무브먼트</th><td>달리 인 <code>dolly_in</code></td></tr><tr><th>참조</th><td>차선우 · 턴어라운드 · 차선우 · 표정</td></tr><tr><th>사운드 줄</th><td>시뮬레이터의 높은 엔진음, 조용한 실내. 사람 목소리 없음.</td></tr></table>
+<details><summary>영상 프롬프트 전문</summary><pre>참조 이미지:
+{{Mixed 1}} 은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+{{Mixed 2}} 은 차선우의 참조(턴어라운드: 머리·의상)다.
+{{Mixed 3}} 은 차선우의 얼굴 참조(표정 시트)다.
+인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
+
+푸른 모니터 빛 아래, 시뮬레이터로 코너를 공략하는 레이싱 드라이버의 얼굴. 속도를 즐기는 여유로운 표정으로 주행 화면에 몰입해 있다. 말하지 않는다.
+카메라: 달리 인(Dolly In) · 클로즈업(CU) · 아이 레벨 — 얼굴 쪽으로 아주 느리게 다가간다.
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음뿐이다.
+사운드: 시뮬레이터의 높은 엔진음, 조용한 실내. 사람 목소리 없음. {{CameraPreset 1}}</pre></details></div></div></article>
+<article class="shot mute" id="n02">
+<header><span class="no">이음 02</span><h3>샷 00B</h3><span class="dur">4초</span><span class="badge ok">영상 있음</span></header>
+<div class="body"><figure><video controls preload="none" playsinline poster="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1047405577_1074ab67e91b4af3bb5747d08c0eb9a8.jpg?x-oss-process=image/resize,w_720,m_lfit/format,webp" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/4cf6a5c0fbc76d39aecf7ab3707eb90a6e4e1ae229a49f69f8abc89d7f29093a.mp4"></video><figcaption><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/4cf6a5c0fbc76d39aecf7ab3707eb90a6e4e1ae229a49f69f8abc89d7f29093a.mp4" target="_blank">영상 새 창에서 열기</a></figcaption></figure>
+<div class="info"><p class="expect">시뮬레이터로 코너를 연달아 공략하는 드라이버의 손. 장갑 낀 두 손이 스티어링 휠을 빠르고 정확하게 다룬다. 실제 속도.</p><div class="speech none">말 없음 · 현장음만</div>
+<table><tr><th>카메라</th><td>아크 샷(Arc Shot) · 인서트 익스트림 클로즈업(ECU) — 휠을 화면 가운데 두고 오른쪽으로 천천히 돈다.</td></tr><tr><th>무브먼트</th><td>오빗 <code>orbit_around</code></td></tr><tr><th>참조</th><td>차선우 · 턴어라운드</td></tr><tr><th>사운드 줄</th><td>높은 엔진음, 휠이 돌아가는 소리. 사람 목소리 없음.</td></tr></table>
+<details><summary>영상 프롬프트 전문</summary><pre>참조 이미지:
+{{Mixed 1}} 은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+{{Mixed 2}} 은 차선우의 참조(턴어라운드: 머리·의상)다.
+인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
+
+시뮬레이터로 코너를 연달아 공략하는 드라이버의 손. 장갑 낀 두 손이 스티어링 휠을 빠르고 정확하게 다룬다. 실제 속도.
+카메라: 아크 샷(Arc Shot) · 인서트 익스트림 클로즈업(ECU) — 휠을 화면 가운데 두고 오른쪽으로 천천히 돈다.
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음뿐이다.
+사운드: 높은 엔진음, 휠이 돌아가는 소리. 사람 목소리 없음. {{CameraPreset 1}}</pre></details></div></div></article>
+<article class="shot talk" id="n03">
+<header><span class="no">이음 03</span><h3>샷 01</h3><span class="dur">4초</span><span class="badge ok">영상 있음</span></header>
+<div class="body"><figure><video controls preload="none" playsinline poster="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1047489993_c70aa5aa117f47d0b87cd98659a90b79.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/f48ceb93af6815b000816d5d4d17784d3e247b6972f117f2deeec014d673e052.mp4"></video><figcaption><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/f48ceb93af6815b000816d5d4d17784d3e247b6972f117f2deeec014d673e052.mp4" target="_blank">영상 새 창에서 열기</a></figcaption></figure>
+<div class="info"><p class="expect">어두운 시뮬레이터실. 신입 엔지니어가 리그에 앉은 드라이버를 내려다보며, 조심스럽게 말을 꺼낸다. 드라이버는 뒷모습으로 듣기만 한다.</p><div class="speech"><span class="who">도하 · 대사</span><q>빠르려고 늦게 밟는 게 아니라, …</q><span class="en">You don&#x27;t brake late to go fast. …</span></div>
+<table><tr><th>카메라</th><td>정지샷(Static Shot) · 미디엄 클로즈업(MCU) · 오버 더 숄더(OTS) · 로우 앵글(Low Angle) — 고정.</td></tr><tr><th>무브먼트</th><td>고정 <code>static</code></td></tr><tr><th>참조</th><td>윤도하 · 턴어라운드 · 윤도하 · 표정 · 차선우 · 턴어라운드 · 도하 목소리 참조</td></tr><tr><th>사운드 줄</th><td>조용한 실내, 리그의 낮은 팬 소리. 함성·박수 없음, 다른 사람 목소리 없음.</td></tr></table>
+<details><summary>영상 프롬프트 전문</summary><pre>참조 이미지:
+{{Mixed 1}} 은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+{{Mixed 2}} 은 윤도하의 참조(턴어라운드: 머리·의상)다.
+{{Mixed 3}} 은 윤도하의 얼굴 참조(표정 시트)다.
+{{Mixed 4}} 은 차선우의 참조(턴어라운드: 머리·의상)다.
+인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
+
+어두운 시뮬레이터실. 신입 엔지니어가 리그에 앉은 드라이버를 내려다보며, 조심스럽게 말을 꺼낸다. 드라이버는 뒷모습으로 듣기만 한다.
+카메라: 정지샷(Static Shot) · 미디엄 클로즈업(MCU) · 오버 더 숄더(OTS) · 로우 앵글(Low Angle) — 고정.
+대사(서 있는 엔지니어만 말한다. 20대 남성의 낮고 차분한 한국어): “빠르려고 늦게 밟는 게 아니라, …”
+참조 오디오는 목소리의 음색만 알려 준다. 그 안의 말·문장·소리는 영상에 넣지 않고, 위에 적힌 문장만 새로 말한다.
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음과 위에 적힌 말뿐이다.
+사운드: 조용한 실내, 리그의 낮은 팬 소리. 함성·박수 없음, 다른 사람 목소리 없음. {{CameraPreset 1}}</pre></details></div></div></article>
+<article class="shot talk" id="n03B">
+<header><span class="no">이음 03B</span><h3>샷 01B</h3><span class="dur">5초</span><span class="badge ok">영상 있음</span></header>
+<div class="body"><figure><video controls preload="none" playsinline poster="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1049769913_7647c9c648fe48f7b0b7f04b43087b1d.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/a62326d45248d10a286784b694868bc0c6b4e66ce07e819faff30c426ff47da9.mp4"></video><figcaption><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/a62326d45248d10a286784b694868bc0c6b4e66ce07e819faff30c426ff47da9.mp4" target="_blank">영상 새 창에서 열기</a></figcaption></figure>
+<div class="info"><p class="expect">어두운 시뮬레이터실. 신입 엔지니어가 앉은 상대를 똑바로 내려다보며, 긴장했지만 물러서지 않고 하던 말을 끝맺는다.</p><div class="speech"><span class="who">도하 · 대사</span><q>무서워서 늦게 밟으시는 것 같은데요.</q><span class="en">I think you brake late because you&#x27;re scared.</span></div>
+<table><tr><th>카메라</th><td>슬로 줌 인(Slow Zoom In) · 클로즈업(CU) · 로우 앵글(Low Angle) — 얼굴로 아주 느리게 줌 인한다.</td></tr><tr><th>무브먼트</th><td>줌 인 <code>zoom_in</code></td></tr><tr><th>참조</th><td>윤도하 · 턴어라운드 · 윤도하 · 표정 · 도하 목소리 참조</td></tr><tr><th>사운드 줄</th><td>조용한 실내, 리그의 낮은 팬 소리. 함성·박수 없음, 다른 사람 목소리 없음.</td></tr></table>
+<details><summary>영상 프롬프트 전문</summary><pre>참조 이미지:
+{{Mixed 1}} 은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+{{Mixed 2}} 은 윤도하의 참조(턴어라운드: 머리·의상)다.
+{{Mixed 3}} 은 윤도하의 얼굴 참조(표정 시트)다.
+인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
+
+어두운 시뮬레이터실. 신입 엔지니어가 앉은 상대를 똑바로 내려다보며, 긴장했지만 물러서지 않고 하던 말을 끝맺는다.
+카메라: 슬로 줌 인(Slow Zoom In) · 클로즈업(CU) · 로우 앵글(Low Angle) — 얼굴로 아주 느리게 줌 인한다.
+대사(화면 속 엔지니어가 말한다. 20대 남성의 낮고 차분한 한국어): “무서워서 늦게 밟으시는 것 같은데요.”
+참조 오디오는 목소리의 음색만 알려 준다. 그 안의 말·문장·소리는 영상에 넣지 않고, 위에 적힌 문장만 새로 말한다.
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음과 위에 적힌 말뿐이다.
+사운드: 조용한 실내, 리그의 낮은 팬 소리. 함성·박수 없음, 다른 사람 목소리 없음. {{CameraPreset 1}}</pre></details></div></div></article>
+<article class="shot mute" id="n04">
+<header><span class="no">이음 04</span><h3>샷 01C</h3><span class="dur">4초</span><span class="badge ok">영상 있음</span></header>
+<div class="body"><figure><video controls preload="none" playsinline poster="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1049776204_bb040b884ec64290855ff3a52b5a0dd5.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/5dd5ae28a99bcc3b09c82c8c6033f9cb8081fa052edd55a152482bcae9b50422.mp4"></video><figcaption><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/5dd5ae28a99bcc3b09c82c8c6033f9cb8081fa052edd55a152482bcae9b50422.mp4" target="_blank">영상 새 창에서 열기</a></figcaption></figure>
+<div class="info"><p class="expect">방금 들은 말이 박힌 순간. 스티어링 휠을 가볍게 두드리던 드라이버의 손이 멎고, 휠을 꽉 움켜쥔다.</p><div class="speech none">말 없음 · 현장음만</div>
+<table><tr><th>카메라</th><td>달리 인(Dolly In) · 인서트 클로즈업(CU) — 손 쪽으로 아주 느리게 다가간다.</td></tr><tr><th>무브먼트</th><td>달리 인 <code>dolly_in</code></td></tr><tr><th>참조</th><td>차선우 · 턴어라운드</td></tr><tr><th>사운드 줄</th><td>조용한 실내, 장갑 가죽이 조여지는 소리. 사람 목소리 없음.</td></tr></table>
+<details><summary>영상 프롬프트 전문</summary><pre>참조 이미지:
+{{Mixed 1}} 은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+{{Mixed 2}} 은 차선우의 참조(턴어라운드: 머리·의상)다.
+인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
+
+방금 들은 말이 박힌 순간. 스티어링 휠을 가볍게 두드리던 드라이버의 손이 멎고, 휠을 꽉 움켜쥔다.
+카메라: 달리 인(Dolly In) · 인서트 클로즈업(CU) — 손 쪽으로 아주 느리게 다가간다.
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음뿐이다.
+사운드: 조용한 실내, 장갑 가죽이 조여지는 소리. 사람 목소리 없음. {{CameraPreset 1}}</pre></details></div></div></article>
+<article class="shot talk" id="n05">
+<header><span class="no">이음 05</span><h3>샷 02A</h3><span class="dur">4초</span><span class="badge ok">영상 있음</span></header>
+<div class="body"><figure><video controls preload="none" playsinline poster="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1047406045_75d5ab0317e04eee8a9a4804c8d7897e.jpg?x-oss-process=image/resize,w_720,m_lfit/format,webp" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/5acb15ac574a4c7414bca8e0297b8c076a81366eafded45da2187e4d04124cd4.mp4"></video><figcaption><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/5acb15ac574a4c7414bca8e0297b8c076a81366eafded45da2187e4d04124cd4.mp4" target="_blank">영상 새 창에서 열기</a></figcaption></figure>
+<div class="info"><p class="expect">방금 들은 말에 정곡을 찔린 드라이버의 얼굴.</p><div class="speech"><span class="who">도하 · 내레이션</span><q>내가 저 사람한테 이 말을 한 날.</q><span class="en">The day I said this to him.</span></div><p class="issue"><b>확인</b> 목소리 참조 오디오가 연결돼 있지 않습니다(목록에만 이름이 남아 있음). 이 구절만 목소리가 다르게 들리면 이 때문이고, 다시 뽑을 때 연결합니다.</p>
+<table><tr><th>카메라</th><td>슬로 줌 인(Slow Zoom In) · 익스트림 클로즈업(ECU) · 리액션 샷 — 얼굴로 아주 느리게 줌 인한다.</td></tr><tr><th>무브먼트</th><td>줌 인 <code>zoom_in</code></td></tr><tr><th>참조</th><td>차선우 · 턴어라운드 · 차선우 · 표정</td></tr><tr><th>사운드 줄</th><td>조용한 실내, 리그의 낮은 팬 소리. 함성·박수 없음, 내레이션 외 말소리 없음.</td></tr></table>
+<details><summary>영상 프롬프트 전문</summary><pre>참조 이미지:
+{{Mixed 1}} 은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+{{Mixed 2}} 은 차선우의 참조(턴어라운드: 머리·의상)다.
+{{Mixed 3}} 은 차선우의 얼굴 참조(표정 시트)다.
+인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
+
+방금 들은 말에 정곡을 찔린 드라이버의 얼굴.
+카메라: 슬로 줌 인(Slow Zoom In) · 익스트림 클로즈업(ECU) · 리액션 샷 — 얼굴로 아주 느리게 줌 인한다.
+내레이션(화면 밖 20대 남성의 낮고 담담한 한국어 속말. 화면 속 인물은 입을 움직이지 않는다): “내가 저 사람한테 이 말을 한 날.”
+참조 오디오는 목소리의 음색만 알려 준다. 그 안의 말·문장·소리는 영상에 넣지 않고, 위에 적힌 문장만 새로 말한다.
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음과 위에 적힌 말뿐이다.
+사운드: 조용한 실내, 리그의 낮은 팬 소리. 함성·박수 없음, 내레이션 외 말소리 없음. {{CameraPreset 1}}</pre></details></div></div></article>
+<article class="shot talk" id="n06">
+<header><span class="no">이음 06</span><h3>샷 02B</h3><span class="dur">4초</span><span class="badge ok">영상 있음</span></header>
+<div class="body"><figure><video controls preload="none" playsinline poster="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058248353_e59a94cd72ed42c6862187fdca07ca66.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/99c188e2593158d6e3c4b8255bd6c8cb3d0b666d7f5a0f9b5675c6a22bc38f1e.mp4"></video><figcaption><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/99c188e2593158d6e3c4b8255bd6c8cb3d0b666d7f5a0f9b5675c6a22bc38f1e.mp4" target="_blank">영상 새 창에서 열기</a></figcaption></figure>
+<div class="info"><p class="expect">어두운 시뮬레이터실. 리그에 앉은 드라이버가 방금 들은 말에 굳어, 휠을 잡은 채 정면의 주행 화면만 보고 있다. 말하지 않는다.</p><div class="speech"><span class="who">도하 · 내레이션</span><q>세상에서 제일 빠른 사람의,</q><span class="en">The fastest man alive —</span></div>
+<table><tr><th>카메라</th><td>정지샷(Static Shot) · 미디엄 샷(MS) · 싱글 — 리그 옆에 고정.</td></tr><tr><th>무브먼트</th><td>고정 <code>static</code></td></tr><tr><th>참조</th><td>차선우 · 턴어라운드 · 차선우 · 표정 · 도하 목소리 참조</td></tr><tr><th>사운드 줄</th><td>조용한 실내, 리그의 낮은 팬 소리. 함성·박수 없음, 내레이션 외 말소리 없음.</td></tr></table>
+<details><summary>영상 프롬프트 전문</summary><pre>참조 이미지:
+{{Mixed 1}} 은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+{{Mixed 2}} 은 차선우의 참조(턴어라운드: 머리·의상)다.
+{{Mixed 3}} 은 차선우의 얼굴 참조(표정 시트)다.
+인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
+
+어두운 시뮬레이터실. 리그에 앉은 드라이버가 방금 들은 말에 굳어, 휠을 잡은 채 정면의 주행 화면만 보고 있다. 말하지 않는다.
+카메라: 정지샷(Static Shot) · 미디엄 샷(MS) · 싱글 — 리그 옆에 고정.
+내레이션(화면 밖 20대 남성의 낮고 담담한 한국어 속말. 화면 속 인물의 목소리가 아니며, 화면 속 인물은 입을 움직이지 않는다): “세상에서 제일 빠른 사람의,”
+참조 오디오는 목소리의 음색만 알려 준다. 그 안의 말·문장·소리는 영상에 넣지 않고, 위에 적힌 문장만 새로 말한다.
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음과 위에 적힌 말뿐이다.
+사운드: 조용한 실내, 리그의 낮은 팬 소리. 함성·박수 없음, 내레이션 외 말소리 없음. {{CameraPreset 1}}</pre></details></div></div></article>
+<article class="shot talk" id="n06B">
+<header><span class="no">이음 06B</span><h3>샷 02D</h3><span class="dur">4초</span><span class="badge ok">영상 있음</span></header>
+<div class="body"><figure><video controls preload="none" playsinline poster="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058248472_f505171d37ea4024bb4fcb932a71ced1.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/f0d9b3badaada2c90c65d2bc6af0bae96470ca341628b61fd099f91cd991b11f.mp4"></video><figcaption><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/f0d9b3badaada2c90c65d2bc6af0bae96470ca341628b61fd099f91cd991b11f.mp4" target="_blank">영상 새 창에서 열기</a></figcaption></figure>
+<div class="info"><p class="expect">시뮬레이터 리그의 페달. 드라이버의 발이 브레이크 페달 위에 떠서, 밟지 못한 채 머뭇거린다. 화면에 얼굴은 나오지 않는다.</p><div class="speech"><span class="who">도하 · 내레이션</span><q>아무도 모르는 걸 들춘 날.</q><span class="en">the day I uncovered what no one knew about him.</span></div>
+<table><tr><th>카메라</th><td>달리 인(Dolly In) · 인서트 클로즈업(CU) · 로우 앵글(Low Angle) — 페달 쪽으로 아주 느리게 다가간다.</td></tr><tr><th>무브먼트</th><td>달리 인 <code>dolly_in</code></td></tr><tr><th>참조</th><td>차선우 · 턴어라운드 · 도하 목소리 참조</td></tr><tr><th>사운드 줄</th><td>조용한 실내, 리그의 낮은 팬 소리. 함성·박수 없음, 내레이션 외 말소리 없음.</td></tr></table>
+<details><summary>영상 프롬프트 전문</summary><pre>참조 이미지:
+{{Mixed 1}} 은 이 샷의 첫 프레임이다 — 이 구도·장소·조명 그대로 시작한다.
+{{Mixed 2}} 은 차선우의 참조(턴어라운드: 바지·신발)다.
+
+시뮬레이터 리그의 페달. 드라이버의 발이 브레이크 페달 위에 떠서, 밟지 못한 채 머뭇거린다. 화면에 얼굴은 나오지 않는다.
+카메라: 달리 인(Dolly In) · 인서트 클로즈업(CU) · 로우 앵글(Low Angle) — 페달 쪽으로 아주 느리게 다가간다.
+내레이션(화면 밖 20대 남성의 낮고 담담한 한국어 속말. 화면에 얼굴은 나오지 않는다): “아무도 모르는 걸 들춘 날.”
+참조 오디오는 목소리의 음색만 알려 준다. 그 안의 말·문장·소리는 영상에 넣지 않고, 위에 적힌 문장만 새로 말한다.
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음과 위에 적힌 말뿐이다.
+사운드: 조용한 실내, 리그의 낮은 팬 소리. 함성·박수 없음, 내레이션 외 말소리 없음. {{CameraPreset 1}}</pre></details></div></div></article>
+<article class="shot talk" id="n07">
+<header><span class="no">이음 07</span><h3>샷 02C</h3><span class="dur">5초</span><span class="badge ok">영상 있음</span></header>
+<div class="body"><figure><video controls preload="none" playsinline poster="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1047490138_0479d73888384b5a94cc61bbd37e76ba.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/cfe86f77fd4bc8c295afd3942f04e35e7eed11f9c3f7ac47b965e71b91c99b19.mp4"></video><figcaption><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/cfe86f77fd4bc8c295afd3942f04e35e7eed11f9c3f7ac47b965e71b91c99b19.mp4" target="_blank">영상 새 창에서 열기</a></figcaption></figure>
+<div class="info"><p class="expect">넓고 어두운 시뮬레이터실에 마주 본 두 사람. 선 엔지니어와 앉은 드라이버가 서로를 본 채 아무도 먼저 움직이지 못하는 정적이 흐른다.</p><div class="speech"><span class="who">도하 · 내레이션</span><q>어쩌다 이렇게 됐냐면.</q><span class="en">How I got here —</span></div>
+<table><tr><th>카메라</th><td>달리 아웃(Dolly Out) · 와이드 샷(WS) · 투 샷 · 로우 앵글(Low Angle) — 두 사람에게서 뒤로 천천히 멀어진다.</td></tr><tr><th>무브먼트</th><td>달리 아웃 <code>dolly_out</code></td></tr><tr><th>참조</th><td>윤도하 · 턴어라운드 · 차선우 · 턴어라운드 · 도하 목소리 참조</td></tr><tr><th>사운드 줄</th><td>조용한 실내, 리그의 낮은 팬 소리. 함성·박수 없음, 내레이션 외 말소리 없음.</td></tr></table>
+<details><summary>영상 프롬프트 전문</summary><pre>참조 이미지:
+{{Mixed 1}} 은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+{{Mixed 2}} 은 윤도하의 참조(턴어라운드: 머리·의상)다.
+{{Mixed 3}} 은 차선우의 참조(턴어라운드: 머리·의상)다.
+인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
+
+넓고 어두운 시뮬레이터실에 마주 본 두 사람. 선 엔지니어와 앉은 드라이버가 서로를 본 채 아무도 먼저 움직이지 못하는 정적이 흐른다.
+카메라: 달리 아웃(Dolly Out) · 와이드 샷(WS) · 투 샷 · 로우 앵글(Low Angle) — 두 사람에게서 뒤로 천천히 멀어진다.
+내레이션(화면 밖 20대 남성의 낮고 담담한 한국어 속말. 화면 속 두 사람은 입을 움직이지 않는다): “어쩌다 이렇게 됐냐면.”
+참조 오디오는 목소리의 음색만 알려 준다. 그 안의 말·문장·소리는 영상에 넣지 않고, 위에 적힌 문장만 새로 말한다.
+전환: 페이드 아웃(Fade Out) — 내레이션이 끝난 뒤 화면이 천천히 검게 어두워지며 끝난다.
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음과 위에 적힌 말뿐이다.
+사운드: 조용한 실내, 리그의 낮은 팬 소리. 함성·박수 없음, 내레이션 외 말소리 없음. {{CameraPreset 1}}</pre></details></div></div></article>
+<article class="shot mute" id="n08">
+<header><span class="no">이음 08</span><h3>샷 03</h3><span class="dur">8초</span><span class="badge reuse">기존 영상 재사용</span></header>
+<div class="body"><figure><video controls preload="none" playsinline poster="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1047563229_4fb722abc7fb4708a9edc11ed6868914.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/57ab9ab2cb44966ccf346e73543f1be2a2e936d92fdf2783a76ceff154b611a9_1795968779_lib_upscaled.mp4"></video><figcaption><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/57ab9ab2cb44966ccf346e73543f1be2a2e936d92fdf2783a76ceff154b611a9_1795968779_lib_upscaled.mp4" target="_blank">영상 새 창에서 열기</a></figcaption></figure>
+<div class="info"><p class="expect">한강변 스트리트 서킷의 레이스 한가운데. 흰색·블루 포뮬러 머신 두 대가 트랙을 따라 빠르게 지나가고, 관중석이 그쪽으로 고개를 돌린다. 머신이 지나간 뒤에도 2초쯤 노면 위의 열기 아지랑이와 관중석에 그대로 머문다. 처음부터 끝까지 실제 속도로 움직인다. 슬로모션 없음.</p><div class="speech none">말 없음 · 현장음만</div>
+<table><tr><th>카메라</th><td>고정 와이드. 머신을 따라 아주 짧게 팬한 뒤 멈춘다.</td></tr><tr><th>무브먼트</th><td>프리셋 없음 (글로만 지시)</td></tr><tr><th>참조</th><td>없음</td></tr><tr><th>원본 노드</th><td>샷 03 · 영상</td></tr><tr><th>사운드 줄</th><td>다가왔다 멀어지는 엔진 굉음, 멀리서 들리는 관중 환호, 바람. 배경음악 없음. 대사·내레이션·중계 해설 없음.</td></tr></table>
+<details><summary>영상 프롬프트 전문</summary><pre>한강변 스트리트 서킷의 레이스 한가운데. 흰색·블루 포뮬러 머신 두 대가 트랙을 따라 빠르게 지나가고, 관중석이 그쪽으로 고개를 돌린다. 머신이 지나간 뒤에도 2초쯤 노면 위의 열기 아지랑이와 관중석에 그대로 머문다.
+카메라: 고정 와이드. 머신을 따라 아주 짧게 팬한 뒤 멈춘다.
+사운드: 다가왔다 멀어지는 엔진 굉음, 멀리서 들리는 관중 환호, 바람. 배경음악 없음. 대사·내레이션·중계 해설 없음.
+처음부터 끝까지 실제 속도로 움직인다. 슬로모션 없음.</pre></details></div></div></article>
+<article class="shot mute" id="n09">
+<header><span class="no">이음 09</span><h3>샷 04</h3><span class="dur">5초</span><span class="badge reuse">기존 영상 재사용</span></header>
+<div class="body"><figure><video controls preload="none" playsinline poster="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1049880119_c7f083660fae4373a5207036305b2caf.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/96ebd4f92b0257e61eda6cbd958ba9575a60386f938bdf7787462d14ec92309a_1795968788_lib_upscaled.mp4"></video><figcaption><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/96ebd4f92b0257e61eda6cbd958ba9575a60386f938bdf7787462d14ec92309a_1795968788_lib_upscaled.mp4" target="_blank">영상 새 창에서 열기</a></figcaption></figure>
+<div class="info"><p class="expect">트랙 옆 철망 펜스 너머, 멀리 있던 흰색·블루 포뮬러 머신이 이쪽으로 달려온다. 2초 동안 빠르게 커지며 다가와, 카메라 바로 앞을 굉음과 함께 스쳐 화면 오른쪽으로 빠져나간다. 지나간 뒤에는 바람에 가늘게 떨리는 철망과 빈 트랙만 1초 넘게 남는다. 머신은 지붕 없는 1인승 오픈휠 포뮬러 그대로다(다른 차로 바뀌지 않는다). 머신은 한 대뿐이다. 처음부터 끝까지 실제 속도로 움직인다. 슬로모션 없음.</p><div class="speech none">말 없음 · 현장음만</div>
+<table><tr><th>카메라</th><td>낮은 위치에 고정. 머신이 스칠 때 아주 살짝 떨린다.</td></tr><tr><th>무브먼트</th><td>프리셋 없음 (글로만 지시)</td></tr><tr><th>참조</th><td>없음</td></tr><tr><th>원본 노드</th><td>샷 04 · 영상 2 (멀리서 다가와 통과)</td></tr><tr><th>사운드 줄</th><td>멀리서 커지며 다가와 스치고 멀어지는 엔진음, 철망 떨리는 소리, 바람. 배경음악 없음. 함성·박수 없음, 대사·내레이션·사람 목소리 없음.</td></tr></table>
+<details><summary>영상 프롬프트 전문</summary><pre>트랙 옆 철망 펜스 너머, 멀리 있던 흰색·블루 포뮬러 머신이 이쪽으로 달려온다. 2초 동안 빠르게 커지며 다가와, 카메라 바로 앞을 굉음과 함께 스쳐 화면 오른쪽으로 빠져나간다. 지나간 뒤에는 바람에 가늘게 떨리는 철망과 빈 트랙만 1초 넘게 남는다. 머신은 지붕 없는 1인승 오픈휠 포뮬러 그대로다(다른 차로 바뀌지 않는다). 머신은 한 대뿐이다.
+카메라: 낮은 위치에 고정. 머신이 스칠 때 아주 살짝 떨린다.
+처음부터 끝까지 실제 속도로 움직인다. 슬로모션 없음.
+사운드: 멀리서 커지며 다가와 스치고 멀어지는 엔진음, 철망 떨리는 소리, 바람. 배경음악 없음. 함성·박수 없음, 대사·내레이션·사람 목소리 없음.</pre></details></div></div></article>
+<article class="shot talk" id="n10">
+<header><span class="no">이음 10</span><h3>샷 04B</h3><span class="dur">6초</span><span class="badge ok">영상 있음</span></header>
+<div class="body"><figure><video controls preload="none" playsinline poster="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058181756_df4a92c2b3f84e0f86dd0e63c8fabc2f.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/63990e05d6b435ca0ae9a44befb00823cf7860f5deb52d4bb572cbef09fdfcff.mp4"></video><figcaption><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/63990e05d6b435ca0ae9a44befb00823cf7860f5deb52d4bb572cbef09fdfcff.mp4" target="_blank">영상 새 창에서 열기</a></figcaption></figure>
+<div class="info"><p class="expect">레이스 날의 분주한 피트 개러지. 첫 출근한 신입 엔지니어가 바쁘게 오가는 크루들 사이를 낯설어하며 걸어 들어간다.</p><div class="speech"><span class="who">도하 · 내레이션</span><q>엔지니어 첫 출근이 —</q><span class="en">My first day as an engineer —</span></div><p class="issue"><b>확인</b> 프롬프트에 “첫 출금이 아니라 첫 출근으로 발음한다”는 줄이 들어 있습니다(웹에서 추가).</p>
+<table><tr><th>카메라</th><td>팔로우 샷(Follow Shot) · 리어 샷(Rear Shot) — 걷는 인물의 등 뒤에서 같은 속도로 따라간다.</td></tr><tr><th>무브먼트</th><td>팔로우 <code>camera_follows</code></td></tr><tr><th>참조</th><td>윤도하 · 턴어라운드 · 윤도하 · 표정 · 도하 목소리 참조</td></tr><tr><th>사운드 줄</th><td>개러지의 작업 소음과 발소리, 멀리서 지나가는 엔진음. 함성·박수 없음, 내레이션 외 또렷한 말소리 없음.</td></tr></table>
+<details><summary>영상 프롬프트 전문</summary><pre>참조 이미지:
+{{Mixed 1}} 은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+{{Mixed 2}} 은 윤도하의 참조(턴어라운드: 머리·의상)다.
+{{Mixed 3}} 은 윤도하의 얼굴 참조(표정 시트)다.
+인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
+
+레이스 날의 분주한 피트 개러지. 첫 출근한 신입 엔지니어가 바쁘게 오가는 크루들 사이를 낯설어하며 걸어 들어간다.
+카메라: 팔로우 샷(Follow Shot) · 리어 샷(Rear Shot) — 걷는 인물의 등 뒤에서 같은 속도로 따라간다.
+내레이션(화면 밖 20대 남성의 낮고 담담한 한국어 속말. 화면 속 인물은 입을 움직이지 않는다): “엔지니어 첫 출근이 —” (첫 출금이라고 발음 하지않고 첫 출근이라고 발음한다)
+참조 오디오는 목소리의 음색만 알려 준다. 그 안의 말·문장·소리는 영상에 넣지 않고, 위에 적힌 문장만 새로 말한다.
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음과 위에 적힌 말뿐이다.
+사운드: 개러지의 작업 소음과 발소리, 멀리서 지나가는 엔진음. 함성·박수 없음, 내레이션 외 또렷한 말소리 없음. {{CameraPreset 1}}</pre></details></div></div></article>
+<article class="shot mute" id="n11">
+<header><span class="no">이음 11</span><h3>샷 04A</h3><span class="dur">8초</span><span class="badge reuse">기존 영상 재사용</span></header>
+<div class="body"><figure><video controls preload="none" playsinline poster="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1049773918_8e753309d5d74e3e8639806c8e88cc0c.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/10ddc79057112a014b3803ef35b30e51e3e04267550b388a4ac7c3c3d75d4b18_1795968793_lib_upscaled.mp4"></video><figcaption><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/10ddc79057112a014b3803ef35b30e51e3e04267550b388a4ac7c3c3d75d4b18_1795968793_lib_upscaled.mp4" target="_blank">영상 새 창에서 열기</a></figcaption></figure>
+<div class="info"><p class="expect">레이스 날의 피트 개러지. 크루들이 바쁘게 오가고, 한 명이 타이어를 굴려 화면 앞을 지나간다. 그 사이 책상의 신입 엔지니어는 혼자 가만히 앉아 모니터만 본다 — 바쁜 사람들 속에서 혼자 멈춰 있다. 끝까지 같은 구도.</p><div class="speech none">말 없음 · 현장음만</div>
+<table><tr><th>카메라</th><td>고정 와이드. 책상 쪽으로 아주 느리게 다가간다.</td></tr><tr><th>무브먼트</th><td>프리셋 없음 (글로만 지시)</td></tr><tr><th>참조</th><td>없음</td></tr><tr><th>원본 노드</th><td>샷 04A · 영상</td></tr><tr><th>사운드 줄</th><td>발소리, 공구가 부딪히는 소리, 타이어 굴러가는 소리, 멀리서 지나가는 엔진음. 배경음악 없음. 또렷하게 들리는 대사·내레이션 없음.</td></tr></table>
+<details><summary>영상 프롬프트 전문</summary><pre>레이스 날의 피트 개러지. 크루들이 바쁘게 오가고, 한 명이 타이어를 굴려 화면 앞을 지나간다. 그 사이 책상의 신입 엔지니어는 혼자 가만히 앉아 모니터만 본다 — 바쁜 사람들 속에서 혼자 멈춰 있다. 끝까지 같은 구도.
+카메라: 고정 와이드. 책상 쪽으로 아주 느리게 다가간다.
+사운드: 발소리, 공구가 부딪히는 소리, 타이어 굴러가는 소리, 멀리서 지나가는 엔진음. 배경음악 없음. 또렷하게 들리는 대사·내레이션 없음.</pre></details></div></div></article>
+<article class="shot talk" id="n12">
+<header><span class="no">이음 12</span><h3>샷 05A</h3><span class="dur">4초</span><span class="badge ok">영상 있음</span></header>
+<div class="body"><figure><video controls preload="none" playsinline poster="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1047490274_b7443f91459548e890c8cfd365ca4c67.jpg?x-oss-process=image/resize,w_720,m_lfit/format,webp" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/4299a72d004a265e93bfd0c24de2189663763e71094cb0ffc63fdf67d36a9b76.mp4"></video><figcaption><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/4299a72d004a265e93bfd0c24de2189663763e71094cb0ffc63fdf67d36a9b76.mp4" target="_blank">영상 새 창에서 열기</a></figcaption></figure>
+<div class="info"><p class="expect">레이스 날의 피트 개러지. 신입 엔지니어가 작업석에 앉아 레이스 중계 모니터를 지켜본다. 모니터는 계속 같은 중계 화면이다.</p><div class="speech"><span class="who">도하 · 내레이션</span><q>하필 레이스 당일이야.</q><span class="en">and of all days, it&#x27;s race day.</span></div>
+<table><tr><th>카메라</th><td>달리 인(Dolly In) · 미디엄 샷(MS) · 오버 더 숄더(OTS) — 어깨 너머에서 모니터 쪽으로 아주 느리게 다가간다.</td></tr><tr><th>무브먼트</th><td>달리 인 <code>dolly_in</code></td></tr><tr><th>참조</th><td>윤도하 · 턴어라운드 · 윤도하 · 표정 · 도하 목소리 참조</td></tr><tr><th>사운드 줄</th><td>개러지 공조음, 멀리서 지나가는 엔진음. 함성·박수 없음, 내레이션 외 말소리 없음.</td></tr></table>
+<details><summary>영상 프롬프트 전문</summary><pre>참조 이미지:
+{{Mixed 1}} 은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+{{Mixed 2}} 은 윤도하의 참조(턴어라운드: 머리·의상)다.
+{{Mixed 3}} 은 윤도하의 얼굴 참조(표정 시트)다.
+인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
+
+레이스 날의 피트 개러지. 신입 엔지니어가 작업석에 앉아 레이스 중계 모니터를 지켜본다. 모니터는 계속 같은 중계 화면이다.
+카메라: 달리 인(Dolly In) · 미디엄 샷(MS) · 오버 더 숄더(OTS) — 어깨 너머에서 모니터 쪽으로 아주 느리게 다가간다.
+내레이션(화면 밖 20대 남성의 낮고 담담한 한국어 속말. 화면 속 인물은 입을 움직이지 않는다): “하필 레이스 당일이야.”
+참조 오디오는 목소리의 음색만 알려 준다. 그 안의 말·문장·소리는 영상에 넣지 않고, 위에 적힌 문장만 새로 말한다.
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음과 위에 적힌 말뿐이다.
+사운드: 개러지 공조음, 멀리서 지나가는 엔진음. 함성·박수 없음, 내레이션 외 말소리 없음. {{CameraPreset 1}}</pre></details></div></div></article>
+<article class="shot talk" id="n13">
+<header><span class="no">이음 13</span><h3>샷 05B</h3><span class="dur">4초</span><span class="badge ok">영상 있음</span></header>
+<div class="body"><figure><video controls preload="none" playsinline poster="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1047490410_24dc945a4bf5449d98441ea9c0414e74.jpg?x-oss-process=image/resize,w_720,m_lfit/format,webp" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/9168c35f351453d7b1d3f6926dd5dbb49afe45e8152d6a46a41df5594bbabe64.mp4"></video><figcaption><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/9168c35f351453d7b1d3f6926dd5dbb49afe45e8152d6a46a41df5594bbabe64.mp4" target="_blank">영상 새 창에서 열기</a></figcaption></figure>
+<div class="info"><p class="expect">책상 위 모니터 속에서 관중이 환호한다. 그 앞 키보드 위에 놓인 엔지니어의 손은 환호와 달리 굳어, 천천히 주먹을 쥐다. 모니터는 계속 같은 중계 화면이다.</p><div class="speech"><span class="who">도하 · 내레이션</span><q>사람들은 다 환호하는데 —</q><span class="en">Everyone&#x27;s cheering —</span></div>
+<table><tr><th>카메라</th><td>정지샷(Static Shot) · 인서트 클로즈업(CU) — 책상 높이에 고정.</td></tr><tr><th>무브먼트</th><td>고정 <code>static</code></td></tr><tr><th>참조</th><td>윤도하 · 턴어라운드 · 도하 목소리 참조</td></tr><tr><th>사운드 줄</th><td>모니터에서 새어 나오는 작은 환호, 개러지 공조음. 내레이션 외 말소리·중계 해설 없음.</td></tr></table>
+<details><summary>영상 프롬프트 전문</summary><pre>참조 이미지:
+{{Mixed 1}} 은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+{{Mixed 2}} 은 윤도하의 참조(턴어라운드: 머리·의상)다.
+인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
+
+책상 위 모니터 속에서 관중이 환호한다. 그 앞 키보드 위에 놓인 엔지니어의 손은 환호와 달리 굳어, 천천히 주먹을 쥐다. 모니터는 계속 같은 중계 화면이다.
+카메라: 정지샷(Static Shot) · 인서트 클로즈업(CU) — 책상 높이에 고정.
+내레이션(화면 밖 20대 남성의 낮고 담담한 한국어 속말. 화면에 얼굴은 나오지 않는다): “사람들은 다 환호하는데 —”
+참조 오디오는 목소리의 음색만 알려 준다. 그 안의 말·문장·소리는 영상에 넣지 않고, 위에 적힌 문장만 새로 말한다.
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음과 위에 적힌 말뿐이다.
+사운드: 모니터에서 새어 나오는 작은 환호, 개러지 공조음. 내레이션 외 말소리·중계 해설 없음. {{CameraPreset 1}}</pre></details></div></div></article>
+<article class="shot talk" id="n14">
+<header><span class="no">이음 14</span><h3>샷 07A</h3><span class="dur">4초</span><span class="badge ok">영상 있음</span></header>
+<div class="body"><figure><video controls preload="none" playsinline poster="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1049782670_9f0b5db7cf5f4389a5f92211a85232e1.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/75357235e36c06b1e06fe026f4aca5f8ae6aa89e2d34dc4bca9f832ecce950c8.mp4"></video><figcaption><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/75357235e36c06b1e06fe026f4aca5f8ae6aa89e2d34dc4bca9f832ecce950c8.mp4" target="_blank">영상 새 창에서 열기</a></figcaption></figure>
+<div class="info"><p class="expect">개러지에 선 신입 엔지니어가 트랙 쪽을 본다. 굉음을 내며 지나가는 머신들의 속도에 압도돼 긴장한 얼굴이다.</p><div class="speech"><span class="who">도하 · 내레이션</span><q>나는 저 속도가 무서워.</q><span class="en">but the speed scares me.</span></div>
+<table><tr><th>카메라</th><td>슬로 줌 인(Slow Zoom In) · 클로즈업(CU) · 싱글 — 얼굴로 아주 느리게 줌 인한다.</td></tr><tr><th>무브먼트</th><td>줌 인 <code>zoom_in</code></td></tr><tr><th>참조</th><td>윤도하 · 턴어라운드 · 윤도하 · 표정 · 도하 목소리 참조</td></tr><tr><th>사운드 줄</th><td>스쳐 지나가는 엔진음, 개러지 공조음. 함성·박수 없음, 내레이션 외 말소리 없음.</td></tr></table>
+<details><summary>영상 프롬프트 전문</summary><pre>참조 이미지:
+{{Mixed 1}} 은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+{{Mixed 2}} 은 윤도하의 참조(턴어라운드: 머리·의상)다.
+{{Mixed 3}} 은 윤도하의 얼굴 참조(표정 시트)다.
+인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
+
+개러지에 선 신입 엔지니어가 트랙 쪽을 본다. 굉음을 내며 지나가는 머신들의 속도에 압도돼 긴장한 얼굴이다.
+카메라: 슬로 줌 인(Slow Zoom In) · 클로즈업(CU) · 싱글 — 얼굴로 아주 느리게 줌 인한다.
+내레이션(화면 밖 20대 남성의 낮고 담담한 한국어 속말. 화면 속 인물은 입을 움직이지 않는다): “나는 저 속도가 무서워.”
+참조 오디오는 목소리의 음색만 알려 준다. 그 안의 말·문장·소리는 영상에 넣지 않고, 위에 적힌 문장만 새로 말한다.
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음과 위에 적힌 말뿐이다.
+사운드: 스쳐 지나가는 엔진음, 개러지 공조음. 함성·박수 없음, 내레이션 외 말소리 없음. {{CameraPreset 1}}</pre></details></div></div></article>
+<article class="shot talk" id="n15">
+<header><span class="no">이음 15</span><h3>샷 07B</h3><span class="dur">4초</span><span class="badge ok">영상 있음</span></header>
+<div class="body"><figure><video controls preload="none" playsinline poster="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058181827_31bde4c72844485f9a6014ae0818e5ad.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/72ae8572b7c417cba511d8a4b2ac842609440e27b586c712f5cc94b8cf47597d.mp4"></video><figcaption><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/72ae8572b7c417cba511d8a4b2ac842609440e27b586c712f5cc94b8cf47597d.mp4" target="_blank">영상 새 창에서 열기</a></figcaption></figure>
+<div class="info"><p class="expect">위에서 내려다본 넓은 개러지. 바쁘게 오가는 크루들 한가운데, 신입 엔지니어 혼자 제자리에 서 있다.</p><div class="speech"><span class="who">도하 · 내레이션</span><q>솔직히, 좀 많이.</q><span class="en">Honestly, kind of a lot.</span></div>
+<table><tr><th>카메라</th><td>정지샷(Static Shot) · 롱 샷(LS) · 하이 앵글(High Angle) — 높은 위치에 고정.</td></tr><tr><th>무브먼트</th><td>고정 <code>static</code></td></tr><tr><th>참조</th><td>윤도하 · 턴어라운드 · 윤도하 · 표정 · 도하 목소리 참조</td></tr><tr><th>사운드 줄</th><td>개러지의 작업 소음, 멀리서 지나가는 엔진음. 함성·박수 없음, 내레이션 외 말소리 없음.</td></tr></table>
+<details><summary>영상 프롬프트 전문</summary><pre>참조 이미지:
+{{Mixed 1}} 은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+{{Mixed 2}} 은 윤도하의 참조(턴어라운드: 머리·의상)다.
+{{Mixed 3}} 은 윤도하의 얼굴 참조(표정 시트)다.
+인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
+
+위에서 내려다본 넓은 개러지. 바쁘게 오가는 크루들 한가운데, 신입 엔지니어 혼자 제자리에 서 있다.
+카메라: 정지샷(Static Shot) · 롱 샷(LS) · 하이 앵글(High Angle) — 높은 위치에 고정.
+내레이션(화면 밖 20대 남성의 낮고 담담한 한국어 속말. 화면 속 인물은 입을 움직이지 않는다): “솔직히, 좀 많이.”
+참조 오디오는 목소리의 음색만 알려 준다. 그 안의 말·문장·소리는 영상에 넣지 않고, 위에 적힌 문장만 새로 말한다.
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음과 위에 적힌 말뿐이다.
+사운드: 개러지의 작업 소음, 멀리서 지나가는 엔진음. 함성·박수 없음, 내레이션 외 말소리 없음. {{CameraPreset 1}}</pre></details></div></div></article>
+<article class="shot talk" id="n16">
+<header><span class="no">이음 16</span><h3>샷 08</h3><span class="dur">5초</span><span class="badge ok">영상 있음</span></header>
+<div class="body"><figure><video controls preload="none" playsinline poster="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1047541896_8659be3a62774498ae289fb5896fb3ec.jpg?x-oss-process=image/resize,w_720,m_lfit/format,webp" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/f46fb89e0e86f615248abb4a44473661ecd8b35b8168141c32ca2e309fee6a4c.mp4"></video><figcaption><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/f46fb89e0e86f615248abb4a44473661ecd8b35b8168141c32ca2e309fee6a4c.mp4" target="_blank">영상 새 창에서 열기</a></figcaption></figure>
+<div class="info"><p class="expect">흰색·블루 포뮬러 머신이 다른 차보다 훨씬 깊이 들어와 뒤늦게 꺾으며, 코너를 아슬아슬하게 돌아 나간다. 실제 속도.</p><div class="speech"><span class="who">도하 · 내레이션</span><q>근데 저 차 하나가 자꾸 거슬려.</q><span class="en">But that one car keeps bothering me.</span></div>
+<table><tr><th>카메라</th><td>사이드 트래킹(Side Tracking) · 와이드 샷(WS) — 코너 바깥쪽에서 머신과 나란히 따라간다.</td></tr><tr><th>무브먼트</th><td>프리셋 없음 (글로만 지시)</td></tr><tr><th>참조</th><td>없음 · 도하 목소리 참조</td></tr><tr><th>사운드 줄</th><td>엔진음, 타이어가 미끄러지는 소리. 함성·박수 없음, 내레이션 외 말소리·무전 없음.</td></tr></table>
+<details><summary>영상 프롬프트 전문</summary><pre>참조 이미지:
+{{Mixed 1}} 은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+
+흰색·블루 포뮬러 머신이 다른 차보다 훨씬 깊이 들어와 뒤늦게 꺾으며, 코너를 아슬아슬하게 돌아 나간다. 실제 속도.
+카메라: 사이드 트래킹(Side Tracking) · 와이드 샷(WS) — 코너 바깥쪽에서 머신과 나란히 따라간다.
+내레이션(화면 밖 20대 남성의 낮고 담담한 한국어 속말. 화면에 사람 얼굴은 나오지 않는다): “근데 저 차 하나가 자꾸 거슬려.”
+참조 오디오는 목소리의 음색만 알려 준다. 그 안의 말·문장·소리는 영상에 넣지 않고, 위에 적힌 문장만 새로 말한다.
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음과 위에 적힌 말뿐이다.
+사운드: 엔진음, 타이어가 미끄러지는 소리. 함성·박수 없음, 내레이션 외 말소리·무전 없음.</pre></details></div></div></article>
+<article class="shot talk" id="n17">
+<header><span class="no">이음 17</span><h3>샷 08A</h3><span class="dur">5초</span><span class="badge ok">영상 있음</span></header>
+<div class="body"><figure><video controls preload="none" playsinline poster="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058181877_9e6f5da582424311b99c93f75f152474.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/a783721ff7b1b3150355560c811a998653b1127d59ddc6043e13ad69fea1e513.mp4"></video><figcaption><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/a783721ff7b1b3150355560c811a998653b1127d59ddc6043e13ad69fea1e513.mp4" target="_blank">영상 새 창에서 열기</a></figcaption></figure>
+<div class="info"><p class="expect">포뮬러 머신 운전석에서 본 1인칭 화면. 전속력으로 달리다 남들보다 훨씬 늦게, 마지막 순간에야 속도를 줄이고 헤어핀 코너를 돌아 나간다. 실제 속도.</p><div class="speech"><span class="who">도하 · 내레이션</span><q>브레이킹이 늦어.</q><span class="en">It brakes late.</span></div>
+<table><tr><th>카메라</th><td>1인칭 시점(POV) — 운전자 눈 위치의 1인칭 시점.</td></tr><tr><th>무브먼트</th><td>1인칭 시점 <code>pov</code></td></tr><tr><th>참조</th><td>차선우 · 턴어라운드 · 도하 목소리 참조</td></tr><tr><th>사운드 줄</th><td>높은 엔진음, 늦고 급한 감속 소리. 함성·박수 없음, 내레이션 외 말소리·무전 없음.</td></tr></table>
+<details><summary>영상 프롬프트 전문</summary><pre>참조 이미지:
+{{Mixed 1}} 은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+{{Mixed 2}} 은 차선우의 참조(턴어라운드: 머리·의상)다.
+인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
+
+포뮬러 머신 운전석에서 본 1인칭 화면. 전속력으로 달리다 남들보다 훨씬 늦게, 마지막 순간에야 속도를 줄이고 헤어핀 코너를 돌아 나간다. 실제 속도.
+카메라: 1인칭 시점(POV) — 운전자 눈 위치의 1인칭 시점.
+내레이션(화면 밖 20대 남성의 낮고 담담한 한국어 속말. 운전자의 목소리가 아니다): “브레이킹이 늦어.”
+참조 오디오는 목소리의 음색만 알려 준다. 그 안의 말·문장·소리는 영상에 넣지 않고, 위에 적힌 문장만 새로 말한다.
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음과 위에 적힌 말뿐이다.
+사운드: 높은 엔진음, 늦고 급한 감속 소리. 함성·박수 없음, 내레이션 외 말소리·무전 없음. {{CameraPreset 1}}</pre></details></div></div></article>
+<article class="shot talk" id="n18">
+<header><span class="no">이음 18</span><h3>샷 09</h3><span class="dur">4초</span><span class="badge ok">영상 있음</span></header>
+<div class="body"><figure><video controls preload="none" playsinline poster="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1047498364_19c5077326694e17949ad7b2c1d0a37e.jpg?x-oss-process=image/resize,w_720,m_lfit/format,webp" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/1331de6b7c2748a67cd61dfa1c58ce8ecc8f7da7aeda48c42368243cde1c1bcf.mp4"></video><figcaption><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/1331de6b7c2748a67cd61dfa1c58ce8ecc8f7da7aeda48c42368243cde1c1bcf.mp4" target="_blank">영상 새 창에서 열기</a></figcaption></figure>
+<div class="info"><p class="expect">노면 가까이에서 본 코너의 연석. 흰색·블루 머신의 바퀴가 연석을 세게 밟으며 스쳐 지나간다. 실제 속도.</p><div class="speech"><span class="who">도하 · 내레이션</span><q>매 랩, 꼭 같은 자리에서.</q><span class="en">Every lap, always the same spot.</span></div>
+<table><tr><th>카메라</th><td>정지샷(Static Shot) · 인서트 익스트림 클로즈업(ECU) · 로우 앵글(Low Angle) — 노면 가까이 낮은 위치에 고정.</td></tr><tr><th>무브먼트</th><td>고정 <code>static</code></td></tr><tr><th>참조</th><td>없음 · 도하 목소리 참조</td></tr><tr><th>사운드 줄</th><td>바퀴가 연석을 밟는 둔탁한 소리, 스쳐 가는 엔진음. 함성·박수 없음, 내레이션 외 말소리 없음.</td></tr></table>
+<details><summary>영상 프롬프트 전문</summary><pre>참조 이미지:
+{{Mixed 1}} 은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+
+노면 가까이에서 본 코너의 연석. 흰색·블루 머신의 바퀴가 연석을 세게 밟으며 스쳐 지나간다. 실제 속도.
+카메라: 정지샷(Static Shot) · 인서트 익스트림 클로즈업(ECU) · 로우 앵글(Low Angle) — 노면 가까이 낮은 위치에 고정.
+내레이션(화면 밖 20대 남성의 낮고 담담한 한국어 속말. 화면에 사람은 나오지 않는다): “매 랩, 꼭 같은 자리에서.”
+참조 오디오는 목소리의 음색만 알려 준다. 그 안의 말·문장·소리는 영상에 넣지 않고, 위에 적힌 문장만 새로 말한다.
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음과 위에 적힌 말뿐이다.
+사운드: 바퀴가 연석을 밟는 둔탁한 소리, 스쳐 가는 엔진음. 함성·박수 없음, 내레이션 외 말소리 없음. {{CameraPreset 1}}</pre></details></div></div></article>
+<article class="shot mute" id="n19">
+<header><span class="no">이음 19</span><h3>샷 10</h3><span class="dur">4초</span><span class="badge ok">영상 있음</span></header>
+<div class="body"><figure><video controls preload="none" playsinline poster="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1047498525_7fc27b0a266d4c0296f68927d91e28ca.jpg?x-oss-process=image/resize,w_720,m_lfit/format,webp" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/7769422579a0072e9ba9070580cf4d7f4f395a33712a2e180b4d602f017c568d.mp4"></video><figcaption><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/7769422579a0072e9ba9070580cf4d7f4f395a33712a2e180b4d602f017c568d.mp4" target="_blank">영상 새 창에서 열기</a></figcaption></figure>
+<div class="info"><p class="expect">어깨 너머로 보이는 모니터의 두 곡선 그래프. 엔지니어가 한 곡선이 늦게 꺾이는 지점을 유심히 들여다본다. 모니터는 계속 같은 화면이고 읽히는 글자는 없다.</p><div class="speech none">말 없음 · 현장음만</div>
+<table><tr><th>카메라</th><td>달리 인(Dolly In) · 오버 더 숄더(OTS) — 어깨 너머에서 모니터 쪽으로 아주 느리게 다가간다.</td></tr><tr><th>무브먼트</th><td>달리 인 <code>dolly_in</code></td></tr><tr><th>참조</th><td>윤도하 · 턴어라운드</td></tr><tr><th>사운드 줄</th><td>개러지 공조음, 멀리서 지나가는 엔진음. 함성·박수 없음, 사람 목소리 없음.</td></tr></table>
+<details><summary>영상 프롬프트 전문</summary><pre>참조 이미지:
+{{Mixed 1}} 은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+{{Mixed 2}} 은 윤도하의 참조(턴어라운드: 머리·의상)다.
+인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
+
+어깨 너머로 보이는 모니터의 두 곡선 그래프. 엔지니어가 한 곡선이 늦게 꺾이는 지점을 유심히 들여다본다. 모니터는 계속 같은 화면이고 읽히는 글자는 없다.
+카메라: 달리 인(Dolly In) · 오버 더 숄더(OTS) — 어깨 너머에서 모니터 쪽으로 아주 느리게 다가간다.
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음뿐이다.
+사운드: 개러지 공조음, 멀리서 지나가는 엔진음. 함성·박수 없음, 사람 목소리 없음. {{CameraPreset 1}}</pre></details></div></div></article>
+<article class="shot mute" id="n20">
+<header><span class="no">이음 20</span><h3>샷 10A</h3><span class="dur">4초</span><span class="badge ok">영상 있음</span></header>
+<div class="body"><figure><video controls preload="none" playsinline poster="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058182033_fde640edb1a94a30806ce92b1635896c.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/1548957fee6ca7b3456510660c9c36adcf6fc8fd32fc89c42275078f091c282f.mp4"></video><figcaption><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/1548957fee6ca7b3456510660c9c36adcf6fc8fd32fc89c42275078f091c282f.mp4" target="_blank">영상 새 창에서 열기</a></figcaption></figure>
+<div class="info"><p class="expect">모니터 너머로 보이는 신입 엔지니어의 눈. 화면을 훑던 눈이 이상한 것을 알아채고 한 지점에 멎는다.</p><div class="speech none">말 없음 · 현장음만</div>
+<table><tr><th>카메라</th><td>정지샷(Static Shot) · 랙 포커스(Rack Focus) · 익스트림 클로즈업(ECU) — 고정. 초점만 전경의 모니터 테두리에서 눈으로 옮겨 간다.</td></tr><tr><th>무브먼트</th><td>고정 <code>static</code></td></tr><tr><th>참조</th><td>윤도하 · 턴어라운드 · 윤도하 · 표정</td></tr><tr><th>사운드 줄</th><td>개러지 공조음, 멀리서 지나가는 엔진음. 함성·박수 없음, 사람 목소리 없음.</td></tr></table>
+<details><summary>영상 프롬프트 전문</summary><pre>참조 이미지:
+{{Mixed 1}} 은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+{{Mixed 2}} 은 윤도하의 참조(턴어라운드: 머리·의상)다.
+{{Mixed 3}} 은 윤도하의 얼굴 참조(표정 시트)다.
+인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
+
+모니터 너머로 보이는 신입 엔지니어의 눈. 화면을 훑던 눈이 이상한 것을 알아채고 한 지점에 멎는다.
+카메라: 정지샷(Static Shot) · 랙 포커스(Rack Focus) · 익스트림 클로즈업(ECU) — 고정. 초점만 전경의 모니터 테두리에서 눈으로 옮겨 간다.
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음뿐이다.
+사운드: 개러지 공조음, 멀리서 지나가는 엔진음. 함성·박수 없음, 사람 목소리 없음. {{CameraPreset 1}}</pre></details></div></div></article>
+<article class="shot talk" id="n21">
+<header><span class="no">이음 21</span><h3>샷 11</h3><span class="dur">5초</span><span class="badge ok">영상 있음</span></header>
+<div class="body"><figure><video controls preload="none" playsinline poster="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1047542178_24906f7cf20a4be5960f2b7635047e07.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/1315183637e09d73b011168f7769f9873eb605cae95187b5ddd3ad896821f7db.mp4"></video><figcaption><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/1315183637e09d73b011168f7769f9873eb605cae95187b5ddd3ad896821f7db.mp4" target="_blank">영상 새 창에서 열기</a></figcaption></figure>
+<div class="info"><p class="expect">레이스 날의 피트 개러지. 신입 엔지니어가 목에 건 랜야드를 만지작거리며, 무언가 마음에 걸리는 얼굴로 트랙 쪽을 본다.</p><div class="speech"><span class="who">도하 · 내레이션</span><q>… 다른 차는 안 그러는데, 저 차만.</q><span class="en">… No other car does it — just that one.</span></div>
+<table><tr><th>카메라</th><td>슬로 줌 인(Slow Zoom In) · 미디엄 클로즈업(MCU) · 싱글 — 얼굴로 아주 느리게 줌 인한다.</td></tr><tr><th>무브먼트</th><td>줌 인 <code>zoom_in</code></td></tr><tr><th>참조</th><td>윤도하 · 턴어라운드 · 윤도하 · 표정 · 도하 목소리 참조</td></tr><tr><th>사운드 줄</th><td>개러지 공조음, 멀리서 지나가는 엔진음. 함성·박수 없음, 내레이션 외 말소리 없음.</td></tr></table>
+<details><summary>영상 프롬프트 전문</summary><pre>참조 이미지:
+{{Mixed 1}} 은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+{{Mixed 2}} 은 윤도하의 참조(턴어라운드: 머리·의상)다.
+{{Mixed 3}} 은 윤도하의 얼굴 참조(표정 시트)다.
+인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
+
+레이스 날의 피트 개러지. 신입 엔지니어가 목에 건 랜야드를 만지작거리며, 무언가 마음에 걸리는 얼굴로 트랙 쪽을 본다.
+카메라: 슬로 줌 인(Slow Zoom In) · 미디엄 클로즈업(MCU) · 싱글 — 얼굴로 아주 느리게 줌 인한다.
+내레이션(화면 밖 20대 남성의 낮고 담담한 한국어 속말. 화면 속 인물은 입을 움직이지 않는다): “… 다른 차는 안 그러는데, 저 차만.”
+참조 오디오는 목소리의 음색만 알려 준다. 그 안의 말·문장·소리는 영상에 넣지 않고, 위에 적힌 문장만 새로 말한다.
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음과 위에 적힌 말뿐이다.
+사운드: 개러지 공조음, 멀리서 지나가는 엔진음. 함성·박수 없음, 내레이션 외 말소리 없음. {{CameraPreset 1}}</pre></details></div></div></article>
+<article class="shot mute" id="n22">
+<header><span class="no">이음 22</span><h3>샷 12</h3><span class="dur">5초</span><span class="badge reuse">기존 영상 재사용</span></header>
+<div class="body"><figure><video controls preload="none" playsinline poster="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1047515780_f9b3d113d478469cbd69658ccc32c148.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/9005e380ada05c60d1d592811a3b7b421e16c83a8c297b7bdfe806e1d442e511.mp4"></video><figcaption><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/9005e380ada05c60d1d592811a3b7b421e16c83a8c297b7bdfe806e1d442e511.mp4" target="_blank">영상 새 창에서 열기</a></figcaption></figure>
+<div class="info"><p class="expect">가슴 앞의 흰색·블루 패스를 쥐고 있던 손이 천천히 풀린다. 패스가 재킷 위로 내려앉아 한두 번 작게 흔들리다 멎는다. 멎은 패스에 1초 넘게 머문다.</p><div class="speech none">말 없음 · 현장음만</div>
+<table><tr><th>카메라</th><td>근접 고정. 움직이지 않는다.</td></tr><tr><th>무브먼트</th><td>프리셋 없음 (글로만 지시)</td></tr><tr><th>참조</th><td>없음</td></tr><tr><th>원본 노드</th><td>샷 12 · 영상</td></tr><tr><th>사운드 줄</th><td>옷 스치는 소리, 패스가 재킷에 닿는 작은 소리, 개러지 공조음. 조용한 실내. 배경음악 없음. 대사·내레이션 없음.</td></tr></table>
+<details><summary>영상 프롬프트 전문</summary><pre>가슴 앞의 흰색·블루 패스를 쥐고 있던 손이 천천히 풀린다. 패스가 재킷 위로 내려앉아 한두 번 작게 흔들리다 멎는다. 멎은 패스에 1초 넘게 머문다.
+카메라: 근접 고정. 움직이지 않는다.
+사운드: 옷 스치는 소리, 패스가 재킷에 닿는 작은 소리, 개러지 공조음. 조용한 실내. 배경음악 없음. 대사·내레이션 없음.</pre></details></div></div></article>
+<article class="shot mute" id="n23">
+<header><span class="no">이음 23</span><h3>샷 13A</h3><span class="dur">6초</span><span class="badge reuse">기존 영상 재사용</span></header>
+<div class="body"><figure><video controls preload="none" playsinline poster="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1049880286_7645e493deed4b0eb577619de29ed0ea.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/2bd57afeb9d941681f974c85ab63aeaba3aa7133c7426929972e8e9690577e96.mp4"></video><figcaption><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/2bd57afeb9d941681f974c85ab63aeaba3aa7133c7426929972e8e9690577e96.mp4" target="_blank">영상 새 창에서 열기</a></figcaption></figure>
+<div class="info"><p class="expect">어두운 개러지 안에서 본 열린 입구. 서 있는 사람의 뒷모습 실루엣 너머로 햇빛 가득한 빈 트랙이 보인다. 처음 1초 반은 아무것도 지나가지 않고 엔진음만 커진다. 그다음 흰색·일렉트릭 블루 포뮬러 머신 한 대가 화면 왼쪽에서 들어와 입구 너머 트랙을 가로질러 오른쪽으로 빠르게 지나간다(지붕 없는 1인승 오픈휠 레이싱카, 차체에 글자·번호 없음). 머신이 지나간 뒤 다시 빈 트랙에 1초 넘게 머문다. 실루엣은 움직이지 않고 지켜본다 — 머신이 지나갈 때 고개만 아주 조금 따라간다. 머신은 한 대뿐이다. 처음부터 끝까지 실제 속도로 움직인다. 슬로모션 없음.</p><div class="speech none">말 없음 · 현장음만</div>
+<table><tr><th>카메라</th><td>고정. 움직이지 않는다.</td></tr><tr><th>무브먼트</th><td>프리셋 없음 (글로만 지시)</td></tr><tr><th>참조</th><td>없음</td></tr><tr><th>원본 노드</th><td>샷 13A · 영상 2 (머신이 들어와 지나감)</td></tr><tr><th>사운드 줄</th><td>다가왔다 스치고 멀어지는 엔진음, 멀리서 들리는 관중의 낮은 소리. 배경음악 없음. 대사·내레이션 없음.</td></tr></table>
+<details><summary>영상 프롬프트 전문</summary><pre>어두운 개러지 안에서 본 열린 입구. 서 있는 사람의 뒷모습 실루엣 너머로 햇빛 가득한 빈 트랙이 보인다. 처음 1초 반은 아무것도 지나가지 않고 엔진음만 커진다. 그다음 흰색·일렉트릭 블루 포뮬러 머신 한 대가 화면 왼쪽에서 들어와 입구 너머 트랙을 가로질러 오른쪽으로 빠르게 지나간다(지붕 없는 1인승 오픈휠 레이싱카, 차체에 글자·번호 없음). 머신이 지나간 뒤 다시 빈 트랙에 1초 넘게 머문다. 실루엣은 움직이지 않고 지켜본다 — 머신이 지나갈 때 고개만 아주 조금 따라간다. 머신은 한 대뿐이다.
+카메라: 고정. 움직이지 않는다.
+처음부터 끝까지 실제 속도로 움직인다. 슬로모션 없음.
+사운드: 다가왔다 스치고 멀어지는 엔진음, 멀리서 들리는 관중의 낮은 소리. 배경음악 없음. 대사·내레이션 없음.</pre></details></div></div></article>
+<article class="shot talk" id="n24">
+<header><span class="no">이음 24</span><h3>샷 13B</h3><span class="dur">5초</span><span class="badge ok">영상 있음</span></header>
+<div class="body"><figure><video controls preload="none" playsinline poster="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058181939_782a88d1ea074007963086fe60ac179f.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/ea5f165b487dbddace27d1061a0e4937fe8e3f1204ba5484d6f2db4888b560a0.mp4"></video><figcaption><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/ea5f165b487dbddace27d1061a0e4937fe8e3f1204ba5484d6f2db4888b560a0.mp4" target="_blank">영상 새 창에서 열기</a></figcaption></figure>
+<div class="info"><p class="expect">개러지의 큰 중계 화면 앞에서 크루들이 들떠 감탄한다. 그 줄 끝에 한 걸음 떨어져 선 신입 엔지니어만 웃지 않고 굳은 얼굴로 화면을 본다.</p><div class="speech"><span class="who">도하 · 내레이션</span><q>다들 과감한 거라고 해. 용감한 거라고.</q><span class="en">Everyone says it&#x27;s bold. Brave.</span></div>
+<table><tr><th>카메라</th><td>사이드 트래킹(Side Tracking) · 미디엄 샷(MS) — 크루들의 얼굴을 옆으로 천천히 지나 줄 끝의 엔지니어 쪽으로 간다.</td></tr><tr><th>무브먼트</th><td>프리셋 없음 (글로만 지시)</td></tr><tr><th>참조</th><td>윤도하 · 턴어라운드 · 도하 목소리 참조</td></tr><tr><th>사운드 줄</th><td>크루들의 낮은 감탄 소리(알아들을 수 있는 말 없음), 개러지 공조음. 내레이션 외 또렷한 말소리 없음.</td></tr></table>
+<details><summary>영상 프롬프트 전문</summary><pre>참조 이미지:
+{{Mixed 1}} 은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+{{Mixed 2}} 은 윤도하의 참조(턴어라운드: 머리·의상)다.
+인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
+
+개러지의 큰 중계 화면 앞에서 크루들이 들떠 감탄한다. 그 줄 끝에 한 걸음 떨어져 선 신입 엔지니어만 웃지 않고 굳은 얼굴로 화면을 본다.
+카메라: 사이드 트래킹(Side Tracking) · 미디엄 샷(MS) — 크루들의 얼굴을 옆으로 천천히 지나 줄 끝의 엔지니어 쪽으로 간다.
+내레이션(화면 밖 20대 남성의 낮고 담담한 한국어 속말. 화면 속 인물은 입을 움직이지 않는다): “다들 과감한 거라고 해. 용감한 거라고.”
+참조 오디오는 목소리의 음색만 알려 준다. 그 안의 말·문장·소리는 영상에 넣지 않고, 위에 적힌 문장만 새로 말한다.
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음과 위에 적힌 말뿐이다.
+사운드: 크루들의 낮은 감탄 소리(알아들을 수 있는 말 없음), 개러지 공조음. 내레이션 외 또렷한 말소리 없음.</pre></details></div></div></article>
+<article class="shot talk" id="n25">
+<header><span class="no">이음 25</span><h3>샷 13C</h3><span class="dur">5초</span><span class="badge ok">영상 있음</span></header>
+<div class="body"><figure><video controls preload="none" playsinline poster="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1047515931_ce942753abb847699fa9009a2cdb528b.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/bd6001b9a8636cbe47343e2ee85d0e06427cbd5bed530c39e8f472be76ac3e23.mp4"></video><figcaption><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/bd6001b9a8636cbe47343e2ee85d0e06427cbd5bed530c39e8f472be76ac3e23.mp4" target="_blank">영상 새 창에서 열기</a></figcaption></figure>
+<div class="info"><p class="expect">트랙 쪽을 보는 신입 엔지니어의 얼굴. 지나가는 머신을 눈으로 좇으며, 남들이 못 본 것을 알아챈 듯 의아해한다.</p><div class="speech"><span class="who">도하 · 내레이션</span><q>근데 나는 왜 그게, 무서움처럼 보이지.</q><span class="en">So why does it look like fear to me?</span></div>
+<table><tr><th>카메라</th><td>달리 인(Dolly In) · 미디엄 클로즈업(MCU) · 싱글 — 얼굴 쪽으로 아주 느리게 다가간다.</td></tr><tr><th>무브먼트</th><td>달리 인 <code>dolly_in</code></td></tr><tr><th>참조</th><td>윤도하 · 턴어라운드 · 윤도하 · 표정 · 도하 목소리 참조</td></tr><tr><th>사운드 줄</th><td>개러지 공조음, 멀리서 지나가는 엔진음. 함성·박수 없음, 내레이션 외 말소리 없음.</td></tr></table>
+<details><summary>영상 프롬프트 전문</summary><pre>참조 이미지:
+{{Mixed 1}} 은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+{{Mixed 2}} 은 윤도하의 참조(턴어라운드: 머리·의상)다.
+{{Mixed 3}} 은 윤도하의 얼굴 참조(표정 시트)다.
+인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
+
+트랙 쪽을 보는 신입 엔지니어의 얼굴. 지나가는 머신을 눈으로 좇으며, 남들이 못 본 것을 알아챈 듯 의아해한다.
+카메라: 달리 인(Dolly In) · 미디엄 클로즈업(MCU) · 싱글 — 얼굴 쪽으로 아주 느리게 다가간다.
+내레이션(화면 밖 20대 남성의 낮고 담담한 한국어 속말. 화면 속 인물은 입을 움직이지 않는다): “근데 나는 왜 그게, 무서움처럼 보이지.”
+참조 오디오는 목소리의 음색만 알려 준다. 그 안의 말·문장·소리는 영상에 넣지 않고, 위에 적힌 문장만 새로 말한다.
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음과 위에 적힌 말뿐이다.
+사운드: 개러지 공조음, 멀리서 지나가는 엔진음. 함성·박수 없음, 내레이션 외 말소리 없음. {{CameraPreset 1}}</pre></details></div></div></article>
+<article class="shot mute" id="n26">
+<header><span class="no">이음 26</span><h3>샷 14</h3><span class="dur">6초</span><span class="badge reuse">기존 영상 재사용</span></header>
+<div class="body"><figure><video controls preload="none" playsinline poster="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1047516065_692d2421f5ef47ddb3389226446215c3.jpg?x-oss-process=image/resize,w_720,m_lfit/format,webp" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/561d2a76aa3099c73817338292db6d2f83858ce520254c7652e81135fe4e4aba.mp4"></video><figcaption><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/561d2a76aa3099c73817338292db6d2f83858ce520254c7652e81135fe4e4aba.mp4" target="_blank">영상 새 창에서 열기</a></figcaption></figure>
+<div class="info"><p class="expect">레이스의 끝. 흰색·블루 포뮬러 머신이 전속력으로 결승선을 넘는다 — 시속 300킬로미터의 속도로, 첫 1.5초 안에 화면 앞쪽으로 빠져나가 사라진다. 그 위에서 흑백 체커기가 힘차게 흔들린다. 머신이 사라진 뒤 남은 시간에는 빈 트랙 위에서 깃발만 계속 펄럭인다. 머신은 한 대뿐이고, 다시 나타나지 않는다. 처음부터 끝까지 실제 속도로 움직인다. 슬로모션 없음. 머신은 천천히 달리지 않는다.</p><div class="speech none">말 없음 · 현장음만</div>
+<table><tr><th>카메라</th><td>트랙 옆 낮은 위치에 고정. 머신이 스칠 때 아주 살짝 떨린다.</td></tr><tr><th>무브먼트</th><td>프리셋 없음 (글로만 지시)</td></tr><tr><th>참조</th><td>없음</td></tr><tr><th>원본 노드</th><td>샷 14 · 영상 2 (빠르게 통과)</td></tr><tr><th>사운드 줄</th><td>결승선을 통과하며 순식간에 스쳐 멀어지는 엔진음, 깃발 펄럭이는 소리, 관중석에서 터지는 환호. 배경음악 없음. 대사·내레이션·중계 해설 없음.</td></tr></table>
+<details><summary>영상 프롬프트 전문</summary><pre>레이스의 끝. 흰색·블루 포뮬러 머신이 전속력으로 결승선을 넘는다 — 시속 300킬로미터의 속도로, 첫 1.5초 안에 화면 앞쪽으로 빠져나가 사라진다. 그 위에서 흑백 체커기가 힘차게 흔들린다. 머신이 사라진 뒤 남은 시간에는 빈 트랙 위에서 깃발만 계속 펄럭인다. 머신은 한 대뿐이고, 다시 나타나지 않는다.
+카메라: 트랙 옆 낮은 위치에 고정. 머신이 스칠 때 아주 살짝 떨린다.
+처음부터 끝까지 실제 속도로 움직인다. 슬로모션 없음. 머신은 천천히 달리지 않는다.
+사운드: 결승선을 통과하며 순식간에 스쳐 멀어지는 엔진음, 깃발 펄럭이는 소리, 관중석에서 터지는 환호. 배경음악 없음. 대사·내레이션·중계 해설 없음.</pre></details></div></div></article>
+<article class="shot talk" id="n27">
+<header><span class="no">이음 27</span><h3>샷 15</h3><span class="dur">5초</span><span class="badge ok">영상 있음</span></header>
+<div class="body"><figure><video controls preload="none" playsinline poster="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1047516209_db6b0d37b7534cbcac7bd46628e489b3.jpg?x-oss-process=image/resize,w_720,m_lfit/format,webp" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/d5f0966fae325c3c4ce1395e2ab37b2ebcf311ec51dc8fc873b04285a1ad7c1b.mp4"></video><figcaption><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/d5f0966fae325c3c4ce1395e2ab37b2ebcf311ec51dc8fc873b04285a1ad7c1b.mp4" target="_blank">영상 새 창에서 열기</a></figcaption></figure>
+<div class="info"><p class="expect">밝은 늦은 오후의 결승선. 체커기가 힘차게 휘날리고, 관중이 일제히 일어나 환호한다.</p><div class="speech"><span class="who">도하 · 내레이션</span><q>완주. 저 깃발이 내려오면 다들 웃어.</q><span class="en">The finish. When that flag drops, everyone smiles —</span></div>
+<table><tr><th>카메라</th><td>핸드헬드(Handheld) · 로우 앵글(Low Angle) — 아래에서 올려다보며, 손으로 든 듯 아주 미세하게 흔들린다.</td></tr><tr><th>무브먼트</th><td>핸드헬드 <code>handheld</code></td></tr><tr><th>참조</th><td>없음 · 도하 목소리 참조</td></tr><tr><th>사운드 줄</th><td>깃발이 펄럭이는 소리, 관중의 환호. 내레이션 외 또렷한 말소리·중계 해설 없음.</td></tr></table>
+<details><summary>영상 프롬프트 전문</summary><pre>참조 이미지:
+{{Mixed 1}} 은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+
+밝은 늦은 오후의 결승선. 체커기가 힘차게 휘날리고, 관중이 일제히 일어나 환호한다.
+카메라: 핸드헬드(Handheld) · 로우 앵글(Low Angle) — 아래에서 올려다보며, 손으로 든 듯 아주 미세하게 흔들린다.
+내레이션(화면 밖 20대 남성의 낮고 담담한 한국어 속말. 화면 속 관중의 목소리가 아니다): “완주. 저 깃발이 내려오면 다들 웃어.”
+참조 오디오는 목소리의 음색만 알려 준다. 그 안의 말·문장·소리는 영상에 넣지 않고, 위에 적힌 문장만 새로 말한다.
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음과 위에 적힌 말뿐이다.
+사운드: 깃발이 펄럭이는 소리, 관중의 환호. 내레이션 외 또렷한 말소리·중계 해설 없음. {{CameraPreset 1}}</pre></details></div></div></article>
+<article class="shot talk" id="n28">
+<header><span class="no">이음 28</span><h3>샷 15A</h3><span class="dur">5초</span><span class="badge ok">영상 있음</span></header>
+<div class="body"><figure><video controls preload="none" playsinline poster="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1047516360_40b84f582087443897f86fc6045e3d96.jpg?x-oss-process=image/resize,w_720,m_lfit/format,webp" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/9bd8d8fc45e9eebad0cb9f397b1317a16e3d64ef1bc338e051f1b9b2193ef8e7.mp4"></video><figcaption><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/9bd8d8fc45e9eebad0cb9f397b1317a16e3d64ef1bc338e051f1b9b2193ef8e7.mp4" target="_blank">영상 새 창에서 열기</a></figcaption></figure>
+<div class="info"><p class="expect">어깨 너머로 보이는 중계 모니터. 화면 속 드라이버가 머신 위에 서서 환하게 웃으며 관중에게 손을 흔들고, 엔지니어는 뒷모습으로 그것을 지켜본다. 모니터는 계속 같은 중계 화면이다.</p><div class="speech"><span class="who">도하 · 내레이션</span><q>저 속도를, 조금도 안 무서워하는 얼굴로.</q><span class="en">like the speed never scared them at all.</span></div>
+<table><tr><th>카메라</th><td>슬로 줌 인(Slow Zoom In) · 오버 더 숄더(OTS) 인서트 — 모니터 속 웃는 얼굴로 아주 느리게 줌 인한다.</td></tr><tr><th>무브먼트</th><td>줌 인 <code>zoom_in</code></td></tr><tr><th>참조</th><td>윤도하 · 턴어라운드 · 차선우 · 턴어라운드 · 차선우 · 표정 · 도하 목소리 참조</td></tr><tr><th>사운드 줄</th><td>모니터에서 새어 나오는 작은 환호, 개러지 공조음. 내레이션 외 말소리·중계 해설 없음.</td></tr></table>
+<details><summary>영상 프롬프트 전문</summary><pre>참조 이미지:
+{{Mixed 1}} 은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+{{Mixed 2}} 은 윤도하의 참조(턴어라운드: 머리·의상)다.
+{{Mixed 3}} 은 모니터 속 드라이버 차선우의 참조(턴어라운드: 머리·레이싱 슈트)다.
+{{Mixed 4}} 은 차선우의 얼굴 참조(표정 시트)다.
+인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
+
+어깨 너머로 보이는 중계 모니터. 화면 속 드라이버가 머신 위에 서서 환하게 웃으며 관중에게 손을 흔들고, 엔지니어는 뒷모습으로 그것을 지켜본다. 모니터는 계속 같은 중계 화면이다.
+카메라: 슬로 줌 인(Slow Zoom In) · 오버 더 숄더(OTS) 인서트 — 모니터 속 웃는 얼굴로 아주 느리게 줌 인한다.
+내레이션(화면 밖 20대 남성의 낮고 담담한 한국어 속말. 화면 속 인물은 입을 움직이지 않는다): “저 속도를, 조금도 안 무서워하는 얼굴로.”
+참조 오디오는 목소리의 음색만 알려 준다. 그 안의 말·문장·소리는 영상에 넣지 않고, 위에 적힌 문장만 새로 말한다.
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음과 위에 적힌 말뿐이다.
+사운드: 모니터에서 새어 나오는 작은 환호, 개러지 공조음. 내레이션 외 말소리·중계 해설 없음. {{CameraPreset 1}}</pre></details></div></div></article>
+<article class="shot talk" id="n29">
+<header><span class="no">이음 29</span><h3>샷 16</h3><span class="dur">5초</span><span class="badge ok">영상 있음</span></header>
+<div class="body"><figure><video controls preload="none" playsinline poster="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1047516504_2e7edbd1dca549828d437d9a09fccce9.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/72f65c8197c7bea10bf5f846f85c1f1aff4fc1af3ce65e2d9605391e37a1f472.mp4"></video><figcaption><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/72f65c8197c7bea10bf5f846f85c1f1aff4fc1af3ce65e2d9605391e37a1f472.mp4" target="_blank">영상 새 창에서 열기</a></figcaption></figure>
+<div class="info"><p class="expect">환호가 가라앉은 개러지에 혼자 선 신입 엔지니어. 먼 시상대 쪽을 바라보며, 자신도 저기 섞일 수 있을지 조용히 묻는 얼굴이다.</p><div class="speech"><span class="who">도하 · 내레이션</span><q>… 나도 언젠가 저기 섞여서, 웃게 될까.</q><span class="en">… Will I ever be one of them, smiling?</span></div>
+<table><tr><th>카메라</th><td>아크 샷(Arc Shot) · 클로즈업(CU) · 로우 앵글(Low Angle) — 인물을 화면 가운데 두고 왼쪽으로 천천히 돈다.</td></tr><tr><th>무브먼트</th><td>오빗 <code>orbit_around</code></td></tr><tr><th>참조</th><td>윤도하 · 턴어라운드 · 윤도하 · 표정 · 도하 목소리 참조</td></tr><tr><th>사운드 줄</th><td>멀리서 잦아드는 환호, 개러지 공조음. 내레이션 외 말소리 없음.</td></tr></table>
+<details><summary>영상 프롬프트 전문</summary><pre>참조 이미지:
+{{Mixed 1}} 은 이 샷의 첫 프레임이다 — 이 구도·인물·장소·조명 그대로 시작한다.
+{{Mixed 2}} 은 윤도하의 참조(턴어라운드: 머리·의상)다.
+{{Mixed 3}} 은 윤도하의 얼굴 참조(표정 시트)다.
+인물은 처음부터 끝까지 참조와 같은 얼굴·머리·의상을 유지한다.
+
+환호가 가라앉은 개러지에 혼자 선 신입 엔지니어. 먼 시상대 쪽을 바라보며, 자신도 저기 섞일 수 있을지 조용히 묻는 얼굴이다.
+카메라: 아크 샷(Arc Shot) · 클로즈업(CU) · 로우 앵글(Low Angle) — 인물을 화면 가운데 두고 왼쪽으로 천천히 돈다.
+내레이션(화면 밖 20대 남성의 낮고 담담한 한국어 속말. 화면 속 인물은 입을 움직이지 않는다): “… 나도 언젠가 저기 섞여서, 웃게 될까.”
+참조 오디오는 목소리의 음색만 알려 준다. 그 안의 말·문장·소리는 영상에 넣지 않고, 위에 적힌 문장만 새로 말한다.
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음과 위에 적힌 말뿐이다.
+사운드: 멀리서 잦아드는 환호, 개러지 공조음. 내레이션 외 말소리 없음. {{CameraPreset 1}}</pre></details></div></div></article>
+<article class="shot mute" id="n30">
+<header><span class="no">이음 30</span><h3>샷 17</h3><span class="dur">6초</span><span class="badge ok">영상 있음</span></header>
+<div class="body"><figure><video controls preload="none" playsinline poster="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1047517631_4bc56c5664bd4e25b344443b2b65807b.jpg?x-oss-process=image/resize,w_720,m_lfit/format,webp" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/c2a622c0a339beaab5c79f682506efcc24c0e2b7d810952da30f2fb3be59a5dd.mp4"></video><figcaption><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/video/cb7641cecb2c47598a2720e4498d88ae/c2a622c0a339beaab5c79f682506efcc24c0e2b7d810952da30f2fb3be59a5dd.mp4" target="_blank">영상 새 창에서 열기</a></figcaption></figure>
+<div class="info"><p class="expect">레이스가 끝난 한강변 서킷의 빈 관중석. 해가 기울고, 바람에 종이와 깃발이 날리며 남은 몇 사람이 자리를 뜬다.</p><div class="speech none">말 없음 · 현장음만</div>
+<table><tr><th>카메라</th><td>크레인 업(Crane Up) · 와이드 샷(WS) — 관중석 눈높이에서 천천히 위로 떠올라 강과 도시가 넓게 드러난다.</td></tr><tr><th>무브먼트</th><td>페디스털 업(크레인 업) <code>pedestal_up</code></td></tr><tr><th>참조</th><td>없음</td></tr><tr><th>사운드 줄</th><td>바람 소리, 멀리서 철거하는 금속 소리. 함성·박수 없음, 사람 목소리 없음.</td></tr></table>
+<details><summary>영상 프롬프트 전문</summary><pre>참조 이미지:
+{{Mixed 1}} 은 이 샷의 첫 프레임이다 — 이 구도·장소·조명 그대로 시작한다.
+
+레이스가 끝난 한강변 서킷의 빈 관중석. 해가 기울고, 바람에 종이와 깃발이 날리며 남은 몇 사람이 자리를 뜬다.
+카메라: 크레인 업(Crane Up) · 와이드 샷(WS) — 관중석 눈높이에서 천천히 위로 떠올라 강과 도시가 넓게 드러난다.
+전환: 페이드 아웃(Fade Out) — 샷의 끝에서 화면이 천천히 검게 어두워지며 끝난다.
+음악 없음(No music, no score): 배경음악·악기·멜로디·노래를 만들지 않는다. 들리는 것은 아래의 현장음·효과음뿐이다.
+사운드: 바람 소리, 멀리서 철거하는 금속 소리. 함성·박수 없음, 사람 목소리 없음. {{CameraPreset 1}}</pre></details></div></div></article>
+</div>
+<script>
+document.querySelectorAll('.filters button').forEach(function(b){b.addEventListener('click',function(){
+ document.querySelectorAll('.filters button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+ var f=b.dataset.f;document.querySelectorAll('.shot').forEach(function(s){s.style.display=(f==='all'||s.classList.contains(f))?'':'none'})})});
+document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
+ var t=document.getElementById(b.dataset.copy).innerText;navigator.clipboard.writeText(t).then(function(){b.textContent='복사됨';setTimeout(function(){b.textContent='복사'},1500)})})});
+</script></body></html>

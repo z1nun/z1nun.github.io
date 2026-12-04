@@ -29,26 +29,53 @@ figure{margin:0}figure img{width:100%;aspect-ratio:16/9;object-fit:cover;border-
 figcaption{font-size:13.5px;color:var(--mute);margin-top:8px}figcaption b{color:var(--ink);font-weight:600;margin-right:6px}
 .issue{margin:6px 0 0;color:#f3b0b0}.issue b{color:var(--bad);margin-right:6px}
 .expect{margin:0 0 10px;font-size:16px}
-.speech{background:#0b101a;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 12px}.speech .who{display:block;font-size:12.5px;color:var(--acc)}.speech q{display:block;font-size:17px;quotes:"“" "”"}.speech .calc{font-size:12.5px;color:var(--mute)}.speech.none{color:var(--mute);font-size:13.5px}
+.speech{background:#0b101a;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 12px}.speech .who{display:block;font-size:12.5px;color:var(--acc)}.speech q{display:block;font-size:17px;quotes:"“" "”"}.speech .calc{font-size:12.5px;color:var(--mute)}.speech.none{color:var(--mute);font-size:13.5px}.speech .en{display:block;color:#cfd9ee;font-style:italic}
+.copybox{position:relative}.copybox button{position:absolute;top:10px;right:10px;font:inherit;font-size:13px;color:#fff;background:var(--acc);border:0;border-radius:8px;padding:6px 14px;cursor:pointer}
 .info table{width:100%;border-collapse:collapse;font-size:14px}.info th{width:118px;color:var(--mute);font-weight:500;text-align:left;vertical-align:top;padding:5px 8px 5px 0}.info td{padding:5px 0}
 details{margin-top:10px}summary{cursor:pointer;color:var(--acc);font-size:14px}
 .legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--mute);font-size:13.5px;margin:8px 0 0}
 @media(max-width:820px){.body{grid-template-columns:1fr}table.spec th{width:120px}}
 .crumb{font-size:14px;color:var(--mute);margin:0 0 14px}.crumb a{color:var(--acc);text-decoration:none}.crumb a:hover{text-decoration:underline}
 </style></head><body><div class="wrap">
-<nav class="crumb" aria-label="위치"><a href="/drama/">드라마 제작 문서</a> › <a href="/drama/#last-lap">마지막 랩</a> › EP001 › S2</nav>
+<nav class="crumb" aria-label="위치"><a href="/drama/">드라마 제작 문서</a> › <a href="/drama/#last-lap">마지막 랩</a> › <a href="/drama/last-lap/ep001/">EP001</a> › S2</nav>
 <h1>S2 · 시뮬레이터실 첫 만남 — 노드 생성 계획</h1>
-<p class="sub">《마지막 랩》 EP001 · 캔버스 EP001-S2 · 2026-12-03 캔버스와 대조해 갱신 · 영상 노드 41개 생성 완료, 영상은 아직 하나도 뽑지 않았습니다. 불량 시작 이미지 15장을 다시 만들고 샷 51을 추가했습니다. 시작 이미지 38장과 노드 설정이 캔버스와 같습니다.</p>
+<p class="sub">《마지막 랩》 EP001 · 작업 캔버스 <b>EP001-2</b>(원본 EP001-S2를 웹에서 복사한 것) · 2026-12-04 전 노드 검수·수정 반영 · 두 캔버스의 41개 노드가 같습니다. EP001-2에서 샷 18~26 영상 12개를 뽑았고(12-04 수정 전 프롬프트로), 샷 27~53은 아직입니다.</p>
 <div class="stats">
 <div class="stat"><b>41</b><span>영상 노드</span></div><div class="stat"><b>225초</b><span>노드 합계 길이 (약 3분 45초)</span></div>
 <div class="stat"><b>약 4,500 cr</b><span>480p 1테이크 기준 (20cr/초)</span></div><div class="stat"><b>22</b><span>말이 있는 샷</span></div>
 <div class="stat"><b>5</b><span>멀티앵글 샷</span></div><div class="stat"><b>0</b><span>시작 이미지가 불량인 샷</span></div></div>
 
 <div class="note"><h4>영상을 돌리기 전에 남은 일</h4><ul>
-<li><b>불량 이미지는 없습니다.</b> 15장을 다시 만들었고 샷 51을 새로 만들었습니다. “경미”로 남은 샷은 카드에 이유를 적었습니다. 그중 샷 32(핵심 대사)는 얼굴만 크게 잡은 클로즈업이 아니라 조금 넓게 나왔습니다.</li>
-<li><b>선우 목소리.</b> 샷 26을 먼저 뽑아 채택한 테이크의 목소리를 나머지 선우 대사 8샷(24·34·36·38a·38b·40·45·46)에 연결하고, 그때 “참조 오디오는 음색만…” 줄을 넣습니다.</li>
+<li><b>작업은 EP001-2에서 합니다.</b> 12-04 수정(사운드 줄, 표정·끝 행동, 대사 괄호, 표정 시트, 샷 26 5초·옅은 미소 이미지)을 EP001-2에 옮기고 41개를 원본과 대조했습니다.</li>
+<li><b>이미 뽑은 샷 18~26(12개)은 옛 프롬프트로 만든 것입니다.</b> 샷 26은 새 설정으로 다시 뽑고, 나머지는 잡음·웅성거림이 들리는 것만 다시 뽑습니다.</li>
+<li><b>선우 목소리.</b> 샷 26 채택 테이크의 목소리를 나머지 선우 대사 8샷(24·34·36·38a·38b·40·45·46)에 연결하고, 그때 “참조 오디오는 음색만…” 줄을 넣습니다.</li>
 <li><b>장갑.</b> 샷 48만 흰 장갑이고 나머지는 맨손입니다.</li>
-<li><b>캔버스 탭은 닫았다가 새로 엽니다.</b> 열려 있던 탭이 저장하면 MCP로 만든 내용을 덮어씁니다. 노드는 한 줄로 놓여 있어 정리는 웹에서 합니다.</li></ul></div>
+<li><b>캔버스 탭은 닫았다가 새로 엽니다.</b> 열려 있던 탭이 저장하면 MCP 수정을 덮어씁니다.</li></ul></div>
+
+<h2>영어 자막 — 복사용</h2>
+<p class="sub">말이 있는 샷 순서대로 한 줄이 한 노드입니다. 자동 번역 대신 이 문장을 그대로 얹습니다(<code>production/subtitle-style.md</code>).</p>
+<div class="copybox"><button type="button" data-copy="subs-s2">복사</button><pre id="subs-s2">Right here.
+Where?
+Turn 9. Only here, you brake three meters too late. … Every lap.
+That&#x27;s how you go fast. The later you brake, the quicker you are.
+But only at Turn 9, your entry speed actually drops. Not at the other corners.
+You&#x27;re not braking late. … It&#x27;s more like you can&#x27;t brake — so you hold on till the very end.
+You don&#x27;t brake late to go fast. … I think you brake late because you&#x27;re scared.
+… Track was probably just off that day.
+If it were the track, the other corners would slip too. It&#x27;s only Turn 9. Every lap, the same.
+… Interesting.
+Sorry?
+First day here, and you&#x27;re already grading my driving.
+I wasn&#x27;t grading it.
+Then what?
+It&#x27;s just what the data says.
+… What&#x27;s your name?
+Tightening it twice — is that a superstition?
+… Feels off if I don&#x27;t. Just a habit.
+Turn 9. Want to run it again?
+Just now — he braked early at Turn 9. Because of what I said.
+He just got caught out. So why is he smiling?
+But he smiled a little differently than he did on the track earlier.</pre></div>
 
 <h2>공통 설정 — 모든 노드에 똑같이</h2>
 <table class="spec">
@@ -268,7 +295,7 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--acc);font-size:14px}
 <figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058424385_0aaf5d579416423683b6e2b3fe55b321.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058424385_0aaf5d579416423683b6e2b3fe55b321.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 23 시작 이미지"></a><figcaption><b>지금 이미지</b> 검지로 모니터를 가리키는 엔지니어.</figcaption></figure>
 <div class="info">
 <p class="expect">첫 대사. 짧고 정확하게.</p>
-<div class="speech"><span class="who">도하 · 대사</span><q>여기요.</q><span class="calc">3음절 ÷ 3 + 1 → 4초</span></div>
+<div class="speech"><span class="who">도하 · 대사</span><q>여기요.</q><span class="en">Right here.</span><span class="calc">3음절 ÷ 3 + 1 → 4초</span></div>
 <table>
 <tr><th>카메라 무브먼트</th><td>고정 (Static) <code>static</code></td></tr>
 <tr><th>리듬</th><td>한 테이크 <code>one_shot</code></td></tr>
@@ -296,7 +323,7 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--acc);font-size:14px}
 <figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1059924975_928e4e13ad8c4fe4824b6945ba549543.jpg" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1059924975_928e4e13ad8c4fe4824b6945ba549543.jpg?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 24 시작 이미지"></a><figcaption><b>지금 이미지</b> 시트에 앉아 한 손을 휠에 두고 옅은 미소로 옆을 보는 드라이버. 뒤는 벽과 모니터 월. (재생성)<p class="issue"><b>문제</b> 시선이 위쪽보다는 옆에 가깝다.</p></figcaption></figure>
 <div class="info">
 <p class="expect">선우의 첫 반응. 앉아서 올려다보는 눈높이.</p>
-<div class="speech"><span class="who">선우 · 대사</span><q>어디요?</q><span class="calc">3음절 ÷ 3 + 1 → 4초</span></div>
+<div class="speech"><span class="who">선우 · 대사</span><q>어디요?</q><span class="en">Where?</span><span class="calc">3음절 ÷ 3 + 1 → 4초</span></div>
 <table>
 <tr><th>카메라 무브먼트</th><td>줌 인 (Zoom In) <code>zoom_in</code></td></tr>
 <tr><th>리듬</th><td>한 테이크 <code>one_shot</code></td></tr>
@@ -323,7 +350,7 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--acc);font-size:14px}
 <figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058426246_2eb5f73f3c424f21bb499bb8e5da5829.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058426246_2eb5f73f3c424f21bb499bb8e5da5829.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 25 시작 이미지"></a><figcaption><b>지금 이미지</b> 좌측에 선 엔지니어가 작은 모니터에 손을 얹고 드라이버를 본다. 전경에 드라이버 뒷머리.</figcaption></figure>
 <div class="info">
 <p class="expect">‘3미터’가 처음 나오는 대사. 말이 길어 한 클립 안에서 앵글을 세 번 바꾼다.</p>
-<div class="speech"><span class="who">도하 · 대사</span><q>9번 코너. 여기서만 브레이킹을 3미터 늦게 밟으시잖아요. … 매번.</q><span class="calc">26음절 ÷ 3 + 1 → 10초</span></div>
+<div class="speech"><span class="who">도하 · 대사</span><q>9번 코너. 여기서만 브레이킹을 3미터 늦게 밟으시잖아요. … 매번.</q><span class="en">Turn 9. Only here, you brake three meters too late. … Every lap.</span><span class="calc">26음절 ÷ 3 + 1 → 10초</span></div>
 <table>
 <tr><th>카메라 무브먼트</th><td>달리 인 (Dolly In) <code>dolly_in</code></td></tr>
 <tr><th>멀티앵글</th><td>미디엄 클로즈업(MCU) → 모니터를 짚는 손 인서트 → 듣는 드라이버의 클로즈업(CU)</td></tr><tr><th>리듬</th><td>멀티 샷 <code>multi_shot_size</code></td></tr>
@@ -378,7 +405,7 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--acc);font-size:14px}
 <figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1063257154_fc20351d8136405ba91d5e365b61f48b.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1063257154_fc20351d8136405ba91d5e365b61f48b.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 26 시작 이미지"></a><figcaption><b>지금 이미지</b> 왼쪽 위를 올려다보며 입을 다문 채 옅게 미소 짓는 드라이버. 뒤에 흐린 모니터. (옅은 미소로 재생성 12-04)</figcaption></figure>
 <div class="info">
 <p class="expect">선우의 방어 1. 이 샷을 먼저 뽑아 선우 목소리의 기준으로 쓴다.</p>
-<div class="speech"><span class="who">선우 · 대사</span><q>그게 빠른 거예요. 늦게 밟을수록 빨리 가거든.</q><span class="calc">18음절 ÷ 3 + 1 = 7초 → 제작자 지시로 줄임(12-04) → 5초</span></div>
+<div class="speech"><span class="who">선우 · 대사</span><q>그게 빠른 거예요. 늦게 밟을수록 빨리 가거든.</q><span class="en">That&#x27;s how you go fast. The later you brake, the quicker you are.</span><span class="calc">18음절 ÷ 3 + 1 = 7초 → 제작자 지시로 줄임(12-04) → 5초</span></div>
 <table>
 <tr><th>카메라 무브먼트</th><td>줌 인 (Zoom In) <code>zoom_in</code></td></tr>
 <tr><th>리듬</th><td>한 테이크 <code>one_shot</code></td></tr>
@@ -405,7 +432,7 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--acc);font-size:14px}
 <figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1059951009_938db2f52569472ba99eadfadfa1fffd.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1059951009_938db2f52569472ba99eadfadfa1fffd.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 27 시작 이미지"></a><figcaption><b>지금 이미지</b> 시트 바로 옆에 서서 태블릿을 내려다보는 엔지니어. 전경에 앉은 드라이버의 옆얼굴. (재생성)<p class="issue"><b>문제</b> 전경의 드라이버가 뒷머리가 아니라 옆얼굴로 꽤 또렷하다.</p></figcaption></figure>
 <div class="info">
 <p class="expect">도하의 반박 1. 웃지도 흥분하지도 않는 말투.</p>
-<div class="speech"><span class="who">도하 · 대사</span><q>근데 9번만 진입 속도가 오히려 떨어져요. 다른 코너는 안 그런데.</q><span class="calc">26음절 ÷ 3 + 1 → 10초</span></div>
+<div class="speech"><span class="who">도하 · 대사</span><q>근데 9번만 진입 속도가 오히려 떨어져요. 다른 코너는 안 그런데.</q><span class="en">But only at Turn 9, your entry speed actually drops. Not at the other corners.</span><span class="calc">26음절 ÷ 3 + 1 → 10초</span></div>
 <table>
 <tr><th>카메라 무브먼트</th><td>고정 (Static) <code>static</code></td></tr>
 <tr><th>멀티앵글</th><td>미디엄 샷(MS) 옆모습 → 클로즈업(CU) → 말없이 듣는 드라이버</td></tr><tr><th>리듬</th><td>멀티 샷 <code>multi_shot_size</code></td></tr>
@@ -460,7 +487,7 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--acc);font-size:14px}
 <figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058447858_30c31cbaa22a4261b62cd97be01f2e19.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058447858_30c31cbaa22a4261b62cd97be01f2e19.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 30 시작 이미지"></a><figcaption><b>지금 이미지</b> 오른쪽 아래를 내려다보는 엔지니어. 전경에 모니터 윗변.<p class="issue"><b>문제</b> 데스크 구역처럼 보여 리그 옆인지 모호하다.</p></figcaption></figure>
 <div class="info">
 <p class="expect">추론이 한 단계 더 들어가는 대사. ‘버티시는’에서 선우의 손으로.</p>
-<div class="speech"><span class="who">도하 · 대사</span><q>늦게 밟는 게 아니라, … 마지막까지 못 밟고 버티시는 것 같은데요.</q><span class="calc">25음절 ÷ 3 + 1 → 10초</span></div>
+<div class="speech"><span class="who">도하 · 대사</span><q>늦게 밟는 게 아니라, … 마지막까지 못 밟고 버티시는 것 같은데요.</q><span class="en">You&#x27;re not braking late. … It&#x27;s more like you can&#x27;t brake — so you hold on till the very end.</span><span class="calc">25음절 ÷ 3 + 1 → 10초</span></div>
 <table>
 <tr><th>카메라 무브먼트</th><td>달리 인 (Dolly In) <code>dolly_in</code></td></tr>
 <tr><th>멀티앵글</th><td>미디엄 클로즈업(MCU) → 클로즈업(CU) → 휠을 쥔 드라이버의 손 인서트</td></tr><tr><th>리듬</th><td>멀티 샷 <code>multi_shot_size</code></td></tr>
@@ -489,7 +516,7 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--acc);font-size:14px}
 <figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1059926847_a4ccc4bbeb344c0ea328679282611ba9.jpg" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1059926847_a4ccc4bbeb344c0ea328679282611ba9.jpg?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 32 시작 이미지"></a><figcaption><b>지금 이미지</b> 오른쪽 아래를 내려다보는 엔지니어, 입을 다물었다. 전경 오른쪽에 드라이버의 흐린 뒷머리와 등받이. (재생성)<p class="issue"><b>문제</b> 얼굴만 크게 잡은 클로즈업이 아니라 조금 넓고, 전경에 뒷머리가 걸린다. 세 번 뽑은 것 중 얼굴이 맞는 첫 결과를 남겼다.</p></figcaption></figure>
 <div class="info">
 <p class="expect">이 화의 핵심 대사(오프닝에서 먼저 보여 준 그 순간). 3테이크.</p>
-<div class="speech"><span class="who">도하 · 대사</span><q>빠르려고 늦게 밟는 게 아니라, … 무서워서 늦게 밟으시는 것 같은데요.</q><span class="calc">27음절 ÷ 3 + 1 → 10초</span></div>
+<div class="speech"><span class="who">도하 · 대사</span><q>빠르려고 늦게 밟는 게 아니라, … 무서워서 늦게 밟으시는 것 같은데요.</q><span class="en">You don&#x27;t brake late to go fast. … I think you brake late because you&#x27;re scared.</span><span class="calc">27음절 ÷ 3 + 1 → 10초</span></div>
 <table>
 <tr><th>카메라 무브먼트</th><td>줌 인 (Zoom In) <code>zoom_in</code></td></tr>
 <tr><th>멀티앵글</th><td>클로즈업(CU) → 드라이버의 눈 익스트림 클로즈업(ECU) → 다시 엔지니어의 클로즈업(CU)</td></tr><tr><th>리듬</th><td>멀티 샷 <code>multi_shot_size</code></td></tr>
@@ -571,7 +598,7 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--acc);font-size:14px}
 <figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058430882_e6ae8d393df44ab4b1a96a166d1c4a50.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058430882_e6ae8d393df44ab4b1a96a166d1c4a50.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 34 시작 이미지"></a><figcaption><b>지금 이미지</b> 고개를 숙여 휠을 보는 드라이버의 옆모습.</figcaption></figure>
 <div class="info">
 <p class="expect">선우의 방어 2. 인정 대신 딴 곳을 본다.</p>
-<div class="speech"><span class="who">선우 · 대사</span><q>… 그날 트랙 상태가 안 좋았겠죠.</q><span class="calc">12음절 ÷ 3 + 1 → 5초</span></div>
+<div class="speech"><span class="who">선우 · 대사</span><q>… 그날 트랙 상태가 안 좋았겠죠.</q><span class="en">… Track was probably just off that day.</span><span class="calc">12음절 ÷ 3 + 1 → 5초</span></div>
 <table>
 <tr><th>카메라 무브먼트</th><td>줌 인 (Zoom In) <code>zoom_in</code></td></tr>
 <tr><th>리듬</th><td>한 테이크 <code>one_shot</code></td></tr>
@@ -598,7 +625,7 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--acc);font-size:14px}
 <figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1059965455_d3c8a78d956d4fe49eed6dc89c34877c.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1059965455_d3c8a78d956d4fe49eed6dc89c34877c.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 35 시작 이미지"></a><figcaption><b>지금 이미지</b> 드라이버의 어깨 너머로, 바로 옆에 선 엔지니어가 모니터 모서리에 손을 얹고 내려다본다. (재생성)</figcaption></figure>
 <div class="info">
 <p class="expect">도하의 반박 2. 이 씬에서 가장 긴 대사(12초).</p>
-<div class="speech"><span class="who">도하 · 대사</span><q>트랙 상태였으면 다른 코너도 같이 늦었을 거예요. 9번만 그래요. 매 랩, 똑같이.</q><span class="calc">31음절 ÷ 3 + 1 → 12초</span></div>
+<div class="speech"><span class="who">도하 · 대사</span><q>트랙 상태였으면 다른 코너도 같이 늦었을 거예요. 9번만 그래요. 매 랩, 똑같이.</q><span class="en">If it were the track, the other corners would slip too. It&#x27;s only Turn 9. Every lap, the same.</span><span class="calc">31음절 ÷ 3 + 1 → 12초</span></div>
 <table>
 <tr><th>카메라 무브먼트</th><td>달리 인 (Dolly In) <code>dolly_in</code></td></tr>
 <tr><th>멀티앵글</th><td>미디엄 샷(MS) → 클로즈업(CU) → 반박하려다 마는 드라이버의 클로즈업(CU)</td></tr><tr><th>리듬</th><td>멀티 샷 <code>multi_shot_size</code></td></tr>
@@ -628,7 +655,7 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--acc);font-size:14px}
 <figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1059958744_677bcdd97deb45bd9253a79bc22eefab.jpg" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1059958744_677bcdd97deb45bd9253a79bc22eefab.jpg?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 36 시작 이미지"></a><figcaption><b>지금 이미지</b> 버킷 시트에서 한 손을 휠에 얹고 눈을 내리깐 채 피식 웃는 드라이버. (재생성)<p class="issue"><b>문제</b> 거의 정면이고 앞머리가 참조보다 무겁다.</p></figcaption></figure>
 <div class="info">
 <p class="expect">방어에서 호기심으로 넘어가는 순간.</p>
-<div class="speech"><span class="who">선우 · 대사</span><q>… 재밌네.</q><span class="calc">3음절 ÷ 3 + 1 + 뜸 1 → 5초</span></div>
+<div class="speech"><span class="who">선우 · 대사</span><q>… 재밌네.</q><span class="en">… Interesting.</span><span class="calc">3음절 ÷ 3 + 1 + 뜸 1 → 5초</span></div>
 <table>
 <tr><th>카메라 무브먼트</th><td>줌 인 (Zoom In) <code>zoom_in</code></td></tr>
 <tr><th>리듬</th><td>한 테이크 <code>one_shot</code></td></tr>
@@ -655,7 +682,7 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--acc);font-size:14px}
 <figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1059845976_5c8366aec1c84101aaedf8cb8b93e9a7.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1059845976_5c8366aec1c84101aaedf8cb8b93e9a7.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 37 시작 이미지"></a><figcaption><b>지금 이미지</b> 살짝 놀란 얼굴로 상대를 보는 엔지니어. 전경 오른쪽에 드라이버의 흐린 뒷머리. 뒤는 모니터 월. (2026-12-03 재생성 — 얼굴·머리·재킷이 참조와 맞고 빈 리그가 없다)<p class="issue"><b>문제</b> 엔지니어가 서서 내려다보기보다 눈높이가 비슷하게 보인다. 랜야드에 흐린 무늬.</p></figcaption></figure>
 <div class="info">
 <p class="expect">짧은 주고받기 1.</p>
-<div class="speech"><span class="who">도하 · 대사</span><q>네?</q><span class="calc">1음절 ÷ 3 + 1 → 4초</span></div>
+<div class="speech"><span class="who">도하 · 대사</span><q>네?</q><span class="en">Sorry?</span><span class="calc">1음절 ÷ 3 + 1 → 4초</span></div>
 <table>
 <tr><th>카메라 무브먼트</th><td>고정 (Static) <code>static</code></td></tr>
 <tr><th>리듬</th><td>한 테이크 <code>one_shot</code></td></tr>
@@ -684,7 +711,7 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--acc);font-size:14px}
 <figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058433881_21348ea9fd5e4ba29883a5f3b349a447.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058433881_21348ea9fd5e4ba29883a5f3b349a447.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 38 시작 이미지"></a><figcaption><b>지금 이미지</b> 두 손을 휠에 얹고 왼쪽 위를 보며 장난스럽게 웃는 드라이버. 전경에 엔지니어 어깨.</figcaption></figure>
 <div class="info">
 <p class="expect">짧은 주고받기 2. 선우가 주도권을 되찾으려 한다.</p>
-<div class="speech"><span class="who">선우 · 대사</span><q>첫날부터 남의 운전 평가하고.</q><span class="calc">12음절 ÷ 3 + 1 → 5초</span></div>
+<div class="speech"><span class="who">선우 · 대사</span><q>첫날부터 남의 운전 평가하고.</q><span class="en">First day here, and you&#x27;re already grading my driving.</span><span class="calc">12음절 ÷ 3 + 1 → 5초</span></div>
 <table>
 <tr><th>카메라 무브먼트</th><td>줌 인 (Zoom In) <code>zoom_in</code></td></tr>
 <tr><th>리듬</th><td>한 테이크 <code>one_shot</code></td></tr>
@@ -712,7 +739,7 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--acc);font-size:14px}
 <figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1059845976_5c8366aec1c84101aaedf8cb8b93e9a7.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1059845976_5c8366aec1c84101aaedf8cb8b93e9a7.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 37 시작 이미지"></a><figcaption><b>지금 이미지</b> 살짝 놀란 얼굴로 상대를 보는 엔지니어. 전경 오른쪽에 드라이버의 흐린 뒷머리. 뒤는 모니터 월. (2026-12-03 재생성 — 얼굴·머리·재킷이 참조와 맞고 빈 리그가 없다)<p class="issue"><b>문제</b> 엔지니어가 서서 내려다보기보다 눈높이가 비슷하게 보인다. 랜야드에 흐린 무늬.</p></figcaption></figure>
 <div class="info">
 <p class="expect">짧은 주고받기 3.</p>
-<div class="speech"><span class="who">도하 · 대사</span><q>평가한 건 아닌데요.</q><span class="calc">8음절 ÷ 3 + 1 → 4초</span></div>
+<div class="speech"><span class="who">도하 · 대사</span><q>평가한 건 아닌데요.</q><span class="en">I wasn&#x27;t grading it.</span><span class="calc">8음절 ÷ 3 + 1 → 4초</span></div>
 <table>
 <tr><th>카메라 무브먼트</th><td>고정 (Static) <code>static</code></td></tr>
 <tr><th>리듬</th><td>한 테이크 <code>one_shot</code></td></tr>
@@ -741,7 +768,7 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--acc);font-size:14px}
 <figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058433881_21348ea9fd5e4ba29883a5f3b349a447.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058433881_21348ea9fd5e4ba29883a5f3b349a447.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 38 시작 이미지"></a><figcaption><b>지금 이미지</b> 두 손을 휠에 얹고 왼쪽 위를 보며 장난스럽게 웃는 드라이버. 전경에 엔지니어 어깨.</figcaption></figure>
 <div class="info">
 <p class="expect">짧은 주고받기 4.</p>
-<div class="speech"><span class="who">선우 · 대사</span><q>그럼?</q><span class="calc">2음절 ÷ 3 + 1 → 4초</span></div>
+<div class="speech"><span class="who">선우 · 대사</span><q>그럼?</q><span class="en">Then what?</span><span class="calc">2음절 ÷ 3 + 1 → 4초</span></div>
 <table>
 <tr><th>카메라 무브먼트</th><td>달리 인 (Dolly In) <code>dolly_in</code></td></tr>
 <tr><th>리듬</th><td>한 테이크 <code>one_shot</code></td></tr>
@@ -769,7 +796,7 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--acc);font-size:14px}
 <figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1059845976_5c8366aec1c84101aaedf8cb8b93e9a7.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1059845976_5c8366aec1c84101aaedf8cb8b93e9a7.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 37 시작 이미지"></a><figcaption><b>지금 이미지</b> 살짝 놀란 얼굴로 상대를 보는 엔지니어. 전경 오른쪽에 드라이버의 흐린 뒷머리. 뒤는 모니터 월. (2026-12-03 재생성 — 얼굴·머리·재킷이 참조와 맞고 빈 리그가 없다)<p class="issue"><b>문제</b> 엔지니어가 서서 내려다보기보다 눈높이가 비슷하게 보인다. 랜야드에 흐린 무늬.</p></figcaption></figure>
 <div class="info">
 <p class="expect">짧은 주고받기 5. 도하다운 한마디.</p>
-<div class="speech"><span class="who">도하 · 대사</span><q>데이터가 그래서요.</q><span class="calc">8음절 ÷ 3 + 1 → 4초</span></div>
+<div class="speech"><span class="who">도하 · 대사</span><q>데이터가 그래서요.</q><span class="en">It&#x27;s just what the data says.</span><span class="calc">8음절 ÷ 3 + 1 → 4초</span></div>
 <table>
 <tr><th>카메라 무브먼트</th><td>줌 인 (Zoom In) <code>zoom_in</code></td></tr>
 <tr><th>리듬</th><td>한 테이크 <code>one_shot</code></td></tr>
@@ -825,7 +852,7 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--acc);font-size:14px}
 <figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058434413_0e70175f7e5a4415b11dbc8129c51720.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058434413_0e70175f7e5a4415b11dbc8129c51720.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 40 시작 이미지"></a><figcaption><b>지금 이미지</b> 땀 맺힌 진지한 얼굴로 왼쪽 위를 본다.<p class="issue"><b>문제</b> 칼라에 세로 글자 일부가 보인다.</p></figcaption></figure>
 <div class="info">
 <p class="expect">관심이 생긴 순간. 2테이크.</p>
-<div class="speech"><span class="who">선우 · 대사</span><q>… 이름이 뭐예요?</q><span class="calc">6음절 ÷ 3 + 1 → 4초</span></div>
+<div class="speech"><span class="who">선우 · 대사</span><q>… 이름이 뭐예요?</q><span class="en">… What&#x27;s your name?</span><span class="calc">6음절 ÷ 3 + 1 → 4초</span></div>
 <table>
 <tr><th>카메라 무브먼트</th><td>달리 인 (Dolly In) <code>dolly_in</code></td></tr>
 <tr><th>리듬</th><td>한 테이크 <code>one_shot</code></td></tr>
@@ -928,7 +955,7 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--acc);font-size:14px}
 <figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1060032455_f64a87a772e446e4aaa092045587680c.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1060032455_f64a87a772e446e4aaa092045587680c.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 44 시작 이미지"></a><figcaption><b>지금 이미지</b> 시트 옆에 서서 드라이버 무릎 위의 헬멧을 내려다보는 엔지니어. 전경에 고개 숙인 드라이버와 헬멧. (재생성)<p class="issue"><b>문제</b> 전경의 드라이버가 초점 밖이라기엔 또렷하다. 위쪽에 작은 천장 조명.</p></figcaption></figure>
 <div class="info">
 <p class="expect">도하가 버릇을 알아본다.</p>
-<div class="speech"><span class="who">도하 · 대사</span><q>그거 두 번 조이는 거, 징크스예요?</q><span class="calc">13음절 ÷ 3 + 1 → 6초</span></div>
+<div class="speech"><span class="who">도하 · 대사</span><q>그거 두 번 조이는 거, 징크스예요?</q><span class="en">Tightening it twice — is that a superstition?</span><span class="calc">13음절 ÷ 3 + 1 → 6초</span></div>
 <table>
 <tr><th>카메라 무브먼트</th><td>줌 인 (Zoom In) <code>zoom_in</code></td></tr>
 <tr><th>리듬</th><td>한 테이크 <code>one_shot</code></td></tr>
@@ -958,7 +985,7 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--acc);font-size:14px}
 <figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058444543_bbc87bbd65b74fd6947236ef15de33e3.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058444543_bbc87bbd65b74fd6947236ef15de33e3.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 45 시작 이미지"></a><figcaption><b>지금 이미지</b> 멋쩍게 웃으며 앞 거치대의 헬멧에 한 손을 얹은 드라이버.</figcaption></figure>
 <div class="info">
 <p class="expect">선우의 귀여운 면.</p>
-<div class="speech"><span class="who">선우 · 대사</span><q>… 안 조이면 찝찝해서. 버릇이에요.</q><span class="calc">13음절 ÷ 3 + 1 + 뜸 1 → 7초</span></div>
+<div class="speech"><span class="who">선우 · 대사</span><q>… 안 조이면 찝찝해서. 버릇이에요.</q><span class="en">… Feels off if I don&#x27;t. Just a habit.</span><span class="calc">13음절 ÷ 3 + 1 + 뜸 1 → 7초</span></div>
 <table>
 <tr><th>카메라 무브먼트</th><td>고정 (Static) <code>static</code></td></tr>
 <tr><th>리듬</th><td>한 테이크 <code>one_shot</code></td></tr>
@@ -986,7 +1013,7 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--acc);font-size:14px}
 <figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058436865_03978ed536ca4acea8b65118202dd027.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1058436865_03978ed536ca4acea8b65118202dd027.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 46 시작 이미지"></a><figcaption><b>지금 이미지</b> 한 손을 휠에 얹고 왼쪽 위를 보며 편안하게 웃는 드라이버. 전경에 엔지니어 어깨.<p class="issue"><b>문제</b> 주행 화면이 꺼져 있다(다음 샷 48은 켜져 있음).</p></figcaption></figure>
 <div class="info">
 <p class="expect">새로 넣은 대사. 선우가 먼저 손을 내민다.</p>
-<div class="speech"><span class="who">선우 · 대사</span><q>9번, 한 번 더 가볼까요?</q><span class="calc">9음절 ÷ 3 + 1 → 4초</span></div>
+<div class="speech"><span class="who">선우 · 대사</span><q>9번, 한 번 더 가볼까요?</q><span class="en">Turn 9. Want to run it again?</span><span class="calc">9음절 ÷ 3 + 1 → 4초</span></div>
 <table>
 <tr><th>카메라 무브먼트</th><td>달리 아웃 (Dolly Out) <code>dolly_out</code></td></tr>
 <tr><th>리듬</th><td>한 테이크 <code>one_shot</code></td></tr>
@@ -1087,7 +1114,7 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--acc);font-size:14px}
 <figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1060011970_0f0ddbdd8911440a86aef8e39932ab85.png" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1060011970_0f0ddbdd8911440a86aef8e39932ab85.png?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 50 시작 이미지"></a><figcaption><b>지금 이미지</b> 시트 옆에서 몸을 숙여 주행 화면을 지켜보는 엔지니어, 입을 다물었다. 전경에 휠을 잡은 드라이버. (재생성)<p class="issue"><b>문제</b> 엔지니어가 곧게 선 자세가 아니라 숙인 자세다.</p></figcaption></figure>
 <div class="info">
 <p class="expect">내레이션 1. 도하는 입을 열지 않는다.</p>
-<div class="speech"><span class="who">도하 · 내레이션</span><q>방금 저 사람, 9번에서 일찍 밟았어. 내 말 듣고.</q><span class="calc">18음절 ÷ 3 + 1 → 7초</span></div>
+<div class="speech"><span class="who">도하 · 내레이션</span><q>방금 저 사람, 9번에서 일찍 밟았어. 내 말 듣고.</q><span class="en">Just now — he braked early at Turn 9. Because of what I said.</span><span class="calc">18음절 ÷ 3 + 1 → 7초</span></div>
 <table>
 <tr><th>카메라 무브먼트</th><td>줌 인 (Zoom In) <code>zoom_in</code></td></tr>
 <tr><th>리듬</th><td>한 테이크 <code>one_shot</code></td></tr>
@@ -1116,7 +1143,7 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--acc);font-size:14px}
 <figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1060033586_b0a7951f82bf48ffb249fe3d90e489c1.jpg" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1060033586_b0a7951f82bf48ffb249fe3d90e489c1.jpg?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 51 시작 이미지"></a><figcaption><b>지금 이미지</b> 시트에서 휠을 잡은 채 어깨 너머로 돌아보며 씩 웃는 드라이버. 뒤에 주행 화면. (새로 생성)</figcaption></figure>
 <div class="info">
 <p class="expect">내레이션 2. 선우가 돌아보며 웃는 얼굴.</p>
-<div class="speech"><span class="who">도하 · 내레이션</span><q>약점 들킨 것 같은데, 왜 웃지.</q><span class="calc">11음절 ÷ 3 + 1 → 5초</span></div>
+<div class="speech"><span class="who">도하 · 내레이션</span><q>약점 들킨 것 같은데, 왜 웃지.</q><span class="en">He just got caught out. So why is he smiling?</span><span class="calc">11음절 ÷ 3 + 1 → 5초</span></div>
 <table>
 <tr><th>카메라 무브먼트</th><td>고정 (Static) <code>static</code></td></tr>
 <tr><th>리듬</th><td>한 테이크 <code>one_shot</code></td></tr>
@@ -1169,7 +1196,7 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--acc);font-size:14px}
 <figure><a href="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1060031183_99775bac26a24eb89b61d64585633f91.jpg" target="_blank"><img loading="lazy" src="https://tv-res.newtake.cloud/sd-gen-save-img/genius_playground/image/cb7641cecb2c47598a2720e4498d88ae/1060031183_99775bac26a24eb89b61d64585633f91.jpg?x-oss-process=image/resize,w_720,m_lfit/format,webp" alt="샷 53 시작 이미지"></a><figcaption><b>지금 이미지</b> 주행 화면 앞에 앉은 드라이버와 시트 옆에 붙어 선 엔지니어의 뒷모습. 화면에 글자 없음. (재생성)</figcaption></figure>
 <div class="info">
 <p class="expect">씬의 마지막. 내레이션이 끝나면 페이드 아웃.</p>
-<div class="speech"><span class="who">도하 · 내레이션</span><q>근데 아까 트랙에서랑, 좀 다르게 웃었어.</q><span class="calc">16음절 ÷ 3 + 1 + 전환 1 → 8초</span></div>
+<div class="speech"><span class="who">도하 · 내레이션</span><q>근데 아까 트랙에서랑, 좀 다르게 웃었어.</q><span class="en">But he smiled a little differently than he did on the track earlier.</span><span class="calc">16음절 ÷ 3 + 1 + 전환 1 → 8초</span></div>
 <table>
 <tr><th>카메라 무브먼트</th><td>달리 아웃 (Dolly Out) <code>dolly_out</code></td></tr>
 <tr><th>전환</th><td>페이드 아웃 (씬의 끝)</td></tr><tr><th>리듬</th><td>한 테이크 <code>one_shot</code></td></tr>
@@ -1194,6 +1221,7 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--acc);font-size:14px}
 </div></div></article>
 </div>
 <script>
+document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.copy).innerText;navigator.clipboard.writeText(t).then(function(){b.textContent='복사됨';setTimeout(function(){b.textContent='복사'},1500)})})});
 document.querySelectorAll('.filters button').forEach(function(b){b.addEventListener('click',function(){
  document.querySelectorAll('.filters button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
  var f=b.dataset.f;document.querySelectorAll('.shot').forEach(function(s){s.style.display=(f==='all'||s.classList.contains(f)||(f==='bad'&&s.classList.contains('new')))?'':'none'})})});
