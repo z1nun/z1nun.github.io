@@ -30,6 +30,13 @@ figcaption{font-size:13px;margin-top:6px}figcaption a{color:var(--mute)}
 .info table{width:100%;border-collapse:collapse;font-size:14px}.info th{width:96px;color:var(--mute);font-weight:500;text-align:left;vertical-align:top;padding:5px 8px 5px 0}.info td{padding:5px 0}
 details{margin-top:10px}summary{cursor:pointer;color:var(--acc);font-size:14px}
 @media(max-width:820px){.body{grid-template-columns:1fr}}
+.subs{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0b101a}
+.subs li{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
+.subs li:last-child{border-bottom:0}.subs .tag{font:600 12px ui-monospace,monospace;color:var(--mute)}
+.subs .ko{grid-column:2;color:var(--mute);font-size:13.5px}.subs .en{grid-column:2;font-size:16px;color:var(--ink)}
+.subs .tag{grid-row:1 / span 2}.subs button{grid-column:3;grid-row:1 / span 2;font:inherit;font-size:13.5px;color:#fff;background:var(--acc);border:0;border-radius:8px;padding:7px 16px;cursor:pointer;min-width:76px}
+.subs button.done{background:#3fb98a}.subs h5{margin:0;padding:8px 14px;background:#111827;color:var(--acc);font-size:13px;border-bottom:1px solid var(--line)}
+@media(max-width:620px){.subs li{grid-template-columns:minmax(0,1fr) auto}.subs .tag{grid-row:auto;grid-column:1}.subs .ko,.subs .en{grid-column:1}.subs button{grid-column:2;grid-row:1 / span 3}}
 </style></head><body><div class="wrap">
 <nav class="crumb" aria-label="위치"><a href="/drama/">드라마 제작 문서</a> › <a href="/drama/#last-lap">마지막 랩</a> › <a href="/drama/last-lap/ep001/">EP001</a> › 오프닝·S1</nav>
 <h1>오프닝·S1 · 콜드오픈과 레이스 당일 — 제작 현황</h1>
@@ -42,27 +49,8 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--acc);font-size:14px}
 <li>재사용 6개(이음 08·09·11·22·23·26)는 사본 노드라 프롬프트가 비어 있습니다. 카드에는 원본 노드의 프롬프트를 실었습니다.</li></ul></div>
 
 <h2>영어 자막 — 복사용</h2>
-<p class="sub">이음 순서대로 한 줄이 한 노드입니다. 내레이션은 노드마다 나뉘어 있어 이어 읽으면 한 문장이 됩니다. 자동 번역 대신 이 문장을 그대로 얹습니다.</p>
-<div class="copybox"><button type="button" data-copy="subs-s1">복사</button><pre id="subs-s1">You don&#x27;t brake late to go fast. …
-I think you brake late because you&#x27;re scared.
-The day I said this to him.
-The fastest man alive —
-the day I uncovered what no one knew about him.
-How I got here —
-My first day as an engineer —
-and of all days, it&#x27;s race day.
-Everyone&#x27;s cheering —
-but the speed scares me.
-Honestly, kind of a lot.
-But that one car keeps bothering me.
-It brakes late.
-Every lap, always the same spot.
-… No other car does it — just that one.
-Everyone says it&#x27;s bold. Brave.
-So why does it look like fear to me?
-The finish. When that flag drops, everyone smiles —
-like the speed never scared them at all.
-… Will I ever be one of them, smiling?</pre></div>
+<p class="sub">대사 한 줄마다 복사 버튼을 누르면 그 줄의 영어 자막만 복사됩니다. 내레이션은 노드마다 나뉘어 있어 이어 읽으면 한 문장이 됩니다.</p>
+<div class="subs"><ol style="list-style:none;margin:0;padding:0"><li><span class="tag">이음 03</span><span class="ko">빠르려고 늦게 밟는 게 아니라, …</span><span class="en">You don&#x27;t brake late to go fast. …</span><button type="button" data-text="You don&#x27;t brake late to go fast. …" aria-label="이음 03 자막 복사">복사</button></li><li><span class="tag">이음 03B</span><span class="ko">무서워서 늦게 밟으시는 것 같은데요.</span><span class="en">I think you brake late because you&#x27;re scared.</span><button type="button" data-text="I think you brake late because you&#x27;re scared." aria-label="이음 03B 자막 복사">복사</button></li><li><span class="tag">이음 05</span><span class="ko">내가 저 사람한테 이 말을 한 날.</span><span class="en">The day I said this to him.</span><button type="button" data-text="The day I said this to him." aria-label="이음 05 자막 복사">복사</button></li><li><span class="tag">이음 06</span><span class="ko">세상에서 제일 빠른 사람의,</span><span class="en">The fastest man alive —</span><button type="button" data-text="The fastest man alive —" aria-label="이음 06 자막 복사">복사</button></li><li><span class="tag">이음 06B</span><span class="ko">아무도 모르는 걸 들춘 날.</span><span class="en">the day I uncovered what no one knew about him.</span><button type="button" data-text="the day I uncovered what no one knew about him." aria-label="이음 06B 자막 복사">복사</button></li><li><span class="tag">이음 07</span><span class="ko">어쩌다 이렇게 됐냐면.</span><span class="en">How I got here —</span><button type="button" data-text="How I got here —" aria-label="이음 07 자막 복사">복사</button></li><li><span class="tag">이음 10</span><span class="ko">엔지니어 첫 출근이 —</span><span class="en">My first day as an engineer —</span><button type="button" data-text="My first day as an engineer —" aria-label="이음 10 자막 복사">복사</button></li><li><span class="tag">이음 12</span><span class="ko">하필 레이스 당일이야.</span><span class="en">and of all days, it&#x27;s race day.</span><button type="button" data-text="and of all days, it&#x27;s race day." aria-label="이음 12 자막 복사">복사</button></li><li><span class="tag">이음 13</span><span class="ko">사람들은 다 환호하는데 —</span><span class="en">Everyone&#x27;s cheering —</span><button type="button" data-text="Everyone&#x27;s cheering —" aria-label="이음 13 자막 복사">복사</button></li><li><span class="tag">이음 14</span><span class="ko">나는 저 속도가 무서워.</span><span class="en">but the speed scares me.</span><button type="button" data-text="but the speed scares me." aria-label="이음 14 자막 복사">복사</button></li><li><span class="tag">이음 15</span><span class="ko">솔직히, 좀 많이.</span><span class="en">Honestly, kind of a lot.</span><button type="button" data-text="Honestly, kind of a lot." aria-label="이음 15 자막 복사">복사</button></li><li><span class="tag">이음 16</span><span class="ko">근데 저 차 하나가 자꾸 거슬려.</span><span class="en">But that one car keeps bothering me.</span><button type="button" data-text="But that one car keeps bothering me." aria-label="이음 16 자막 복사">복사</button></li><li><span class="tag">이음 17</span><span class="ko">브레이킹이 늦어.</span><span class="en">It brakes late.</span><button type="button" data-text="It brakes late." aria-label="이음 17 자막 복사">복사</button></li><li><span class="tag">이음 18</span><span class="ko">매 랩, 꼭 같은 자리에서.</span><span class="en">Every lap, always the same spot.</span><button type="button" data-text="Every lap, always the same spot." aria-label="이음 18 자막 복사">복사</button></li><li><span class="tag">이음 21</span><span class="ko">… 다른 차는 안 그러는데, 저 차만.</span><span class="en">… No other car does it — just that one.</span><button type="button" data-text="… No other car does it — just that one." aria-label="이음 21 자막 복사">복사</button></li><li><span class="tag">이음 24</span><span class="ko">다들 과감한 거라고 해. 용감한 거라고.</span><span class="en">Everyone says it&#x27;s bold. Brave.</span><button type="button" data-text="Everyone says it&#x27;s bold. Brave." aria-label="이음 24 자막 복사">복사</button></li><li><span class="tag">이음 25</span><span class="ko">근데 나는 왜 그게, 무서움처럼 보이지.</span><span class="en">So why does it look like fear to me?</span><button type="button" data-text="So why does it look like fear to me?" aria-label="이음 25 자막 복사">복사</button></li><li><span class="tag">이음 27</span><span class="ko">완주. 저 깃발이 내려오면 다들 웃어.</span><span class="en">The finish. When that flag drops, everyone smiles —</span><button type="button" data-text="The finish. When that flag drops, everyone smiles —" aria-label="이음 27 자막 복사">복사</button></li><li><span class="tag">이음 28</span><span class="ko">저 속도를, 조금도 안 무서워하는 얼굴로.</span><span class="en">like the speed never scared them at all.</span><button type="button" data-text="like the speed never scared them at all." aria-label="이음 28 자막 복사">복사</button></li><li><span class="tag">이음 29</span><span class="ko">… 나도 언젠가 저기 섞여서, 웃게 될까.</span><span class="en">… Will I ever be one of them, smiling?</span><button type="button" data-text="… Will I ever be one of them, smiling?" aria-label="이음 29 자막 복사">복사</button></li></ol></div>
 
 <h2>노드별 — 이음 순서</h2>
 <div class="filters" role="group" aria-label="걸러 보기"><button data-f="all" aria-pressed="true">전체 32</button><button data-f="talk" aria-pressed="false">말 있는 노드 20</button><button data-f="mute" aria-pressed="false">말 없는 노드 12</button></div>
@@ -537,6 +525,6 @@ like the speed never scared them at all.
 document.querySelectorAll('.filters button').forEach(function(b){b.addEventListener('click',function(){
  document.querySelectorAll('.filters button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
  var f=b.dataset.f;document.querySelectorAll('.shot').forEach(function(s){s.style.display=(f==='all'||s.classList.contains(f))?'':'none'})})});
-document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
- var t=document.getElementById(b.dataset.copy).innerText;navigator.clipboard.writeText(t).then(function(){b.textContent='복사됨';setTimeout(function(){b.textContent='복사'},1500)})})});
-</script></body></html>
+</script><script>document.addEventListener('click',function(ev){var b=ev.target.closest('button[data-text]');if(!b)return;
+var t=b.getAttribute('data-text');function ok(){b.textContent='복사됨';b.classList.add('done');setTimeout(function(){b.textContent='복사';b.classList.remove('done')},1400)}
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok)}else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();ok()}});</script></body></html>
