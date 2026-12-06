@@ -1,7 +1,7 @@
-// /drama 전용 비밀번호 게이트. 사이트의 다른 페이지(plan-auth-v1)와는 비밀번호·키가 다르다.
+// 사이트 공용 비밀번호 게이트(/drama, /skin.html). 메인·wonju와 같은 비밀번호·키(plan-auth-v1)를 공유해 한 번 열면 전부 열린다.
 (function () {
-  var HASH = '9234ed3dbed83846041570e5c0d09294cd6b34d6cc7dde8893aeecb8e32b4007';
-  var KEY = 'drama-auth-v1';
+  var HASH = '32625be384ed05129315617a65f0b070e7b35a4257bdd11e0d98185c6f0cecfe';
+  var KEY = 'plan-auth-v1';
   var root = document.documentElement;
   function unlock() { root.classList.remove('locked'); var g = document.getElementById('gate'); if (g) g.remove(); }
   try { if (localStorage.getItem(KEY) === HASH) { unlock(); return; } } catch (e) {}

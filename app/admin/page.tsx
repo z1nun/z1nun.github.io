@@ -49,7 +49,7 @@ const ENDPOINTS: Endpoint[] = [
     emoji: "🧴",
     title: "스킨케어 루틴",
     desc: "주간 루틴표 + 사용 제품 선반",
-    access: "secret",
+    access: "password",
     legacy: true,
   },
   {
