@@ -35,7 +35,7 @@ a.card.main{border-color:var(--acc);background:#211d10}a.card.main b{color:var(-
 .lead{color:var(--mute);margin:0 0 8px}
 </style></head><body>
 <header class="top"><nav class="in"><a class="brand" href="/tofu/">TOFU WORLD</a><a href="/tofu/captions-12.html">12월 제목·캡션</a><a href="/tofu/upload.html">업로드 가이드</a><a href="/tofu/overview.html">채널 개요</a><a href="/tofu/guide.html" class=on>제작 지침</a><a href="/tofu/plan.html">구성 기록·계획</a><a href="/tofu/longform.html">롱폼 계획</a><a href="/tofu/research.html">AI 동물 채널 조사</a><a href="/tofu/log-2026-12.html">2026년 12월 로그</a></nav></header>
-<div class="wrap"><p class="crumb"><a href="/tofu/">TOFU WORLD</a> › 제작 지침</p><h1 id="tofu-world-영상-구성프롬프트-지침">TOFU WORLD 영상 구성·프롬프트 지침</h1><nav class="toc"><a href="#왜-구성을-바꿔야-하나">왜 구성을 바꿔야 하나</a><a href="#바꾸지-않는-것">바꾸지 않는 것</a><a href="#모든-회차에-이야기가-있어야-합니다">모든 회차에 이야기가 있어야 합니다</a><a href="#바꾸는-것-여섯-가지-축">바꾸는 것: 여섯 가지 축</a><a href="#로테이션-규칙">로테이션 규칙</a><a href="#반복-판정을-피하는-그-밖의-방법">반복 판정을 피하는 그 밖의 방법</a><a href="#프롬프트-쓰는-법">프롬프트 쓰는 법</a><a href="#배경음악">배경음악</a><a href="#생성과-검수-순서">생성과 검수 순서</a></nav>
+<div class="wrap"><p class="crumb"><a href="/tofu/">TOFU WORLD</a> › 제작 지침</p><h1 id="tofu-world-영상-구성프롬프트-지침">TOFU WORLD 영상 구성·프롬프트 지침</h1><nav class="toc"><a href="#왜-구성을-바꿔야-하나">왜 구성을 바꿔야 하나</a><a href="#바꾸지-않는-것">바꾸지 않는 것</a><a href="#모든-회차에-이야기가-있어야-합니다">모든 회차에 이야기가 있어야 합니다</a><a href="#바꾸는-것-여섯-가지-축">바꾸는 것: 여섯 가지 축</a><a href="#로테이션-규칙">로테이션 규칙</a><a href="#반복-판정을-피하는-그-밖의-방법">반복 판정을 피하는 그 밖의 방법</a><a href="#프롬프트-쓰는-법">프롬프트 쓰는 법</a><a href="#배경음악">배경음악</a><a href="#잡음-빼기">잡음 빼기</a><a href="#생성과-검수-순서">생성과 검수 순서</a></nav>
 <p>TOFU WORLD 쇼츠를 만들 때 매 회차의 구성이 겹치지 않도록 정한 규칙입니다. 새 회차의 프롬프트를 쓰기 전에 이 문서와 <a href="plan.html"><code>EPISODE_PLAN.md</code></a>의 구성 기록을 함께 봅니다. 이 문서는 규칙이고, 회차별로 무엇을 골랐는지는 <code>EPISODE_PLAN.md</code>에 적습니다.</p>
 <p>2026-12-06 제작자 결정으로 만들었습니다.</p>
 <h2 id="왜-구성을-바꿔야-하나">왜 구성을 바꿔야 하나</h2>
@@ -382,7 +382,7 @@ No dialogue, no narration, no subtitles, no captions, no title cards, no logos a
 <p><strong>소리 줄 쓰는 법 (2026-12-07 제작자 지시).</strong> 화면 속 동작이 내는 소리만 적고, 그 소리를 내는 동작과 짝지어 씁니다. 예: <code>quick light paw taps on the pavement as Tofu trots</code>, <code>the soft crinkle of the paper napkin as the pretzel piece is set down</code>.</p>
 <ul>
 <li>배경 묘사는 쓰지 않습니다: <code>ambience</code>, <code>room tone</code>, <code>hum</code>, <code>sizzle</code>, <code>hiss</code>, <code>wind</code>, <code>city sounds</code> 등. 생성 영상 전 회차에 깔린 낮은 "보글보글" 잡음(약 118Hz·199Hz)을 줄이려는 조치입니다.</li>
-<li>EP007 v2(<code>v-qYlS7IKTTO</code>) 시험 결과, 조용한 구간의 저음 잡음이 약 6dB 줄었지만 118Hz 성분은 남았습니다. 남는 잡음은 업로드 전 저역 정리로 다룹니다.</li>
+<li>EP007 v2(<code>v-qYlS7IKTTO</code>) 시험 결과, 조용한 구간의 저음 잡음이 약 6dB 줄었지만 118Hz 성분과 컷 직후 부풀어 오르는 보글거림은 남았습니다. 남는 잡음은 업로드 전에 뺍니다(「잡음 빼기」).</li>
 </ul>
 <h3 id="유형별-첫-문장과-장면-문단">유형별 첫 문장과 장면 문단</h3>
 <div class="tw"><table>
@@ -498,9 +498,9 @@ No dialogue, no narration, no subtitles, no captions, no title cards, no logos a
 <td>얼굴 클로즈업은 <code>close-up from a short distance with a natural lens</code>처럼 거리를 두고 씁니다</td>
 </tr>
 <tr>
-<td>낮은 "보글보글" 잡음 (250Hz 아래, 약 118Hz·199Hz. 장면이 달라도 같은 주파수)</td>
+<td>낮은 "보글보글" 잡음 (약 118Hz·199Hz 중심, 저음~중저음. 장면이 달라도 같은 주파수)</td>
 <td>전 회차</td>
-<td>MAGI-2가 소리를 만들 때 붙는 잡음으로 추정합니다. 소리 줄에서 배경 묘사를 빼면 약 6dB 줄어듭니다(EP007 v2). 남는 잡음은 <code>tools/debubble.py</code>로 뺍니다. 조용한 구간에서 잡음 모양을 배워 300Hz 아래에서만 빼는 방식이라, 조용한 구간 저음이 9~15dB 줄고 발소리 같은 큰 소리는 1dB 안쪽으로만 변합니다. <code>mix_bgm.py --clean</code>으로 음악 넣기와 함께 실행합니다. 청취 확인 전이라 아직 기본값이 아닙니다</td>
+<td>MAGI-2가 소리를 만들 때 붙는 잡음으로 추정합니다(증명은 못 함). <strong>샷마다 크기가 다르고, 컷 직후 2초쯤 크게 부풀었다 줄어듭니다.</strong> EP007 v2는 4.24초 컷 뒤 첫 샷보다 10~15dB 크고 초당 약 9번 출렁였습니다(제작자 "5초 부근 샷 전환 때 심함"). 소리 줄에서 배경 묘사를 빼면 조용한 구간이 약 6dB 줄지만 남습니다. 업로드 전 <code>tools/debubble.py</code>로 뺍니다(아래 「잡음 빼기」)</td>
 </tr>
 <tr>
 <td>영상 소리가 작음 (−24~−34 LUFS, YouTube 기준 −14)</td>
@@ -561,10 +561,10 @@ No dialogue, no narration, no subtitles, no captions, no title cards, no logos a
 <li><strong>붙이는 방법 (기본)</strong> — 로컬에서 섞습니다. 음악 파일은 <code>음악/</code> 폴더에 있습니다.</li>
 </ul>
 <p><code>bash
-  python3 tools/mix_bgm.py "영상/&lt;회차&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean</code></p>
+  python3 tools/mix_bgm.py "영상/&lt;회차&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean [--level 강하게]</code></p>
 <div class="copybox"><pre>- 순서: (`--clean`이면) 낮은 "보글보글" 잡음 빼기(`tools/debubble.py`) → 음악 −10dB, 처음과 끝 페이드 → 현장음과 섞기 → 전체를 같은 양만큼 키워 −14 LUFS 안팎 → 리미터(최대 −1.5dB 안팎). 화면은 다시 인코딩하지 않습니다.
 - 원본 옆에 「(업로드용·음악)」 파일이 생깁니다. 같은 이름이 있으면 덮어씁니다.
-- 잡음 빼기의 세기(300Hz 아래 기본 / `--cut 1200 --strength 3` 강하게)는 제작자 청취 후 정합니다(2026-12-07 기준 미정).
+- 잡음 빼기 세기는 `--level`로 고릅니다(기본 `강하게`). 아래 「잡음 빼기」 표를 봅니다.
 </pre><button type="button" class="copy">복사</button></div>
 <ul>
 <li><strong>Newtake 내보내기로 붙이기 (보조)</strong> — MCP <code>export_video</code>로 영상 노드와 음악 노드를 합칠 수 있지만, 2026-12-07 시험에서는 막혔습니다.<ul>
@@ -576,6 +576,67 @@ No dialogue, no narration, no subtitles, no captions, no title cards, no logos a
 <li><strong>소리 크기</strong> — ffmpeg <code>loudnorm</code>을 한 번 거는 방식은 쓰지 않습니다. 조용한 구간을 더 키워서 바닥 잡음까지 커집니다. 「생성과 검수 순서」 6번을 따릅니다.</li>
 <li><strong>TikTok·Instagram</strong> — 앱에서 유행 음원을 낮게 얹어도 됩니다. 앱 안의 음원이라 저작권 문제가 없습니다.</li>
 <li><strong>확인할 것</strong> — 음악 생성과 내보내기에 드는 크레딧, Newtake 생성 음악의 상업적 이용 조건은 웹에서 확인합니다.</li>
+</ul>
+<h2 id="잡음-빼기">잡음 빼기</h2>
+<p>MAGI-2 영상에 깔리는 낮은 "보글보글" 잡음은 생성 단계에서 없앨 수 없어(소리 끄기 설정 없음, 소리 줄 조정은 약 6dB만 줄임) 업로드 전에 <code>tools/debubble.py</code>로 뺍니다. 보통은 <code>mix_bgm.py --clean</code>이 대신 실행합니다.</p>
+<ul>
+<li><strong>방식</strong> — 스펙트럼 차감입니다. 잡음 크기를 재서 그만큼을 정해진 주파수 아래에서만 뺍니다. 화면은 다시 인코딩하지 않습니다.<ul>
+<li><strong>샷마다 따로 잽니다.</strong> 영상의 컷을 찾아(화면 변화 0.3 이상) 샷마다 가장 조용한 20% 구간으로 잡음 크기를 배웁니다. 영상 전체로 한 번만 재면 조용한 샷에 맞춰져, 잡음이 큰 샷을 못 지웁니다(EP007 v2 ④·⑥이 4.2~6.5초를 2dB 안쪽만 줄인 이유).</li>
+<li><strong>부풀어 오르는 잡음도 잽니다.</strong> 샷 안에서 앞뒤 1.5초(최대 세기는 1초)의 중앙값(더 강한 세기는 75번째 백분위)을 잡음으로도 보고 둘 중 큰 쪽을 뺍니다. 창은 컷을 넘지 않습니다. 씹는 소리·발소리처럼 0.2초 안쪽의 짧은 소리는 이 값을 거의 바꾸지 못해 남습니다.</li>
+</ul>
+</li>
+<li><strong>세기</strong> — 2026-12-07 EP007 v2로 비교했습니다. 파일은 <code>영상/소리시험/EP007v2 ⑦~⑩</code>(원본 ②와 같은 양만큼 키움), ⑩에서 빼낸 소리는 <code>⑩ 최대 — 빼낸 소리 (크게).wav</code>입니다. 변화는 원본 대비 dB입니다.</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th><code>--level</code></th>
+<th>소리시험</th>
+<th>손대는 주파수</th>
+<th>컷 직후 저음 (4.3~6.3초, 400Hz 아래)</th>
+<th>컷 직후 중저음 (400~1200Hz)</th>
+<th>짧은 소리(씹기 등) 최대 크기</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>보통</code></td>
+<td>⑦</td>
+<td>300Hz 아래</td>
+<td>−14.0</td>
+<td>−0.2</td>
+<td>−0.2</td>
+</tr>
+<tr>
+<td><code>강하게</code> (기본)</td>
+<td>⑧</td>
+<td>1200Hz 아래</td>
+<td>−17.7</td>
+<td>−16.9</td>
+<td>−1.5</td>
+</tr>
+<tr>
+<td><code>더강하게</code></td>
+<td>⑨</td>
+<td>2000Hz 아래</td>
+<td>−25.3</td>
+<td>−28.9</td>
+<td>−3.1</td>
+</tr>
+<tr>
+<td><code>최대</code></td>
+<td>⑩</td>
+<td>2000Hz 아래</td>
+<td>−31.2</td>
+<td>−39.3</td>
+<td>−4.0</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>고를 때</strong> — 세게 뺄수록 씹는 소리 같은 진짜 소리도 조금씩 작아지고, 물속에서 나는 듯한 울렁이는 소리(스펙트럼 차감의 부작용)가 생길 수 있습니다. 숫자로는 이 부작용을 잴 수 없으니 귀로 확인합니다. 제작자는 ⑧에서 "확실히 줄었다"고 확인했고, ⑨·⑩은 청취 대기 중입니다(2026-12-07).</li>
+<li><strong>직접 실행</strong> — <code>python3 tools/debubble.py "영상/&lt;회차&gt;.mp4" --cut 1200 --strength 3 --removed</code>. <code>--removed</code>는 빼낸 소리만 담은 wav를 함께 만들어, 진짜 소리가 섞여 나갔는지 들어 볼 수 있게 합니다. 옛 방식(영상 전체로 한 번 재기)은 <code>--no-shots --local 0</code>입니다.</li>
+<li><strong>잡음을 뺀 뒤 <code>loudnorm</code>을 걸지 않습니다</strong> — 「소리 크기」 참고.</li>
 </ul>
 <h2 id="생성과-검수-순서">생성과 검수 순서</h2>
 <ol>
@@ -590,12 +651,12 @@ No dialogue, no narration, no subtitles, no captions, no title cards, no logos a
 <li><strong>소리 크기 맞추기</strong> — MAGI-2 영상은 소리가 −24~−34 LUFS로 작습니다. YouTube는 큰 소리는 줄이지만 작은 소리는 키우지 않으므로, 다른 영상보다 10~20dB 작게 들립니다. 업로드 전에 −14 LUFS 안팎으로 맞춘 업로드용 파일을 만듭니다. 화면은 다시 인코딩하지 않습니다.</li>
 </ul>
 <p><code>bash
- python3 tools/mix_bgm.py "영상/&lt;회차&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean</code></p>
+ python3 tools/mix_bgm.py "영상/&lt;회차&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean [--level 강하게]</code></p>
 <div class="copybox"><pre>  - 전체를 같은 양만큼 키우고 큰 소리만 리미터로 누릅니다. **ffmpeg `loudnorm`을 한 번에 거는 방식은 쓰지 않습니다.** 조용한 구간을 더 키우는 자동 볼륨처럼 동작해서, 지운 "보글보글" 잡음까지 다시 키웁니다(2026-12-07 확인: 잡음을 15dB 뺀 파일이 loudnorm 뒤 1~4dB 차이로 줄었습니다).
   - 2026-12-07 이전에 loudnorm으로 만든 업로드 파일(EP007 v2, EP008, EP009)은 다시 만듭니다.
 </pre><button type="button" class="copy">복사</button></div>
 </li>
-</ol><p class="src">원본 <code>tofu-world/PRODUCTION_GUIDE.md</code> · 페이지 생성 2026-12-07 10:53. 내용은 원본 마크다운을 고친 뒤 <code>tools/build_site.py</code>로 다시 만듭니다.</p></div><script>
+</ol><p class="src">원본 <code>tofu-world/PRODUCTION_GUIDE.md</code> · 페이지 생성 2026-12-07 11:02. 내용은 원본 마크다운을 고친 뒤 <code>tools/build_site.py</code>로 다시 만듭니다.</p></div><script>
 document.addEventListener('click',function(e){var b=e.target.closest('.copy');if(!b)return;
 var t=b.parentNode.querySelector('pre').innerText.replace(/\n$/,'');
 function ok(){b.textContent='복사됨';b.classList.add('done');setTimeout(function(){b.textContent='복사';b.classList.remove('done')},1400)}
