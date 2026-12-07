@@ -900,8 +900,42 @@ No dialogue, no narration, no subtitles, no captions, no title cards, no logos a
 <li><strong>분석</strong>: 생성 영상 12편(EP001~011, EP024) 모두 250Hz 아래 넓은 잡음이 계속 깔려 있습니다. 조용한 구간에서는 소리의 40~97%가 이 저음입니다. 장면이 달라도 가장 센 주파수가 매번 약 118Hz·199Hz라서, 실제 장소의 소리가 아니라 MAGI-2가 소리를 만들 때 붙는 잡음으로 추정합니다. 웹에서는 MAGI-2의 이 잡음에 대한 보고를 찾지 못했습니다.</li>
 <li><strong>조치 1 — 프롬프트</strong>: 소리 줄에서 <code>ambience</code>, <code>room tone</code>, <code>hum</code>, <code>sizzle</code> 같은 배경 묘사를 빼고 화면 속 동작이 내는 소리만 적습니다(제작 지침 「소리 줄 쓰는 법」). EP007 v2 노드 <code>v-qYlS7IKTTO</code>를 새로 만들었습니다(그림 묘사는 원본과 같고 소리 줄만 바뀜, 20초, 240크레딧).</li>
 <li><strong>조치 2 — 후처리 시험</strong>: <code>영상/소리시험/</code>에 EP005·EP008의 ① 의심 소리만 ② 원본 ③ 저역 정리 파일을 만들었습니다.</li>
-<li><strong>다음</strong>: EP007 v2 생성 후 원본과 저역 잡음을 비교합니다. 효과가 있으면 아직 생성하지 않은 회차의 소리 줄을 모두 같은 방식으로 바꿉니다.</li>
-</ul><p class="src">원본 <code>tofu-world/logs/2026-12.md</code> · 페이지 생성 2026-12-07 10:11. 내용은 원본 마크다운을 고친 뒤 <code>tools/build_site.py</code>로 다시 만듭니다.</p></div><script>
+<li><strong>EP007 v2 결과 (12/7 생성, 240크레딧)</strong>: <code>영상/EP007 v2 · 프레첼 냄새에 홀린 두부 (소리 시험).mp4</code>. 1080×1920, 25fps, 20.24초, −27.1 LUFS.</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>측정</th>
+<th>원본</th>
+<th>v2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>조용한 구간의 저음 크기</td>
+<td>−47.2 dBFS</td>
+<td>−52.9 dBFS (−5.7dB)</td>
+</tr>
+<tr>
+<td>조용한 구간에서 저음 비중</td>
+<td>45.7%</td>
+<td>37.7%</td>
+</tr>
+<tr>
+<td>199Hz대 (1~4kHz 대비)</td>
+<td>+18.0dB</td>
+<td>+14.8dB</td>
+</tr>
+<tr>
+<td>118Hz대 (1~4kHz 대비)</td>
+<td>+20.6dB</td>
+<td>+19.8dB (그대로)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>판정: 배경 묘사를 빼니 저음 잡음이 줄었지만 없어지지는 않았습니다. 118Hz는 그대로 남아 모델 자체 잡음이라는 추정과 맞습니다. 화면은 좋고 컷은 4.2초·11.7초 두 번입니다. 다만 한 입 먹은 뒤에도 프레첼이 그대로이고(EP001·002·007과 같은 문제), 조각이 아닌 통 프레첼에 소금 같은 점이 보입니다.</li>
+</ul><p class="src">원본 <code>tofu-world/logs/2026-12.md</code> · 페이지 생성 2026-12-07 10:26. 내용은 원본 마크다운을 고친 뒤 <code>tools/build_site.py</code>로 다시 만듭니다.</p></div><script>
 document.addEventListener('click',function(e){var b=e.target.closest('.copy');if(!b)return;
 var t=b.parentNode.querySelector('pre').innerText.replace(/\n$/,'');
 function ok(){b.textContent='복사됨';b.classList.add('done');setTimeout(function(){b.textContent='복사';b.classList.remove('done')},1400)}

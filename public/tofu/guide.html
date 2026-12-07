@@ -382,7 +382,7 @@ No dialogue, no narration, no subtitles, no captions, no title cards, no logos a
 <p><strong>소리 줄 쓰는 법 (2026-12-07 제작자 지시).</strong> 화면 속 동작이 내는 소리만 적고, 그 소리를 내는 동작과 짝지어 씁니다. 예: <code>quick light paw taps on the pavement as Tofu trots</code>, <code>the soft crinkle of the paper napkin as the pretzel piece is set down</code>.</p>
 <ul>
 <li>배경 묘사는 쓰지 않습니다: <code>ambience</code>, <code>room tone</code>, <code>hum</code>, <code>sizzle</code>, <code>hiss</code>, <code>wind</code>, <code>city sounds</code> 등. 생성 영상 전 회차에 깔린 낮은 "보글보글" 잡음(약 118Hz·199Hz)을 줄이려는 조치입니다.</li>
-<li>이 방식은 EP007 v2(<code>v-qYlS7IKTTO</code>)에서 시험 중입니다. 결과는 아래 「MAGI-2 생성 교훈」에 적습니다.</li>
+<li>EP007 v2(<code>v-qYlS7IKTTO</code>) 시험 결과, 조용한 구간의 저음 잡음이 약 6dB 줄었지만 118Hz 성분은 남았습니다. 남는 잡음은 업로드 전 저역 정리로 다룹니다.</li>
 </ul>
 <h3 id="유형별-첫-문장과-장면-문단">유형별 첫 문장과 장면 문단</h3>
 <div class="tw"><table>
@@ -584,7 +584,7 @@ No dialogue, no narration, no subtitles, no captions, no title cards, no logos a
 <p><code>bash
  ffmpeg -i "원본.mp4" -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 192k "원본 (업로드용).mp4"</code></p>
 </li>
-</ol><p class="src">원본 <code>tofu-world/PRODUCTION_GUIDE.md</code> · 페이지 생성 2026-12-07 10:11. 내용은 원본 마크다운을 고친 뒤 <code>tools/build_site.py</code>로 다시 만듭니다.</p></div><script>
+</ol><p class="src">원본 <code>tofu-world/PRODUCTION_GUIDE.md</code> · 페이지 생성 2026-12-07 10:26. 내용은 원본 마크다운을 고친 뒤 <code>tools/build_site.py</code>로 다시 만듭니다.</p></div><script>
 document.addEventListener('click',function(e){var b=e.target.closest('.copy');if(!b)return;
 var t=b.parentNode.querySelector('pre').innerText.replace(/\n$/,'');
 function ok(){b.textContent='복사됨';b.classList.add('done');setTimeout(function(){b.textContent='복사';b.classList.remove('done')},1400)}
