@@ -558,15 +558,22 @@ No dialogue, no narration, no subtitles, no captions, no title cards, no logos a
 </tbody>
 </table></div>
 <ul>
-<li><strong>붙이는 방법</strong> — 제작자가 웹에서 음악 노드를 생성한 뒤, Claude가 MCP 내보내기(<code>export_video</code>)로 영상 노드와 음악 노드를 합칩니다.<ul>
-<li>음악은 현장음 아래에 깔리도록 줄이고, 처음과 끝에 페이드를 겁니다. 크기는 첫 시험(EP007)에서 들어 보고 정합니다.</li>
-<li>내보낸 영상은 화면이 다시 인코딩됩니다.</li>
-<li>2026-12-07 실측: MCP 내보내기는 Newtake가 영상·음악 노드 길이를 기록해 둬야 실행됩니다. 이 길이는 웹 캔버스에서 노드를 열 때 기록되므로, 막히면 웹에서 새로고침한 뒤 다시 합니다. EP007은 생성 노드가 내보내기 대상에서 빠져(원본 경로 없음) 로컬 파일을 올린 노드 <code>v-8yGJFujZd8</code>를 씁니다.</li>
-<li>로컬에서 섞을 때는 <code>python3 tools/mix_bgm.py "영상/&lt;회차&gt;.mp4" "음악/&lt;대표곡&gt;.mp3"</code>를 씁니다. 원본 옆에 「(업로드용·음악)」 파일이 생기고 −14 LUFS에 맞춰집니다.</li>
-<li>급할 때는 같은 설정으로 로컬에서 섞습니다. 음악 파일은 <code>음악/</code> 폴더에 있습니다. 음악 −10dB, 처음과 끝 페이드, 소리 크기 맞추기, 리미터 순서이고, EP007 결과는 −15.3 LUFS·최대 −1.1dB였습니다.</li>
+<li><strong>붙이는 방법 (기본)</strong> — 로컬에서 섞습니다. 음악 파일은 <code>음악/</code> 폴더에 있습니다.</li>
+</ul>
+<p><code>bash
+  python3 tools/mix_bgm.py "영상/&lt;회차&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean</code></p>
+<div class="copybox"><pre>- 순서: (`--clean`이면) 낮은 "보글보글" 잡음 빼기(`tools/debubble.py`) → 음악 −10dB, 처음과 끝 페이드 → 현장음과 섞기 → 전체를 같은 양만큼 키워 −14 LUFS 안팎 → 리미터(최대 −1.5dB 안팎). 화면은 다시 인코딩하지 않습니다.
+- 원본 옆에 「(업로드용·음악)」 파일이 생깁니다. 같은 이름이 있으면 덮어씁니다.
+- 잡음 빼기의 세기(300Hz 아래 기본 / `--cut 1200 --strength 3` 강하게)는 제작자 청취 후 정합니다(2026-12-07 기준 미정).
+</pre><button type="button" class="copy">복사</button></div>
+<ul>
+<li><strong>Newtake 내보내기로 붙이기 (보조)</strong> — MCP <code>export_video</code>로 영상 노드와 음악 노드를 합칠 수 있지만, 2026-12-07 시험에서는 막혔습니다.<ul>
+<li>Newtake가 영상·음악 노드 길이를 기록해 둬야 실행되는데, 이 길이는 웹 캔버스에서 노드를 열 때 기록되는 것으로 보입니다. MCP로 만든 노드는 길이가 없어 <code>EXPORT_SOURCE_DURATION_REQUIRED</code>로 막혔습니다.</li>
+<li>EP007 원본 생성 노드는 내보내기 대상에서 빠졌습니다(원본 경로 없음). 로컬 파일을 올린 노드 <code>v-8yGJFujZd8</code>가 캔버스에 남아 있습니다.</li>
+<li>내보내기는 화면을 다시 인코딩하고, 소리 조절이 단순 증폭이라 기준에 맞출 수 없습니다.</li>
 </ul>
 </li>
-<li><strong>소리 크기</strong> — 내보내기의 소리 조절은 단순 증폭이라 기준을 맞출 수 없습니다. 내보낸 파일을 내려받아 아래 「생성과 검수 순서」 6번대로 −14 LUFS로 맞춘 뒤 업로드합니다.</li>
+<li><strong>소리 크기</strong> — ffmpeg <code>loudnorm</code>을 한 번 거는 방식은 쓰지 않습니다. 조용한 구간을 더 키워서 바닥 잡음까지 커집니다. 「생성과 검수 순서」 6번을 따릅니다.</li>
 <li><strong>TikTok·Instagram</strong> — 앱에서 유행 음원을 낮게 얹어도 됩니다. 앱 안의 음원이라 저작권 문제가 없습니다.</li>
 <li><strong>확인할 것</strong> — 음악 생성과 내보내기에 드는 크레딧, Newtake 생성 음악의 상업적 이용 조건은 웹에서 확인합니다.</li>
 </ul>
@@ -588,7 +595,7 @@ No dialogue, no narration, no subtitles, no captions, no title cards, no logos a
   - 2026-12-07 이전에 loudnorm으로 만든 업로드 파일(EP007 v2, EP008, EP009)은 다시 만듭니다.
 </pre><button type="button" class="copy">복사</button></div>
 </li>
-</ol><p class="src">원본 <code>tofu-world/PRODUCTION_GUIDE.md</code> · 페이지 생성 2026-12-07 10:46. 내용은 원본 마크다운을 고친 뒤 <code>tools/build_site.py</code>로 다시 만듭니다.</p></div><script>
+</ol><p class="src">원본 <code>tofu-world/PRODUCTION_GUIDE.md</code> · 페이지 생성 2026-12-07 10:53. 내용은 원본 마크다운을 고친 뒤 <code>tools/build_site.py</code>로 다시 만듭니다.</p></div><script>
 document.addEventListener('click',function(e){var b=e.target.closest('.copy');if(!b)return;
 var t=b.parentNode.querySelector('pre').innerText.replace(/\n$/,'');
 function ok(){b.textContent='복사됨';b.classList.add('done');setTimeout(function(){b.textContent='복사';b.classList.remove('done')},1400)}
