@@ -478,6 +478,26 @@ No dialogue, no narration, no subtitles, no captions, no title cards, no logos a
 <td>「모든 회차에 이야기가 있어야 합니다」 규칙을 지킵니다. 원테이크는 두부가 움직이며 무언가를 쫓게 하고, 사건은 크게 보이는 것으로 씁니다</td>
 </tr>
 <tr>
+<td>젖은 털이 뾰족한 깃털·고드름 다발처럼 굳어 보임</td>
+<td>EP004</td>
+<td>젖은 털을 클로즈업하지 않습니다. 물에 들어간 장면은 수건을 두른 모습이나 와이드로 보여 줍니다</td>
+</tr>
+<tr>
+<td>실제 위치와 맞지 않는 랜드마크가 배경에 나옴 (아이스링크 뒤 원월드 트레이드 센터)</td>
+<td>EP009</td>
+<td>배경에 특정 건물을 넣고 싶지 않으면 <code>the city skyline softly blurred</code>처럼 흐리게 씁니다. 랜드마크가 이야기의 일부일 때만 이름을 씁니다</td>
+</tr>
+<tr>
+<td>얼굴 초근접에서 광각 왜곡으로 코가 커 보임</td>
+<td>EP024</td>
+<td>얼굴 클로즈업은 <code>close-up from a short distance with a natural lens</code>처럼 거리를 두고 씁니다</td>
+</tr>
+<tr>
+<td>영상 소리가 작음 (−24~−34 LUFS, YouTube 기준 −14)</td>
+<td>전 회차</td>
+<td>생성 단계에서는 고칠 수 없습니다. 업로드 전에 소리 크기를 맞춥니다(「생성과 검수 순서」 6번)</td>
+</tr>
+<tr>
 <td>영상 심의 실패(视频审核未通过)</td>
 <td>EP005 첫 시도</td>
 <td>이불 아래로 기어들어 불룩해지는 동작, "drifts off to sleep" 같은 잠 묘사를 쓰지 않습니다. <code>pokes his head under it and slips in out of sight</code>, <code>slowly closes his eyes with a content little smile</code>로 바꿨더니 통과했습니다</td>
@@ -497,10 +517,17 @@ No dialogue, no narration, no subtitles, no captions, no title cards, no logos a
 <li><strong>이야기 한 줄 쓰기</strong> — "두부가 [원하는 것]을 하려는데 [방해·시도] → [결과]"를 <code>EPISODE_PLAN.md</code>의 「이야기」 칸에 씁니다.</li>
 <li><strong>구성 정하기</strong> — <code>EPISODE_PLAN.md</code>의 최근 회차를 보고 로테이션 규칙에 맞게 여섯 축을 고릅니다. 이야기에 맞는 구성 유형을 고르고, 구성 때문에 이야기를 버리지 않습니다.</li>
 <li><strong>노드 만들기</strong> — Newtake에서 <code>run:false</code>로 노드를 만들고 프롬프트를 넣습니다. 생성은 제작자가 회차마다 결과를 보고 진행합니다.</li>
-<li><strong>검수</strong> — 영상을 내려받아 사양(1080 × 1920, 요청한 길이)을 확인하고, 표본 프레임 8장으로 이야기(원함 → 시도 → 결과가 보이는지), 얼굴 유지, 귀여운 장면, 글자 노출을 봅니다.</li>
+<li><strong>검수</strong> — 영상을 내려받아 사양(1080 × 1920, 요청한 길이)과 소리 크기를 확인하고, 표본 프레임 8장으로 이야기(원함 → 시도 → 결과가 보이는지), 얼굴 유지, 귀여운 장면, 글자 노출을 봅니다.</li>
 <li><strong>기록</strong> — <code>logs/YYYY-MM.md</code>에 생성 결과와 실제 프롬프트를 남기고, <code>EPISODE_PLAN.md</code>의 표에 실제로 나온 구성을 적습니다. 요청한 유형과 결과가 다르면(예: 슬로모션이 안 나옴) 결과를 적습니다.</li>
-<li><strong>업로드 준비</strong> — 썸네일과 제목·캡션을 만듭니다. 썸네일 프레임은 로테이션 규칙 6번을 따릅니다.</li>
-</ol><p class="src">원본 <code>tofu-world/PRODUCTION_GUIDE.md</code> · 페이지 생성 2026-12-07 09:34. 내용은 원본 마크다운을 고친 뒤 <code>tools/build_site.py</code>로 다시 만듭니다.</p></div><script>
+<li>
+<p><strong>업로드 준비</strong> — 썸네일과 제목·캡션을 만듭니다. 썸네일 프레임은 로테이션 규칙 6번을 따릅니다.</p>
+<ul>
+<li><strong>소리 크기 맞추기</strong> — MAGI-2 영상은 소리가 −24~−34 LUFS로 작습니다. YouTube는 큰 소리는 줄이지만 작은 소리는 키우지 않으므로, 다른 영상보다 10~20dB 작게 들립니다. 업로드 전에 −14 LUFS, 최대 −1.5dBTP로 맞춘 업로드용 파일을 만듭니다. 화면은 다시 인코딩하지 않습니다.</li>
+</ul>
+<p><code>bash
+ ffmpeg -i "원본.mp4" -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 192k "원본 (업로드용).mp4"</code></p>
+</li>
+</ol><p class="src">원본 <code>tofu-world/PRODUCTION_GUIDE.md</code> · 페이지 생성 2026-12-07 09:40. 내용은 원본 마크다운을 고친 뒤 <code>tools/build_site.py</code>로 다시 만듭니다.</p></div><script>
 document.addEventListener('click',function(e){var b=e.target.closest('.copy');if(!b)return;
 var t=b.parentNode.querySelector('pre').innerText.replace(/\n$/,'');
 function ok(){b.textContent='복사됨';b.classList.add('done');setTimeout(function(){b.textContent='복사';b.classList.remove('done')},1400)}
