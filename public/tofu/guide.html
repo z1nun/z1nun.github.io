@@ -500,7 +500,7 @@ No dialogue, no narration, no subtitles, no captions, no title cards, no logos a
 <tr>
 <td>낮은 "보글보글" 잡음 (250Hz 아래, 약 118Hz·199Hz. 장면이 달라도 같은 주파수)</td>
 <td>전 회차</td>
-<td>MAGI-2가 소리를 만들 때 붙는 잡음으로 추정합니다. 소리 줄에서 배경 묘사를 빼고(위 「소리 줄 쓰는 법」), 업로드 전 저역 정리를 시험 중입니다(<code>영상/소리시험/</code>)</td>
+<td>MAGI-2가 소리를 만들 때 붙는 잡음으로 추정합니다. 소리 줄에서 배경 묘사를 빼면 약 6dB 줄어듭니다(EP007 v2). 남는 잡음은 <code>tools/debubble.py</code>로 뺍니다. 조용한 구간에서 잡음 모양을 배워 300Hz 아래에서만 빼는 방식이라, 조용한 구간 저음이 9~15dB 줄고 발소리 같은 큰 소리는 1dB 안쪽으로만 변합니다. <code>mix_bgm.py --clean</code>으로 음악 넣기와 함께 실행합니다. 청취 확인 전이라 아직 기본값이 아닙니다</td>
 </tr>
 <tr>
 <td>영상 소리가 작음 (−24~−34 LUFS, YouTube 기준 −14)</td>
@@ -585,7 +585,7 @@ No dialogue, no narration, no subtitles, no captions, no title cards, no logos a
 <p><code>bash
  ffmpeg -i "원본.mp4" -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 192k "원본 (업로드용).mp4"</code></p>
 </li>
-</ol><p class="src">원본 <code>tofu-world/PRODUCTION_GUIDE.md</code> · 페이지 생성 2026-12-07 10:39. 내용은 원본 마크다운을 고친 뒤 <code>tools/build_site.py</code>로 다시 만듭니다.</p></div><script>
+</ol><p class="src">원본 <code>tofu-world/PRODUCTION_GUIDE.md</code> · 페이지 생성 2026-12-07 10:42. 내용은 원본 마크다운을 고친 뒤 <code>tools/build_site.py</code>로 다시 만듭니다.</p></div><script>
 document.addEventListener('click',function(e){var b=e.target.closest('.copy');if(!b)return;
 var t=b.parentNode.querySelector('pre').innerText.replace(/\n$/,'');
 function ok(){b.textContent='복사됨';b.classList.add('done');setTimeout(function(){b.textContent='복사';b.classList.remove('done')},1400)}
