@@ -35,7 +35,7 @@ a.card.main{border-color:var(--acc);background:#211d10}a.card.main b{color:var(-
 .lead{color:var(--mute);margin:0 0 8px}
 </style></head><body>
 <header class="top"><nav class="in"><a class="brand" href="/tofu/">TOFU WORLD</a><a href="/tofu/captions-12.html">12월 제목·캡션</a><a href="/tofu/upload.html">업로드 가이드</a><a href="/tofu/overview.html">채널 개요</a><a href="/tofu/guide.html" class=on>제작 지침</a><a href="/tofu/plan.html">구성 기록·계획</a><a href="/tofu/longform.html">롱폼 계획</a><a href="/tofu/research.html">AI 동물 채널 조사</a><a href="/tofu/log-2026-12.html">2026년 12월 로그</a></nav></header>
-<div class="wrap"><p class="crumb"><a href="/tofu/">TOFU WORLD</a> › 제작 지침</p><h1 id="tofu-world-영상-구성프롬프트-지침">TOFU WORLD 영상 구성·프롬프트 지침</h1><nav class="toc"><a href="#왜-구성을-바꿔야-하나">왜 구성을 바꿔야 하나</a><a href="#바꾸지-않는-것">바꾸지 않는 것</a><a href="#모든-회차에-이야기가-있어야-합니다">모든 회차에 이야기가 있어야 합니다</a><a href="#바꾸는-것-여섯-가지-축">바꾸는 것: 여섯 가지 축</a><a href="#로테이션-규칙">로테이션 규칙</a><a href="#반복-판정을-피하는-그-밖의-방법">반복 판정을 피하는 그 밖의 방법</a><a href="#프롬프트-쓰는-법">프롬프트 쓰는 법</a><a href="#생성과-검수-순서">생성과 검수 순서</a></nav>
+<div class="wrap"><p class="crumb"><a href="/tofu/">TOFU WORLD</a> › 제작 지침</p><h1 id="tofu-world-영상-구성프롬프트-지침">TOFU WORLD 영상 구성·프롬프트 지침</h1><nav class="toc"><a href="#왜-구성을-바꿔야-하나">왜 구성을 바꿔야 하나</a><a href="#바꾸지-않는-것">바꾸지 않는 것</a><a href="#모든-회차에-이야기가-있어야-합니다">모든 회차에 이야기가 있어야 합니다</a><a href="#바꾸는-것-여섯-가지-축">바꾸는 것: 여섯 가지 축</a><a href="#로테이션-규칙">로테이션 규칙</a><a href="#반복-판정을-피하는-그-밖의-방법">반복 판정을 피하는 그 밖의 방법</a><a href="#프롬프트-쓰는-법">프롬프트 쓰는 법</a><a href="#배경음악">배경음악</a><a href="#생성과-검수-순서">생성과 검수 순서</a></nav>
 <p>TOFU WORLD 쇼츠를 만들 때 매 회차의 구성이 겹치지 않도록 정한 규칙입니다. 새 회차의 프롬프트를 쓰기 전에 이 문서와 <a href="plan.html"><code>EPISODE_PLAN.md</code></a>의 구성 기록을 함께 봅니다. 이 문서는 규칙이고, 회차별로 무엇을 골랐는지는 <code>EPISODE_PLAN.md</code>에 적습니다.</p>
 <p>2026-12-06 제작자 결정으로 만들었습니다.</p>
 <h2 id="왜-구성을-바꿔야-하나">왜 구성을 바꿔야 하나</h2>
@@ -512,6 +512,51 @@ No dialogue, no narration, no subtitles, no captions, no title cards, no logos a
 <li>다른 동물. 사람은 손이나 흐릿한 배경으로만 나옵니다</li>
 <li>큰 폭죽 소리처럼 강아지가 겁먹는 상황</li>
 </ul>
+<h2 id="배경음악">배경음악</h2>
+<p>2026-12-07 제작자 결정으로 쇼츠에 배경음악을 넣습니다. 영상 프롬프트의 「음악 없이 현장음만」은 그대로 두고, 음악은 Newtake에서 따로 만들어 내보내기 때 붙입니다.</p>
+<ul>
+<li><strong>대표곡</strong> — 분위기별로 곡을 한 번 만들어 회차마다 돌려 씁니다. 같은 곡이 반복되면 두부를 알아보는 소리가 됩니다. 모델은 Eleven Music V3(<code>vocal-music</code>), 길이는 30초, 노래 없는 연주곡입니다.</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>곡</th>
+<th>노드</th>
+<th>분위기</th>
+<th>쓰는 회차</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① 장난스러운 산책 (Playful)</td>
+<td><code>a-flzbN5OFRD</code></td>
+<td>우쿨렐레, 피치카토, 100 BPM</td>
+<td>몸개그, 간식, 추격 회차. EP007, EP008</td>
+</tr>
+<tr>
+<td>② 반짝이는 감탄 (Wonder)</td>
+<td><code>a-aHYs4duitu</code></td>
+<td>첼레스타, 피아노, 80 BPM</td>
+<td>풍경, 감탄, 감동 회차. EP009</td>
+</tr>
+<tr>
+<td>③ 크리스마스 (Christmas)</td>
+<td><code>a-F26D1PwS7U</code></td>
+<td>썰매 방울, 첼레스타, 85 BPM</td>
+<td>크리스마스 주(EP020~EP024)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>붙이는 방법</strong> — 제작자가 웹에서 음악 노드를 생성한 뒤, Claude가 MCP 내보내기(<code>export_video</code>)로 영상 노드와 음악 노드를 합칩니다.<ul>
+<li>음악은 현장음 아래에 깔리도록 줄이고, 처음과 끝에 페이드를 겁니다. 크기는 첫 시험(EP007)에서 들어 보고 정합니다.</li>
+<li>내보낸 영상은 화면이 다시 인코딩됩니다.</li>
+</ul>
+</li>
+<li><strong>소리 크기</strong> — 내보내기의 소리 조절은 단순 증폭이라 기준을 맞출 수 없습니다. 내보낸 파일을 내려받아 아래 「생성과 검수 순서」 6번대로 −14 LUFS로 맞춘 뒤 업로드합니다.</li>
+<li><strong>TikTok·Instagram</strong> — 앱에서 유행 음원을 낮게 얹어도 됩니다. 앱 안의 음원이라 저작권 문제가 없습니다.</li>
+<li><strong>확인할 것</strong> — 음악 생성과 내보내기에 드는 크레딧, Newtake 생성 음악의 상업적 이용 조건은 웹에서 확인합니다.</li>
+</ul>
 <h2 id="생성과-검수-순서">생성과 검수 순서</h2>
 <ol>
 <li><strong>이야기 한 줄 쓰기</strong> — "두부가 [원하는 것]을 하려는데 [방해·시도] → [결과]"를 <code>EPISODE_PLAN.md</code>의 「이야기」 칸에 씁니다.</li>
@@ -527,7 +572,7 @@ No dialogue, no narration, no subtitles, no captions, no title cards, no logos a
 <p><code>bash
  ffmpeg -i "원본.mp4" -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 192k "원본 (업로드용).mp4"</code></p>
 </li>
-</ol><p class="src">원본 <code>tofu-world/PRODUCTION_GUIDE.md</code> · 페이지 생성 2026-12-07 09:40. 내용은 원본 마크다운을 고친 뒤 <code>tools/build_site.py</code>로 다시 만듭니다.</p></div><script>
+</ol><p class="src">원본 <code>tofu-world/PRODUCTION_GUIDE.md</code> · 페이지 생성 2026-12-07 09:51. 내용은 원본 마크다운을 고친 뒤 <code>tools/build_site.py</code>로 다시 만듭니다.</p></div><script>
 document.addEventListener('click',function(e){var b=e.target.closest('.copy');if(!b)return;
 var t=b.parentNode.querySelector('pre').innerText.replace(/\n$/,'');
 function ok(){b.textContent='복사됨';b.classList.add('done');setTimeout(function(){b.textContent='복사';b.classList.remove('done')},1400)}
