@@ -35,7 +35,7 @@ a.card.main{border-color:var(--acc);background:#211d10}a.card.main b{color:var(-
 .lead{color:var(--mute);margin:0 0 8px}
 </style></head><body>
 <header class="top"><nav class="in"><a class="brand" href="/tofu/">TOFU WORLD</a><a href="/tofu/captions-12.html">12월 제목·캡션</a><a href="/tofu/upload.html">업로드 가이드</a><a href="/tofu/overview.html">채널 개요</a><a href="/tofu/guide.html" class=on>제작 지침</a><a href="/tofu/plan.html">구성 기록·계획</a><a href="/tofu/longform.html">롱폼 계획</a><a href="/tofu/research.html">AI 동물 채널 조사</a><a href="/tofu/log-2026-12.html">2026년 12월 로그</a></nav></header>
-<div class="wrap"><p class="crumb"><a href="/tofu/">TOFU WORLD</a> › 제작 지침</p><h1 id="tofu-world-영상-구성프롬프트-지침">TOFU WORLD 영상 구성·프롬프트 지침</h1><nav class="toc"><a href="#왜-구성을-바꿔야-하나">왜 구성을 바꿔야 하나</a><a href="#바꾸지-않는-것">바꾸지 않는 것</a><a href="#모든-회차에-이야기가-있어야-합니다">모든 회차에 이야기가 있어야 합니다</a><a href="#바꾸는-것-여섯-가지-축">바꾸는 것: 여섯 가지 축</a><a href="#로테이션-규칙">로테이션 규칙</a><a href="#반복-판정을-피하는-그-밖의-방법">반복 판정을 피하는 그 밖의 방법</a><a href="#프롬프트-쓰는-법">프롬프트 쓰는 법</a><a href="#배경음악">배경음악</a><a href="#잡음-빼기">잡음 빼기</a><a href="#생성과-검수-순서">생성과 검수 순서</a></nav>
+<div class="wrap"><p class="crumb"><a href="/tofu/">TOFU WORLD</a> › 제작 지침</p><h1 id="tofu-world-영상-구성프롬프트-지침">TOFU WORLD 영상 구성·프롬프트 지침</h1><nav class="toc"><a href="#왜-구성을-바꿔야-하나">왜 구성을 바꿔야 하나</a><a href="#바꾸지-않는-것">바꾸지 않는 것</a><a href="#모든-회차에-이야기가-있어야-합니다">모든 회차에 이야기가 있어야 합니다</a><a href="#바꾸는-것-여섯-가지-축">바꾸는 것: 여섯 가지 축</a><a href="#로테이션-규칙">로테이션 규칙</a><a href="#반복-판정을-피하는-그-밖의-방법">반복 판정을 피하는 그 밖의 방법</a><a href="#프롬프트-쓰는-법">프롬프트 쓰는 법</a><a href="#배경음악">배경음악</a><a href="#잡음-빼기">잡음 빼기</a><a href="#영상-파일-이름과-보관">영상 파일 이름과 보관</a><a href="#생성과-검수-순서">생성과 검수 순서</a></nav>
 <p>TOFU WORLD 쇼츠를 만들 때 매 회차의 구성이 겹치지 않도록 정한 규칙입니다. 새 회차의 프롬프트를 쓰기 전에 이 문서와 <a href="plan.html"><code>EPISODE_PLAN.md</code></a>의 구성 기록을 함께 봅니다. 이 문서는 규칙이고, 회차별로 무엇을 골랐는지는 <code>EPISODE_PLAN.md</code>에 적습니다.</p>
 <p>2026-12-06 제작자 결정으로 만들었습니다.</p>
 <h2 id="왜-구성을-바꿔야-하나">왜 구성을 바꿔야 하나</h2>
@@ -565,6 +565,9 @@ No dialogue, no narration, no subtitles, no captions, no title cards, no logos a
 <div class="copybox"><pre>- 순서: (`--clean`이면) 낮은 "보글보글" 잡음 빼기(`tools/debubble.py`) → 음악 −10dB, 처음과 끝 페이드 → 현장음과 섞기 → 전체를 같은 양만큼 키워 −14 LUFS 안팎 → 리미터(최대 −1.5dB 안팎). 화면은 다시 인코딩하지 않습니다.
 - 원본 옆에 「(업로드용·음악)」 파일이 생깁니다. 같은 이름이 있으면 덮어씁니다.
 - 잡음 빼기 세기는 기본 `최대`입니다(2026-12-07 제작자 결정). 아래 「잡음 빼기」 표를 봅니다.
+- **음악을 넣을지, 넣는다면 얼마나 크게 할지는 미정입니다(2026-12-07).** 제작자는 "없는 게 더 나은 것 같기도 하고, 더 줄여야 할 것 같기도 하다"고 했습니다. 비교 파일 `영상/음악비교/`(EP007 v2·EP009 × ① 음악 없음 ② −10dB(지금 기본) ③ −16dB ④ −22dB)를 듣고 정합니다. 정하면 `--music-db` 기본값을 바꾸고 비교 폴더를 지웁니다.
+- 음악 없이 만들려면 음악 파일을 빼고 `python3 tools/mix_bgm.py "영상/&lt;회차&gt;.mp4" --clean`을 실행합니다. 「(업로드용)」 파일이 생깁니다.
+- 플랫폼별로 나누는 방법도 있습니다: YouTube엔 음악을 작게 넣은 파일, TikTok·Instagram엔 음악 없는 파일을 올리고 앱 안에서 유행 음원을 얹습니다.
 </pre><button type="button" class="copy">복사</button></div>
 <ul>
 <li><strong>Newtake 내보내기로 붙이기 (보조)</strong> — MCP <code>export_video</code>로 영상 노드와 음악 노드를 합칠 수 있지만, 2026-12-07 시험에서는 막혔습니다.<ul>
@@ -638,6 +641,43 @@ No dialogue, no narration, no subtitles, no captions, no title cards, no logos a
 <li><strong>직접 실행</strong> — <code>python3 tools/debubble.py "영상/&lt;회차&gt;.mp4" --cut 2000 --strength 4 --floor -40 --local-pct 75 --local 1.0 --removed</code>. <code>--removed</code>는 빼낸 소리만 담은 wav를 함께 만들어, 진짜 소리가 섞여 나갔는지 들어 볼 수 있게 합니다. 옛 방식(영상 전체로 한 번 재기)은 <code>--no-shots --local 0</code>입니다.</li>
 <li><strong>잡음을 뺀 뒤 <code>loudnorm</code>을 걸지 않습니다</strong> — 「소리 크기」 참고.</li>
 </ul>
+<h2 id="영상-파일-이름과-보관">영상 파일 이름과 보관</h2>
+<p><code>영상/</code>에는 회차마다 <strong>원본 하나와 업로드 파일 하나</strong>만 둡니다. 원본은 지우지 않습니다. 업로드 파일은 원본에서 언제든 다시 만들 수 있지만, 원본은 크레딧을 다시 써야만 얻을 수 있기 때문입니다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>종류</th>
+<th>이름</th>
+<th>예</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>원본 (Newtake에서 내려받은 그대로)</td>
+<td><code>EP### · 한글 제목.mp4</code>, 다시 생성한 판은 <code>EP### v2 · …</code></td>
+<td><code>EP007 v2 · 프레첼 냄새에 홀린 두부.mp4</code></td>
+</tr>
+<tr>
+<td>업로드 파일 (<code>mix_bgm.py</code>가 만듦)</td>
+<td>원본 이름 뒤에 <code>(업로드용·음악)</code>, 음악이 없으면 <code>(업로드용)</code></td>
+<td><code>EP008 · 센트럴파크 첫눈의 두부 (업로드용·음악).mp4</code></td>
+</tr>
+<tr>
+<td>쓰지 않는 원본·업로드 파일</td>
+<td><code>영상/미사용/</code>으로 옮김</td>
+<td>EP007 v1</td>
+</tr>
+<tr>
+<td>비교·시험용 파일</td>
+<td><code>영상/&lt;이름&gt;비교/</code>처럼 따로 폴더를 만들고, 결정하면 폴더째 지움</td>
+<td><code>영상/음악비교/</code></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>원본 이름에 <code>(소리 시험)</code>·<code>(시험)</code> 같은 꼬리표를 붙이지 않습니다.</strong> 시험 목적으로 생성했더라도 내려받은 파일은 그 회차의 원본입니다. 2026-12-07 EP007 v2 원본이 <code>(소리 시험)</code> 꼬리표 때문에 시험 파일로 보여 휴지통으로 옮겨졌습니다.</li>
+<li>생성 목적(소리 시험 등)은 파일 이름이 아니라 <code>logs/YYYY-MM.md</code>에 적습니다.</li>
+</ul>
 <h2 id="생성과-검수-순서">생성과 검수 순서</h2>
 <ol>
 <li><strong>이야기 한 줄 쓰기</strong> — "두부가 [원하는 것]을 하려는데 [방해·시도] → [결과]"를 <code>EPISODE_PLAN.md</code>의 「이야기」 칸에 씁니다.</li>
@@ -656,7 +696,7 @@ No dialogue, no narration, no subtitles, no captions, no title cards, no logos a
   - 2026-12-07 이전에 loudnorm으로 만든 업로드 파일(EP007 v2, EP008, EP009)은 같은 날 잡음 빼기 `최대`로 다시 만들었습니다.
 </pre><button type="button" class="copy">복사</button></div>
 </li>
-</ol><p class="src">원본 <code>tofu-world/PRODUCTION_GUIDE.md</code> · 페이지 생성 2026-12-07 11:09. 내용은 원본 마크다운을 고친 뒤 <code>tools/build_site.py</code>로 다시 만듭니다.</p></div><script>
+</ol><p class="src">원본 <code>tofu-world/PRODUCTION_GUIDE.md</code> · 페이지 생성 2026-12-07 11:19. 내용은 원본 마크다운을 고친 뒤 <code>tools/build_site.py</code>로 다시 만듭니다.</p></div><script>
 document.addEventListener('click',function(e){var b=e.target.closest('.copy');if(!b)return;
 var t=b.parentNode.querySelector('pre').innerText.replace(/\n$/,'');
 function ok(){b.textContent='복사됨';b.classList.add('done');setTimeout(function(){b.textContent='복사';b.classList.remove('done')},1400)}
