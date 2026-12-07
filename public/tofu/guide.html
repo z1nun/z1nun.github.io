@@ -562,6 +562,7 @@ No dialogue, no narration, no subtitles, no captions, no title cards, no logos a
 <li>음악은 현장음 아래에 깔리도록 줄이고, 처음과 끝에 페이드를 겁니다. 크기는 첫 시험(EP007)에서 들어 보고 정합니다.</li>
 <li>내보낸 영상은 화면이 다시 인코딩됩니다.</li>
 <li>2026-12-07 실측: MCP 내보내기는 Newtake가 영상·음악 노드 길이를 기록해 둬야 실행됩니다. 이 길이는 웹 캔버스에서 노드를 열 때 기록되므로, 막히면 웹에서 새로고침한 뒤 다시 합니다. EP007은 생성 노드가 내보내기 대상에서 빠져(원본 경로 없음) 로컬 파일을 올린 노드 <code>v-8yGJFujZd8</code>를 씁니다.</li>
+<li>로컬에서 섞을 때는 <code>python3 tools/mix_bgm.py "영상/&lt;회차&gt;.mp4" "음악/&lt;대표곡&gt;.mp3"</code>를 씁니다. 원본 옆에 「(업로드용·음악)」 파일이 생기고 −14 LUFS에 맞춰집니다.</li>
 <li>급할 때는 같은 설정으로 로컬에서 섞습니다. 음악 파일은 <code>음악/</code> 폴더에 있습니다. 음악 −10dB, 처음과 끝 페이드, 소리 크기 맞추기, 리미터 순서이고, EP007 결과는 −15.3 LUFS·최대 −1.1dB였습니다.</li>
 </ul>
 </li>
@@ -584,7 +585,7 @@ No dialogue, no narration, no subtitles, no captions, no title cards, no logos a
 <p><code>bash
  ffmpeg -i "원본.mp4" -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 192k "원본 (업로드용).mp4"</code></p>
 </li>
-</ol><p class="src">원본 <code>tofu-world/PRODUCTION_GUIDE.md</code> · 페이지 생성 2026-12-07 10:36. 내용은 원본 마크다운을 고친 뒤 <code>tools/build_site.py</code>로 다시 만듭니다.</p></div><script>
+</ol><p class="src">원본 <code>tofu-world/PRODUCTION_GUIDE.md</code> · 페이지 생성 2026-12-07 10:39. 내용은 원본 마크다운을 고친 뒤 <code>tools/build_site.py</code>로 다시 만듭니다.</p></div><script>
 document.addEventListener('click',function(e){var b=e.target.closest('.copy');if(!b)return;
 var t=b.parentNode.querySelector('pre').innerText.replace(/\n$/,'');
 function ok(){b.textContent='복사됨';b.classList.add('done');setTimeout(function(){b.textContent='복사';b.classList.remove('done')},1400)}
