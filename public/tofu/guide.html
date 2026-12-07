@@ -561,10 +561,10 @@ No dialogue, no narration, no subtitles, no captions, no title cards, no logos a
 <li><strong>붙이는 방법 (기본)</strong> — 로컬에서 섞습니다. 음악 파일은 <code>음악/</code> 폴더에 있습니다.</li>
 </ul>
 <p><code>bash
-  python3 tools/mix_bgm.py "영상/&lt;회차&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean [--level 강하게]</code></p>
+  python3 tools/mix_bgm.py "영상/&lt;회차&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean</code></p>
 <div class="copybox"><pre>- 순서: (`--clean`이면) 낮은 "보글보글" 잡음 빼기(`tools/debubble.py`) → 음악 −10dB, 처음과 끝 페이드 → 현장음과 섞기 → 전체를 같은 양만큼 키워 −14 LUFS 안팎 → 리미터(최대 −1.5dB 안팎). 화면은 다시 인코딩하지 않습니다.
 - 원본 옆에 「(업로드용·음악)」 파일이 생깁니다. 같은 이름이 있으면 덮어씁니다.
-- 잡음 빼기 세기는 `--level`로 고릅니다(기본 `강하게`). 아래 「잡음 빼기」 표를 봅니다.
+- 잡음 빼기 세기는 기본 `최대`입니다(2026-12-07 제작자 결정). 아래 「잡음 빼기」 표를 봅니다.
 </pre><button type="button" class="copy">복사</button></div>
 <ul>
 <li><strong>Newtake 내보내기로 붙이기 (보조)</strong> — MCP <code>export_video</code>로 영상 노드와 음악 노드를 합칠 수 있지만, 2026-12-07 시험에서는 막혔습니다.<ul>
@@ -585,7 +585,7 @@ No dialogue, no narration, no subtitles, no captions, no title cards, no logos a
 <li><strong>부풀어 오르는 잡음도 잽니다.</strong> 샷 안에서 앞뒤 1.5초(최대 세기는 1초)의 중앙값(더 강한 세기는 75번째 백분위)을 잡음으로도 보고 둘 중 큰 쪽을 뺍니다. 창은 컷을 넘지 않습니다. 씹는 소리·발소리처럼 0.2초 안쪽의 짧은 소리는 이 값을 거의 바꾸지 못해 남습니다.</li>
 </ul>
 </li>
-<li><strong>세기</strong> — 2026-12-07 EP007 v2로 비교했습니다. 파일은 <code>영상/소리시험/EP007v2 ⑦~⑩</code>(원본 ②와 같은 양만큼 키움), ⑩에서 빼낸 소리는 <code>⑩ 최대 — 빼낸 소리 (크게).wav</code>입니다. 변화는 원본 대비 dB입니다.</li>
+<li><strong>세기</strong> — <code>--level</code>로 고르며 <strong>기본은 <code>최대</code></strong>입니다(2026-12-07 제작자 결정: "최대로 줄이는 게 좋겠다"). EP007 v2로 비교한 값이고, 변화는 원본 대비 dB입니다. 비교 파일(소리시험 ⑦~⑩)은 결정 뒤 삭제했습니다.</li>
 </ul>
 <div class="tw"><table>
 <thead>
@@ -608,7 +608,7 @@ No dialogue, no narration, no subtitles, no captions, no title cards, no logos a
 <td>−0.2</td>
 </tr>
 <tr>
-<td><code>강하게</code> (기본)</td>
+<td><code>강하게</code></td>
 <td>⑧</td>
 <td>1200Hz 아래</td>
 <td>−17.7</td>
@@ -624,7 +624,7 @@ No dialogue, no narration, no subtitles, no captions, no title cards, no logos a
 <td>−3.1</td>
 </tr>
 <tr>
-<td><code>최대</code></td>
+<td><code>최대</code> (기본)</td>
 <td>⑩</td>
 <td>2000Hz 아래</td>
 <td>−31.2</td>
@@ -634,8 +634,8 @@ No dialogue, no narration, no subtitles, no captions, no title cards, no logos a
 </tbody>
 </table></div>
 <ul>
-<li><strong>고를 때</strong> — 세게 뺄수록 씹는 소리 같은 진짜 소리도 조금씩 작아지고, 물속에서 나는 듯한 울렁이는 소리(스펙트럼 차감의 부작용)가 생길 수 있습니다. 숫자로는 이 부작용을 잴 수 없으니 귀로 확인합니다. 제작자는 ⑧에서 "확실히 줄었다"고 확인했고, ⑨·⑩은 청취 대기 중입니다(2026-12-07).</li>
-<li><strong>직접 실행</strong> — <code>python3 tools/debubble.py "영상/&lt;회차&gt;.mp4" --cut 1200 --strength 3 --removed</code>. <code>--removed</code>는 빼낸 소리만 담은 wav를 함께 만들어, 진짜 소리가 섞여 나갔는지 들어 볼 수 있게 합니다. 옛 방식(영상 전체로 한 번 재기)은 <code>--no-shots --local 0</code>입니다.</li>
+<li><strong>고를 때</strong> — 세게 뺄수록 씹는 소리 같은 진짜 소리도 조금씩 작아지고, 물속에서 나는 듯한 울렁이는 소리(스펙트럼 차감의 부작용)가 생길 수 있습니다. 숫자로는 이 부작용을 잴 수 없으니 귀로 확인합니다. 제작자는 ⑧에서 "확실히 줄었다"고 확인한 뒤 ⑩ 최대로 정했습니다(2026-12-07). 씹는 소리가 너무 작게 느껴지는 회차만 <code>--level 더강하게</code>로 낮춥니다.</li>
+<li><strong>직접 실행</strong> — <code>python3 tools/debubble.py "영상/&lt;회차&gt;.mp4" --cut 2000 --strength 4 --floor -40 --local-pct 75 --local 1.0 --removed</code>. <code>--removed</code>는 빼낸 소리만 담은 wav를 함께 만들어, 진짜 소리가 섞여 나갔는지 들어 볼 수 있게 합니다. 옛 방식(영상 전체로 한 번 재기)은 <code>--no-shots --local 0</code>입니다.</li>
 <li><strong>잡음을 뺀 뒤 <code>loudnorm</code>을 걸지 않습니다</strong> — 「소리 크기」 참고.</li>
 </ul>
 <h2 id="생성과-검수-순서">생성과 검수 순서</h2>
@@ -651,12 +651,12 @@ No dialogue, no narration, no subtitles, no captions, no title cards, no logos a
 <li><strong>소리 크기 맞추기</strong> — MAGI-2 영상은 소리가 −24~−34 LUFS로 작습니다. YouTube는 큰 소리는 줄이지만 작은 소리는 키우지 않으므로, 다른 영상보다 10~20dB 작게 들립니다. 업로드 전에 −14 LUFS 안팎으로 맞춘 업로드용 파일을 만듭니다. 화면은 다시 인코딩하지 않습니다.</li>
 </ul>
 <p><code>bash
- python3 tools/mix_bgm.py "영상/&lt;회차&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean [--level 강하게]</code></p>
+ python3 tools/mix_bgm.py "영상/&lt;회차&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean</code></p>
 <div class="copybox"><pre>  - 전체를 같은 양만큼 키우고 큰 소리만 리미터로 누릅니다. **ffmpeg `loudnorm`을 한 번에 거는 방식은 쓰지 않습니다.** 조용한 구간을 더 키우는 자동 볼륨처럼 동작해서, 지운 "보글보글" 잡음까지 다시 키웁니다(2026-12-07 확인: 잡음을 15dB 뺀 파일이 loudnorm 뒤 1~4dB 차이로 줄었습니다).
-  - 2026-12-07 이전에 loudnorm으로 만든 업로드 파일(EP007 v2, EP008, EP009)은 다시 만듭니다.
+  - 2026-12-07 이전에 loudnorm으로 만든 업로드 파일(EP007 v2, EP008, EP009)은 같은 날 잡음 빼기 `최대`로 다시 만들었습니다.
 </pre><button type="button" class="copy">복사</button></div>
 </li>
-</ol><p class="src">원본 <code>tofu-world/PRODUCTION_GUIDE.md</code> · 페이지 생성 2026-12-07 11:02. 내용은 원본 마크다운을 고친 뒤 <code>tools/build_site.py</code>로 다시 만듭니다.</p></div><script>
+</ol><p class="src">원본 <code>tofu-world/PRODUCTION_GUIDE.md</code> · 페이지 생성 2026-12-07 11:09. 내용은 원본 마크다운을 고친 뒤 <code>tools/build_site.py</code>로 다시 만듭니다.</p></div><script>
 document.addEventListener('click',function(e){var b=e.target.closest('.copy');if(!b)return;
 var t=b.parentNode.querySelector('pre').innerText.replace(/\n$/,'');
 function ok(){b.textContent='복사됨';b.classList.add('done');setTimeout(function(){b.textContent='복사';b.classList.remove('done')},1400)}
