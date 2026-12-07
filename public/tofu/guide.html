@@ -580,12 +580,15 @@ No dialogue, no narration, no subtitles, no captions, no title cards, no logos a
 <li>
 <p><strong>업로드 준비</strong> — 썸네일과 제목·캡션을 만듭니다. 썸네일 프레임은 로테이션 규칙 6번을 따릅니다.</p>
 <ul>
-<li><strong>소리 크기 맞추기</strong> — MAGI-2 영상은 소리가 −24~−34 LUFS로 작습니다. YouTube는 큰 소리는 줄이지만 작은 소리는 키우지 않으므로, 다른 영상보다 10~20dB 작게 들립니다. 업로드 전에 −14 LUFS, 최대 −1.5dBTP로 맞춘 업로드용 파일을 만듭니다. 화면은 다시 인코딩하지 않습니다.</li>
+<li><strong>소리 크기 맞추기</strong> — MAGI-2 영상은 소리가 −24~−34 LUFS로 작습니다. YouTube는 큰 소리는 줄이지만 작은 소리는 키우지 않으므로, 다른 영상보다 10~20dB 작게 들립니다. 업로드 전에 −14 LUFS 안팎으로 맞춘 업로드용 파일을 만듭니다. 화면은 다시 인코딩하지 않습니다.</li>
 </ul>
 <p><code>bash
- ffmpeg -i "원본.mp4" -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 192k "원본 (업로드용).mp4"</code></p>
+ python3 tools/mix_bgm.py "영상/&lt;회차&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean</code></p>
+<div class="copybox"><pre>  - 전체를 같은 양만큼 키우고 큰 소리만 리미터로 누릅니다. **ffmpeg `loudnorm`을 한 번에 거는 방식은 쓰지 않습니다.** 조용한 구간을 더 키우는 자동 볼륨처럼 동작해서, 지운 "보글보글" 잡음까지 다시 키웁니다(2026-12-07 확인: 잡음을 15dB 뺀 파일이 loudnorm 뒤 1~4dB 차이로 줄었습니다).
+  - 2026-12-07 이전에 loudnorm으로 만든 업로드 파일(EP007 v2, EP008, EP009)은 다시 만듭니다.
+</pre><button type="button" class="copy">복사</button></div>
 </li>
-</ol><p class="src">원본 <code>tofu-world/PRODUCTION_GUIDE.md</code> · 페이지 생성 2026-12-07 10:42. 내용은 원본 마크다운을 고친 뒤 <code>tools/build_site.py</code>로 다시 만듭니다.</p></div><script>
+</ol><p class="src">원본 <code>tofu-world/PRODUCTION_GUIDE.md</code> · 페이지 생성 2026-12-07 10:46. 내용은 원본 마크다운을 고친 뒤 <code>tools/build_site.py</code>로 다시 만듭니다.</p></div><script>
 document.addEventListener('click',function(e){var b=e.target.closest('.copy');if(!b)return;
 var t=b.parentNode.querySelector('pre').innerText.replace(/\n$/,'');
 function ok(){b.textContent='복사됨';b.classList.add('done');setTimeout(function(){b.textContent='복사';b.classList.remove('done')},1400)}
