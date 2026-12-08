@@ -1,49 +1,163 @@
 <!doctype html><html lang="ko" class="locked"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="/drama/gate.css?v=3"><script src="/drama/gate.js?v=3"></script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@900&amp;text=TOFUWRLD%20&amp;display=swap">
 <title>채널 개요 · TOFU WORLD</title><style>
-:root{--bg:#0f1512;--panel:#18211c;--line:#2a3a31;--ink:#eef3ee;--mute:#9aaba0;--acc:#f2c14e;--acc2:#7fd1a8}
-*{box-sizing:border-box}html{scroll-padding-top:70px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;word-break:keep-all}
-.top{position:sticky;top:0;z-index:5;background:rgba(15,21,18,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.top .in{max-width:900px;margin:0 auto;padding:10px 22px;display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center;font-size:14px}
-.top a{color:var(--mute);text-decoration:none;white-space:nowrap}.top a:hover,.top a.on{color:var(--ink)}.top a.brand{color:var(--acc);font-weight:700;margin-right:6px}
-.wrap{max-width:900px;margin:0 auto;padding:30px 22px 110px}
-.crumb{font-size:14px;color:var(--mute);margin:0 0 10px}.crumb a{color:var(--acc);text-decoration:none}
-h1{font-size:30px;line-height:1.35;margin:0 0 10px}
-h2{font-size:21px;margin:46px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
-h3{font-size:17px;margin:26px 0 8px;color:var(--acc2)}h4{font-size:15.5px;margin:20px 0 6px}
-a{color:var(--acc)}code{font:13.5px ui-monospace,SFMono-Regular,Menlo,monospace;background:#0b100d;border:1px solid var(--line);border-radius:6px;padding:1px 6px}
-.tw{overflow-x:auto;margin:10px 0}
-table{width:100%;border-collapse:collapse;font-size:14.5px;background:#0b100d;border:1px solid var(--line)}
-th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mute);font-weight:600;background:#131b16;white-space:nowrap}
-tr:last-child td{border-bottom:0}td code{white-space:nowrap}
-ul,ol{padding-left:22px}li{margin:4px 0}
-blockquote{margin:14px 0;border-left:3px solid var(--acc);padding:6px 16px;background:#1c1b12;border-radius:0 10px 10px 0;color:#eadfb8}
-hr{border:0;border-top:1px dashed var(--line);margin:34px 0}
-.copybox{position:relative;margin:8px 0 14px}
-.copybox pre{font:13.5px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;background:#0b100d;border:1px solid var(--line);border-radius:10px;padding:14px 92px 14px 16px;white-space:pre-wrap;word-break:break-word;margin:0;color:#dfe9e1}
-.copybox .copy{position:absolute;top:10px;right:10px;font:600 13px inherit;font-family:inherit;color:#1a1405;background:var(--acc);border:0;border-radius:8px;padding:6px 14px;cursor:pointer}
-.copybox .copy.done{background:var(--acc2)}
-.toc{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 26px}
-.toc a{font-size:13.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 12px;background:var(--panel)}.toc a:hover{border-color:var(--acc)}
-.src{margin-top:60px;color:var(--mute);font-size:13px;border-top:1px solid var(--line);padding-top:12px}
-.hub h2{border:0;margin:34px 0 10px;font-size:15px;color:var(--mute);font-weight:600;letter-spacing:.04em}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
-a.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;color:var(--ink);text-decoration:none}
-a.card:hover,a.card:focus-visible{border-color:var(--acc);outline:none}a.card b{font-size:17px}a.card span{display:block;color:var(--mute);font-size:14px;margin-top:4px}
-a.card.main{border-color:var(--acc);background:#211d10}a.card.main b{color:var(--acc)}
-.lead{color:var(--mute);margin:0 0 8px}
-.sb{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px 12px;margin:14px 0 18px}
-.shot{margin:0}.shot .fr{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#0b100d;line-height:0}
+:root{
+  /* 배치: 위쪽 메뉴 두 줄(묶음 → 그 묶음의 문서), 본문 한 단, 넓은 화면에서는 오른쪽에 이 페이지 목차.
+     색은 채널 배너에서 가져왔다: 바다의 청록, 두부의 노란 캐리어. */
+  --paper:#fff;--bg:#f4f8f8;--soft:#eaf1f1;--line:#dbe5e6;
+  --ink:#14262b;--body:#2c4046;--mute:#5d7176;
+  --sea:#0d6f7b;--sea-soft:#e1f0f1;--sun:#f5b921;--sun-soft:#fff5d6;
+  --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+  --brand:"Nunito",var(--font);
+  --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+  --bar:56px;--page:1128px;--rail:240px;--gap:48px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--bar) + 20px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--body);font:16px/1.75 var(--font);word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+a{color:var(--sea);text-underline-offset:3px;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--sea);outline-offset:2px;border-radius:6px}
+
+/* 위쪽 메뉴 1단: 이름과 묶음 */
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.93);-webkit-backdrop-filter:saturate(1.5) blur(10px);backdrop-filter:saturate(1.5) blur(10px);border-bottom:1px solid var(--line)}
+.bar{max-width:var(--page);margin:0 auto;padding:0 20px;height:var(--bar);display:flex;align-items:stretch;gap:28px}
+.brand{display:flex;align-items:center;gap:9px;flex:none;font:900 19px/1 var(--brand);letter-spacing:.01em;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand svg{display:block;flex:none}
+.groups{display:flex;gap:2px;min-width:0;overflow-x:auto;scrollbar-width:none}
+.groups::-webkit-scrollbar{display:none}
+.g{position:relative;display:flex;flex:none}
+.g>a{display:flex;align-items:center;gap:6px;padding:3px 14px 0;font-size:15px;font-weight:600;color:var(--mute);text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent}
+.g>a:hover{color:var(--ink)}
+.g>a:focus-visible{outline-offset:-4px}
+.g.on>a{color:var(--ink);font-weight:700;border-bottom-color:var(--sun)}
+.g>a i{font-style:normal;font-size:12px;font-weight:600;color:var(--mute);background:var(--soft);border-radius:999px;min-width:20px;padding:1px 6px;text-align:center;line-height:1.5}
+.drop{display:none;position:absolute;top:100%;left:0;min-width:210px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 18px 40px -18px rgba(20,38,43,.35)}
+.drop a{display:block;padding:8px 12px;border-radius:9px;font-size:14.5px;line-height:1.5;color:var(--body);text-decoration:none;white-space:nowrap}
+.drop a:hover{background:var(--bg);color:var(--ink)}
+.drop a.on{color:var(--sea);font-weight:700}
+@media (hover:hover) and (min-width:760px){.groups{overflow:visible}.g:hover .drop,.g:focus-within .drop{display:block}}
+
+/* 위쪽 메뉴 2단: 지금 묶음의 문서 */
+.sub{background:var(--bg);border-bottom:1px solid var(--line)}
+.sub .in{max-width:var(--page);margin:0 auto;padding:9px 20px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.sub .in::-webkit-scrollbar{display:none}
+.sub a{flex:none;padding:4px 13px;border-radius:999px;font-size:14px;font-weight:500;color:var(--mute);text-decoration:none;white-space:nowrap;border:1px solid transparent}
+.sub a:hover{color:var(--ink);background:var(--soft)}
+.sub a.on{color:var(--sea);font-weight:700;background:var(--paper);border-color:#bcd9dc}
+
+/* 본문 */
+.wrap{max-width:var(--page);margin:0 auto;padding:36px 20px 120px}
+.doc{position:relative;max-width:820px}
+.crumb{display:flex;gap:8px;align-items:center;font-size:13.5px;font-weight:600;color:var(--mute);margin:0 0 10px}
+.crumb a{color:var(--mute);text-decoration:none}.crumb a:hover{color:var(--sea)}
+.crumb span{color:#b3c2c5}
+h1,h2,h3,h4{color:var(--ink);text-wrap:balance}
+h1{font-size:33px;line-height:1.3;font-weight:800;letter-spacing:-.02em;margin:0 0 20px}
+h2{font-size:23px;line-height:1.4;font-weight:800;letter-spacing:-.015em;margin:60px 0 16px;padding-top:30px;border-top:1px solid var(--line)}
+h3{font-size:18px;line-height:1.5;font-weight:700;margin:38px 0 10px}
+h4{font-size:16px;font-weight:700;margin:24px 0 6px}
+h2+h3{margin-top:18px}
+p{margin:12px 0}
+strong{font-weight:700;color:var(--ink)}
+ul,ol{padding-left:22px;margin:12px 0}li{margin:5px 0}li::marker{color:#9db0b4}
+li>ul,li>ol{margin:4px 0}
+code{font:.86em var(--mono);color:#0a515a;background:var(--soft);border-radius:5px;padding:2px 6px}
+hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+blockquote{margin:18px 0;padding:10px 18px;background:var(--sun-soft);border-left:4px solid var(--sun);border-radius:0 12px 12px 0;color:var(--ink)}
+blockquote p{margin:4px 0}
+.ep{display:inline-block;font-size:.62em;font-weight:800;line-height:1;letter-spacing:.03em;font-variant-numeric:tabular-nums;color:var(--sea);background:var(--sea-soft);border-radius:6px;padding:.45em .6em;margin-right:.65em;vertical-align:.2em}
+.when{font-size:.62em;font-weight:600;letter-spacing:0;color:var(--mute);margin-left:.7em;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* 표 */
+.tw{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.6}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;font-weight:700;color:var(--mute);background:var(--bg);white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#f9fbfb}
+td code,.nw{white-space:nowrap}
+table.shots td:first-child{width:1%;white-space:nowrap;font-weight:700;color:var(--sea);font-variant-numeric:tabular-nums}
+table.shots td:last-child{width:9.5em;font-size:13.5px;color:var(--mute)}
+
+/* 복사 상자 */
+.copybox{position:relative;margin:10px 0 18px}
+.copybox pre{margin:0;font:14.5px/1.7 var(--font);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 92px 14px 16px;white-space:pre-wrap;word-break:break-word}
+.copy{position:absolute;top:9px;right:9px;font:700 13px/1.4 var(--font);color:var(--sea);background:var(--paper);border:1px solid #bcd9dc;border-radius:8px;padding:6px 14px;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.copy:hover,.copy.done{background:var(--sea);border-color:var(--sea);color:#fff}
+
+/* 이 페이지 목차: 좁은 화면에서는 제목 아래 접힌 상자, 넓은 화면에서는 오른쪽에 붙어 따라온다 */
+.toc{margin:0 0 30px}
+.toc summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none;font-size:14px;font-weight:700;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 16px}
+.toc summary::-webkit-details-marker{display:none}
+.toc summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:translateY(-2px) rotate(45deg)}
+.toc details[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.toc ol{list-style:none;margin:10px 0 0;padding:0;font-size:14px}
+.toc li{margin:0}
+.toc a{display:block;padding:5px 14px;line-height:1.45;color:var(--mute);text-decoration:none;border-left:2px solid var(--line)}
+.toc a:hover{color:var(--ink)}
+.toc a.on{color:var(--ink);font-weight:700;border-left-color:var(--sun)}
+.toc ol ol{display:none;margin:0;font-size:13px}
+.toc ol ol a{padding-left:26px}
+.toc li.open>ol{display:block}
+.toc li.open>a{color:var(--ink);font-weight:700}
+@media (min-width:1120px){
+  .doc{margin-right:calc(var(--rail) + var(--gap))}
+  .doc.wide{margin-right:0;max-width:none}
+  .toc{position:absolute;top:0;bottom:0;left:calc(100% + var(--gap));width:var(--rail);margin:0}
+  .toc details{position:sticky;top:calc(var(--bar) + 28px);max-height:calc(100vh - var(--bar) - 56px);overflow-y:auto;scrollbar-width:thin;padding-bottom:8px}
+  .toc summary{pointer-events:none;background:none;border:0;border-radius:0;padding:0 0 10px 16px;font-size:12.5px;color:var(--mute);letter-spacing:.04em}
+  .toc summary::after{display:none}
+  .toc ol{margin-top:0}
+}
+
+/* 콘티 그림 카드 */
+.sb{display:grid;grid-template-columns:repeat(auto-fill,minmax(146px,1fr));gap:20px 12px;margin:20px 0 26px}
+.shot{margin:0}
+.shot .fr{position:relative;border-radius:12px;overflow:hidden;line-height:0;box-shadow:0 0 0 1px rgba(20,38,43,.12),0 8px 18px -10px rgba(20,38,43,.4)}
 .shot svg{display:block;width:100%;height:auto}
-.shot .no{position:absolute;top:6px;left:6px;font-size:12px;font-weight:700;line-height:1;color:#1a1405;background:var(--acc);border-radius:999px;min-width:20px;padding:4px 6px;text-align:center}
-.shot .tag{position:absolute;top:6px;right:6px;font-size:11px;font-weight:600;line-height:1;color:#fff;background:rgba(0,0,0,.62);border-radius:6px;padding:4px 6px}
-.shot figcaption{padding:7px 2px 0;font-size:13px;line-height:1.5}
-.shot figcaption b{color:var(--ink);margin-right:6px}.shot figcaption em{font-style:normal;color:var(--acc2);font-size:12px}
-.shot figcaption p{margin:3px 0 0;color:#cfd9d1}
+.shot .no{position:absolute;top:7px;left:7px;font-size:12px;font-weight:800;line-height:1;color:var(--ink);background:var(--sun);border-radius:999px;min-width:22px;padding:5px 6px;text-align:center}
+.shot .tag{position:absolute;top:7px;right:7px;font-size:11px;font-weight:600;line-height:1;color:#fff;background:rgba(20,38,43,.72);border-radius:6px;padding:4px 6px}
+.shot figcaption{padding:9px 2px 0;font-size:13px;line-height:1.55}
+.shot figcaption b{color:var(--ink);margin-right:6px;font-variant-numeric:tabular-nums}
+.shot figcaption em{font-style:normal;font-size:12px;font-weight:600;color:var(--sea)}
+.shot figcaption p{margin:3px 0 0;color:var(--body)}
+
+/* 첫 화면 */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.hero{display:block;width:100%;height:auto;aspect-ratio:4/1;object-fit:cover;border-radius:18px;background:#3d8a94}
+.lead{font-size:17px;line-height:1.7;color:var(--mute);margin:20px 0 0;max-width:42em}
+.hub section{margin-top:40px}
+.hub h2{display:flex;align-items:center;gap:14px;border:0;padding:0;margin:0 0 14px;font-size:14px;font-weight:700;letter-spacing:.02em;color:var(--mute)}
+.hub h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(252px,1fr));gap:12px}
+a.card{display:flex;flex-direction:column;gap:4px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;color:var(--ink);text-decoration:none;transition:border-color .15s,box-shadow .15s,transform .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--sea);box-shadow:0 14px 26px -18px rgba(13,111,123,.6);transform:translateY(-1px)}
+a.card b{font-size:16.5px;font-weight:700;line-height:1.45}
+a.card span{font-size:14px;line-height:1.6;color:var(--mute)}
+a.card.main{background:var(--sun-soft);border-color:#efd27a}
+a.card.main:hover,a.card.main:focus-visible{border-color:#d9a514;box-shadow:0 14px 26px -18px rgba(180,130,0,.7)}
+.src{margin-top:72px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+
+/* 잠금 화면(/drama/gate.css)을 이 사이트의 색으로 */
+#gate{background:var(--bg);color:var(--ink);font-family:var(--font)}
+#gate input{background:var(--paper);border-color:var(--line);color:var(--ink)}
+#gate button{background:var(--sea)}
+#gate input:focus-visible,#gate button:focus-visible{outline-color:var(--sea)}
+
+@media (max-width:720px){
+  .bar{padding:0 14px;gap:14px}.brand{font-size:17px}.g>a{padding:3px 10px 0;font-size:14.5px}.g>a i{display:none}
+  .sub .in{padding:8px 14px}.wrap{padding:26px 16px 90px}
+  h1{font-size:27px}h2{font-size:20.5px;margin-top:48px;padding-top:24px}h3{font-size:17px}
+  .hero{aspect-ratio:auto;height:150px;border-radius:14px}
+  th,td{padding:9px 11px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<header class="top"><nav class="in"><a class="brand" href="/tofu/">TOFU WORLD</a><a href="/tofu/captions-12.html">12월 제목·캡션</a><a href="/tofu/upload.html">업로드 가이드</a><a href="/tofu/overview.html" class=on>채널 개요</a><a href="/tofu/guide.html">제작 지침</a><a href="/tofu/conti.html">콘티 (EP009~)</a><a href="/tofu/conti-2027-01.html">2027년 1월 콘티</a><a href="/tofu/plan.html">구성 기록·계획</a><a href="/tofu/longform.html">롱폼 계획</a><a href="/tofu/research.html">AI 동물 채널 조사</a><a href="/tofu/log-2026-12.html">2026년 12월 로그</a></nav></header>
-<div class="wrap"><p class="crumb"><a href="/tofu/">TOFU WORLD</a> › 채널 개요</p><h1 id="tofu-world">TOFU WORLD</h1><nav class="toc"><a href="#콘텐츠-방향">콘텐츠 방향</a><a href="#캐릭터-시트와-첫-에피소드">캐릭터 시트와 첫 에피소드</a><a href="#newtake-프로젝트">Newtake 프로젝트</a><a href="#세계여행-강아지-콘셉트">세계여행 강아지 콘셉트</a><a href="#에피소드-구성-제안">에피소드 구성 제안</a><a href="#채널-이름-후보">채널 이름 후보</a><a href="#수익화-후보">수익화 후보</a><a href="#운영-제안">운영 제안</a></nav>
+<header class="top"><div class="bar"><a class="brand" href="/tofu/"><svg viewBox="0 0 20 25" width="17" height="21" aria-hidden="true"><rect x="6.4" y="1" width="7.2" height="6" rx="1.6" fill="none" stroke="#14262b" stroke-width="1.6"/><rect x="2" y="6" width="16" height="15.5" rx="3.2" fill="#f5b921" stroke="#14262b" stroke-width="1.5"/><path d="M7.2 9.5v8.5M12.8 9.5v8.5" stroke="#14262b" stroke-width="1.2" stroke-linecap="round" opacity=".4"/><circle cx="6" cy="23" r="1.5" fill="#14262b"/><circle cx="14" cy="23" r="1.5" fill="#14262b"/></svg>TOFU WORLD</a><nav class="groups" aria-label="문서 묶음"><div class="g"><a href="/tofu/captions-12.html">업로드<i>2</i></a><div class="drop"><a href="/tofu/captions-12.html">12월 제목·캡션</a><a href="/tofu/upload.html">업로드 가이드</a></div></div><div class="g"><a href="/tofu/conti.html">콘티<i>2</i></a><div class="drop"><a href="/tofu/conti.html">2026년 12월 콘티</a><a href="/tofu/conti-2027-01.html">2027년 1월 콘티</a></div></div><div class="g on"><a href="/tofu/overview.html">기획·지침<i>5</i></a><div class="drop"><a href="/tofu/overview.html" class=on aria-current=page>채널 개요</a><a href="/tofu/guide.html">제작 지침</a><a href="/tofu/plan.html">구성 기록·계획</a><a href="/tofu/longform.html">롱폼 계획</a><a href="/tofu/research.html">AI 동물 채널 조사</a></div></div><div class="g"><a href="/tofu/log-2026-12.html">제작 로그<i>1</i></a><div class="drop"><a href="/tofu/log-2026-12.html">2026년 12월 로그</a></div></div></nav></div></header>
+<nav class="sub" aria-label="기획·지침 문서"><div class="in"><a href="/tofu/overview.html" class=on aria-current=page>채널 개요</a><a href="/tofu/guide.html">제작 지침</a><a href="/tofu/plan.html">구성 기록·계획</a><a href="/tofu/longform.html">롱폼 계획</a><a href="/tofu/research.html">AI 동물 채널 조사</a></div></nav>
+<main class="wrap"><article class="doc"><p class="crumb"><a href="/tofu/">TOFU WORLD</a><span>›</span>기획·지침</p><h1 id="tofu-world">TOFU WORLD</h1><nav class="toc" aria-label="이 페이지 목차"><details><summary>이 페이지 목차</summary><ol><li><a href="#콘텐츠-방향">콘텐츠 방향</a></li><li><a href="#캐릭터-시트와-첫-에피소드">캐릭터 시트와 첫 에피소드</a></li><li><a href="#newtake-프로젝트">Newtake 프로젝트</a></li><li><a href="#세계여행-강아지-콘셉트">세계여행 강아지 콘셉트</a></li><li><a href="#에피소드-구성-제안">에피소드 구성 제안</a><ol><li><a href="#ep001-예시-두부의-첫-일본-여행">EP001 예시 · 두부의 첫 일본 여행</a></li></ol></li><li><a href="#채널-이름-후보">채널 이름 후보</a></li><li><a href="#수익화-후보">수익화 후보</a></li><li><a href="#운영-제안">운영 제안</a><ol><li><a href="#쇼츠-길이-선택-기준">쇼츠 길이 선택 기준</a></li><li><a href="#시리즈-운영-가이드">시리즈 운영 가이드</a></li><li><a href="#업로드와-크레딧-운영">업로드와 크레딧 운영</a></li><li><a href="#웹-문서-tofu">웹 문서 (/tofu)</a></li></ol></li></ol></details></nav><script>(function(){var d=document.querySelector('.toc details'),m=matchMedia('(min-width:1120px)');function s(){d.open=m.matches}s();m.addEventListener&&m.addEventListener('change',s)})();</script>
 <blockquote>
 <p>Small paws. Big world.</p>
 </blockquote>
@@ -70,81 +184,81 @@ a.card.main{border-color:var(--acc);background:#211d10}a.card.main b{color:var(-
 <div class="tw"><table>
 <thead>
 <tr>
-<th>항목</th>
-<th>세계여행 강아지</th>
+<th class="nw">항목</th>
+<th class="nw">세계여행 강아지</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>글로벌 접근성</td>
-<td>매우 높음</td>
+<td class="nw">글로벌 접근성</td>
+<td class="nw">매우 높음</td>
 </tr>
 <tr>
-<td>언어 장벽</td>
-<td>매우 낮음</td>
+<td class="nw">언어 장벽</td>
+<td class="nw">매우 낮음</td>
 </tr>
 <tr>
-<td>소재 확장성</td>
-<td>매우 높음</td>
+<td class="nw">소재 확장성</td>
+<td class="nw">매우 높음</td>
 </tr>
 <tr>
-<td>영상미</td>
-<td>매우 높음</td>
+<td class="nw">영상미</td>
+<td class="nw">매우 높음</td>
 </tr>
 <tr>
-<td>제작 난이도</td>
-<td>중간</td>
+<td class="nw">제작 난이도</td>
+<td class="nw">중간</td>
 </tr>
 <tr>
-<td>관광·호텔 협찬</td>
-<td>높음</td>
+<td class="nw">관광·호텔 협찬</td>
+<td class="nw">높음</td>
 </tr>
 <tr>
-<td>캐릭터 IP 확장</td>
-<td>높음</td>
+<td class="nw">캐릭터 IP 확장</td>
+<td class="nw">높음</td>
 </tr>
 <tr>
-<td>바이럴 잠재력</td>
-<td>높음</td>
+<td class="nw">바이럴 잠재력</td>
+<td class="nw">높음</td>
 </tr>
 </tbody>
 </table></div>
 <p>자기 나라가 등장하는 회차는 현지 시청자의 관심을 끌 수 있습니다. 국가별 음식, 문화, 관광지, 축제를 활용해 여행지마다 다른 이야기를 만들 수 있습니다.</p>
 <h2 id="에피소드-구성-제안">에피소드 구성 제안</h2>
 <p>여행을 중심으로, 회차마다 두부가 맛을 보고 놀거나 쉬는 순간 하나를 따라갑니다. <strong>여행 40% + 코미디 40% + 힐링 20%</strong>는 초기 구성 제안이며, 장면의 성격에 따라 비율을 조절합니다.</p>
-<h3 id="ep001-예시-두부의-첫-일본-여행">EP001 예시 · 두부의 첫 일본 여행</h3>
+<h3 id="ep001-예시-두부의-첫-일본-여행"><span class="ep">EP001</span> 예시 · 두부의 첫 일본 여행</h3>
 <div class="tw"><table>
 <thead>
 <tr>
-<th>구간</th>
-<th>역할</th>
+<th class="nw">구간</th>
+<th class="nw">역할</th>
 <th>장면</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>00–03초</td>
-<td>후킹</td>
+<td class="nw">00–03초</td>
+<td class="nw">후킹</td>
 <td>자기 몸보다 큰 캐리어를 끌고 공항에 도착한 두부.</td>
 </tr>
 <tr>
-<td>03–07초</td>
-<td>출발</td>
+<td class="nw">03–07초</td>
+<td class="nw">출발</td>
 <td>비행기 창밖을 보며 설레는 두부.</td>
 </tr>
 <tr>
-<td>07–12초</td>
-<td>여행</td>
+<td class="nw">07–12초</td>
+<td class="nw">여행</td>
 <td>시부야에서 정신없이 사진을 찍는 두부.</td>
 </tr>
 <tr>
-<td>12–20초</td>
-<td>코미디</td>
+<td class="nw">12–20초</td>
+<td class="nw">코미디</td>
 <td>자기 몸보다 큰 라멘을 주문하고 당황하는 두부.</td>
 </tr>
 <tr>
-<td>20–25초</td>
-<td>엔딩</td>
+<td class="nw">20–25초</td>
+<td class="nw">엔딩</td>
 <td>배불리 먹고 호텔에서 기절하듯 잠드는 두부.</td>
 </tr>
 </tbody>
@@ -217,41 +331,41 @@ a.card.main{border-color:var(--acc);background:#211d10}a.card.main b{color:var(-
 <div class="tw"><table>
 <thead>
 <tr>
-<th>운영 항목</th>
+<th class="nw">운영 항목</th>
 <th>제안</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>타겟</td>
+<td class="nw">타겟</td>
 <td>글로벌 전 연령층</td>
 </tr>
 <tr>
-<td>영상 스타일</td>
+<td class="nw">영상 스타일</td>
 <td>실사풍 시네마틱</td>
 </tr>
 <tr>
-<td>쇼츠 길이</td>
+<td class="nw">쇼츠 길이</td>
 <td>15~30초. 콘티를 먼저 짜고 내용에 맞춰 정합니다(아래 「쇼츠 길이 선택 기준」)</td>
 </tr>
 <tr>
-<td>대사·자막</td>
+<td class="nw">대사·자막</td>
 <td>없음</td>
 </tr>
 <tr>
-<td>도시당 에피소드</td>
+<td class="nw">도시당 에피소드</td>
 <td>12월은 5개, 1월 콘티는 10개 (도시별 시리즈, 아래 「시리즈 운영 가이드」)</td>
 </tr>
 <tr>
-<td>업로드</td>
+<td class="nw">업로드</td>
 <td>12월은 하루 1개. 1월의 속도는 정하지 않았습니다(제작자: 하루 최대 10개까지 생각)</td>
 </tr>
 <tr>
-<td>롱폼</td>
+<td class="nw">롱폼</td>
 <td>국가별 3~8분 여행기</td>
 </tr>
 <tr>
-<td>핵심 감정</td>
+<td class="nw">핵심 감정</td>
 <td><strong>응원과 애정</strong>(두부를 좋아하고 응원하게), 귀여움, 웃음, 대리만족, 힐링</td>
 </tr>
 </tbody>
@@ -353,10 +467,26 @@ a.card.main{border-color:var(--acc);background:#211d10}a.card.main b{color:var(-
 <li><strong>다시 만들기</strong> — <code>python3 tofu-world/tools/build_site.py</code>를 돌리면 <code>../plan/public/tofu/</code>에 페이지가 생깁니다. 새 달의 <code>N월_제목캡션.md</code>와 <code>logs/YYYY-MM.md</code>는 자동으로 추가됩니다.</li>
 <li><strong>배포</strong> — plan 레포에서 <code>public/tofu</code>만 커밋하고 푸시합니다. 푸시 계정은 z1nun이며, 푸시 후 fdtech2018로 되돌립니다.</li>
 </ul>
-<p>두부는 별도의 캐릭터 브랜드로 운영합니다. YouTube, Instagram, TikTok 채널 이름은 모두 <strong>TOFU WORLD</strong>입니다(2026-12-06).</p><p class="src">원본 <code>tofu-world/README.md</code> · 페이지 생성 2026-12-08 21:18. 내용은 원본 마크다운을 고친 뒤 <code>tools/build_site.py</code>로 다시 만듭니다.</p></div><script>
+<p>두부는 별도의 캐릭터 브랜드로 운영합니다. YouTube, Instagram, TikTok 채널 이름은 모두 <strong>TOFU WORLD</strong>입니다(2026-12-06).</p><p class="src">원본 <code>tofu-world/README.md</code> · 페이지 생성 2026-12-08 23:22. 내용은 원본 마크다운을 고친 뒤 <code>tools/build_site.py</code>로 다시 만듭니다.</p></article></main><script>
 document.addEventListener('click',function(e){var b=e.target.closest('.copy');if(!b)return;
 var t=b.parentNode.querySelector('pre').innerText.replace(/\n$/,'');
 function ok(){b.textContent='복사됨';b.classList.add('done');setTimeout(function(){b.textContent='복사';b.classList.remove('done')},1400)}
 if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok)}
 else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();ok()}});
+(function(){var box=document.querySelector('.toc details');if(!box)return;
+var wide=matchMedia('(min-width:1120px)'),map={},heads=[],cur=null,wait=false;
+[].forEach.call(box.querySelectorAll('a'),function(a){map[decodeURIComponent(a.getAttribute('href').slice(1))]=a});
+[].forEach.call(document.querySelectorAll('.doc h2[id],.doc h3[id]'),function(h){if(map[h.id])heads.push(h)});
+if(!heads.length)return;
+function spy(){wait=false;var pick=heads[0],i;
+for(i=0;i<heads.length;i++){if(heads[i].getBoundingClientRect().top<=96)pick=heads[i];else break}
+if(pick===cur)return;cur=pick;
+[].forEach.call(box.querySelectorAll('.on,.open'),function(n){n.classList.remove('on','open')});
+var a=map[pick.id],li=a.parentNode;a.classList.add('on');
+while(li&&li.parentNode.parentNode!==box)li=li.parentNode.parentNode;
+if(li)li.classList.add('open');
+if(wide.matches){var y=a.offsetTop;if(y<box.scrollTop+8||y>box.scrollTop+box.clientHeight-48)box.scrollTop=Math.max(0,y-box.clientHeight/2)}}
+addEventListener('scroll',function(){if(!wait){wait=true;requestAnimationFrame(spy)}},{passive:true});
+box.addEventListener('click',function(e){if(e.target.closest('a')&&!wide.matches)box.open=false});
+spy()})();
 </script></body></html>

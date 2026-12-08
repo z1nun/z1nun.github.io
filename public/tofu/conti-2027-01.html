@@ -1,49 +1,163 @@
 <!doctype html><html lang="ko" class="locked"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="/drama/gate.css?v=3"><script src="/drama/gate.js?v=3"></script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@900&amp;text=TOFUWRLD%20&amp;display=swap">
 <title>2027년 1월 콘티 · TOFU WORLD</title><style>
-:root{--bg:#0f1512;--panel:#18211c;--line:#2a3a31;--ink:#eef3ee;--mute:#9aaba0;--acc:#f2c14e;--acc2:#7fd1a8}
-*{box-sizing:border-box}html{scroll-padding-top:70px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;word-break:keep-all}
-.top{position:sticky;top:0;z-index:5;background:rgba(15,21,18,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.top .in{max-width:900px;margin:0 auto;padding:10px 22px;display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center;font-size:14px}
-.top a{color:var(--mute);text-decoration:none;white-space:nowrap}.top a:hover,.top a.on{color:var(--ink)}.top a.brand{color:var(--acc);font-weight:700;margin-right:6px}
-.wrap{max-width:900px;margin:0 auto;padding:30px 22px 110px}
-.crumb{font-size:14px;color:var(--mute);margin:0 0 10px}.crumb a{color:var(--acc);text-decoration:none}
-h1{font-size:30px;line-height:1.35;margin:0 0 10px}
-h2{font-size:21px;margin:46px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
-h3{font-size:17px;margin:26px 0 8px;color:var(--acc2)}h4{font-size:15.5px;margin:20px 0 6px}
-a{color:var(--acc)}code{font:13.5px ui-monospace,SFMono-Regular,Menlo,monospace;background:#0b100d;border:1px solid var(--line);border-radius:6px;padding:1px 6px}
-.tw{overflow-x:auto;margin:10px 0}
-table{width:100%;border-collapse:collapse;font-size:14.5px;background:#0b100d;border:1px solid var(--line)}
-th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mute);font-weight:600;background:#131b16;white-space:nowrap}
-tr:last-child td{border-bottom:0}td code{white-space:nowrap}
-ul,ol{padding-left:22px}li{margin:4px 0}
-blockquote{margin:14px 0;border-left:3px solid var(--acc);padding:6px 16px;background:#1c1b12;border-radius:0 10px 10px 0;color:#eadfb8}
-hr{border:0;border-top:1px dashed var(--line);margin:34px 0}
-.copybox{position:relative;margin:8px 0 14px}
-.copybox pre{font:13.5px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;background:#0b100d;border:1px solid var(--line);border-radius:10px;padding:14px 92px 14px 16px;white-space:pre-wrap;word-break:break-word;margin:0;color:#dfe9e1}
-.copybox .copy{position:absolute;top:10px;right:10px;font:600 13px inherit;font-family:inherit;color:#1a1405;background:var(--acc);border:0;border-radius:8px;padding:6px 14px;cursor:pointer}
-.copybox .copy.done{background:var(--acc2)}
-.toc{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 26px}
-.toc a{font-size:13.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 12px;background:var(--panel)}.toc a:hover{border-color:var(--acc)}
-.src{margin-top:60px;color:var(--mute);font-size:13px;border-top:1px solid var(--line);padding-top:12px}
-.hub h2{border:0;margin:34px 0 10px;font-size:15px;color:var(--mute);font-weight:600;letter-spacing:.04em}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
-a.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;color:var(--ink);text-decoration:none}
-a.card:hover,a.card:focus-visible{border-color:var(--acc);outline:none}a.card b{font-size:17px}a.card span{display:block;color:var(--mute);font-size:14px;margin-top:4px}
-a.card.main{border-color:var(--acc);background:#211d10}a.card.main b{color:var(--acc)}
-.lead{color:var(--mute);margin:0 0 8px}
-.sb{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px 12px;margin:14px 0 18px}
-.shot{margin:0}.shot .fr{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#0b100d;line-height:0}
+:root{
+  /* 배치: 위쪽 메뉴 두 줄(묶음 → 그 묶음의 문서), 본문 한 단, 넓은 화면에서는 오른쪽에 이 페이지 목차.
+     색은 채널 배너에서 가져왔다: 바다의 청록, 두부의 노란 캐리어. */
+  --paper:#fff;--bg:#f4f8f8;--soft:#eaf1f1;--line:#dbe5e6;
+  --ink:#14262b;--body:#2c4046;--mute:#5d7176;
+  --sea:#0d6f7b;--sea-soft:#e1f0f1;--sun:#f5b921;--sun-soft:#fff5d6;
+  --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+  --brand:"Nunito",var(--font);
+  --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+  --bar:56px;--page:1128px;--rail:240px;--gap:48px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--bar) + 20px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--body);font:16px/1.75 var(--font);word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+a{color:var(--sea);text-underline-offset:3px;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--sea);outline-offset:2px;border-radius:6px}
+
+/* 위쪽 메뉴 1단: 이름과 묶음 */
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.93);-webkit-backdrop-filter:saturate(1.5) blur(10px);backdrop-filter:saturate(1.5) blur(10px);border-bottom:1px solid var(--line)}
+.bar{max-width:var(--page);margin:0 auto;padding:0 20px;height:var(--bar);display:flex;align-items:stretch;gap:28px}
+.brand{display:flex;align-items:center;gap:9px;flex:none;font:900 19px/1 var(--brand);letter-spacing:.01em;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand svg{display:block;flex:none}
+.groups{display:flex;gap:2px;min-width:0;overflow-x:auto;scrollbar-width:none}
+.groups::-webkit-scrollbar{display:none}
+.g{position:relative;display:flex;flex:none}
+.g>a{display:flex;align-items:center;gap:6px;padding:3px 14px 0;font-size:15px;font-weight:600;color:var(--mute);text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent}
+.g>a:hover{color:var(--ink)}
+.g>a:focus-visible{outline-offset:-4px}
+.g.on>a{color:var(--ink);font-weight:700;border-bottom-color:var(--sun)}
+.g>a i{font-style:normal;font-size:12px;font-weight:600;color:var(--mute);background:var(--soft);border-radius:999px;min-width:20px;padding:1px 6px;text-align:center;line-height:1.5}
+.drop{display:none;position:absolute;top:100%;left:0;min-width:210px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 18px 40px -18px rgba(20,38,43,.35)}
+.drop a{display:block;padding:8px 12px;border-radius:9px;font-size:14.5px;line-height:1.5;color:var(--body);text-decoration:none;white-space:nowrap}
+.drop a:hover{background:var(--bg);color:var(--ink)}
+.drop a.on{color:var(--sea);font-weight:700}
+@media (hover:hover) and (min-width:760px){.groups{overflow:visible}.g:hover .drop,.g:focus-within .drop{display:block}}
+
+/* 위쪽 메뉴 2단: 지금 묶음의 문서 */
+.sub{background:var(--bg);border-bottom:1px solid var(--line)}
+.sub .in{max-width:var(--page);margin:0 auto;padding:9px 20px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.sub .in::-webkit-scrollbar{display:none}
+.sub a{flex:none;padding:4px 13px;border-radius:999px;font-size:14px;font-weight:500;color:var(--mute);text-decoration:none;white-space:nowrap;border:1px solid transparent}
+.sub a:hover{color:var(--ink);background:var(--soft)}
+.sub a.on{color:var(--sea);font-weight:700;background:var(--paper);border-color:#bcd9dc}
+
+/* 본문 */
+.wrap{max-width:var(--page);margin:0 auto;padding:36px 20px 120px}
+.doc{position:relative;max-width:820px}
+.crumb{display:flex;gap:8px;align-items:center;font-size:13.5px;font-weight:600;color:var(--mute);margin:0 0 10px}
+.crumb a{color:var(--mute);text-decoration:none}.crumb a:hover{color:var(--sea)}
+.crumb span{color:#b3c2c5}
+h1,h2,h3,h4{color:var(--ink);text-wrap:balance}
+h1{font-size:33px;line-height:1.3;font-weight:800;letter-spacing:-.02em;margin:0 0 20px}
+h2{font-size:23px;line-height:1.4;font-weight:800;letter-spacing:-.015em;margin:60px 0 16px;padding-top:30px;border-top:1px solid var(--line)}
+h3{font-size:18px;line-height:1.5;font-weight:700;margin:38px 0 10px}
+h4{font-size:16px;font-weight:700;margin:24px 0 6px}
+h2+h3{margin-top:18px}
+p{margin:12px 0}
+strong{font-weight:700;color:var(--ink)}
+ul,ol{padding-left:22px;margin:12px 0}li{margin:5px 0}li::marker{color:#9db0b4}
+li>ul,li>ol{margin:4px 0}
+code{font:.86em var(--mono);color:#0a515a;background:var(--soft);border-radius:5px;padding:2px 6px}
+hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+blockquote{margin:18px 0;padding:10px 18px;background:var(--sun-soft);border-left:4px solid var(--sun);border-radius:0 12px 12px 0;color:var(--ink)}
+blockquote p{margin:4px 0}
+.ep{display:inline-block;font-size:.62em;font-weight:800;line-height:1;letter-spacing:.03em;font-variant-numeric:tabular-nums;color:var(--sea);background:var(--sea-soft);border-radius:6px;padding:.45em .6em;margin-right:.65em;vertical-align:.2em}
+.when{font-size:.62em;font-weight:600;letter-spacing:0;color:var(--mute);margin-left:.7em;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* 표 */
+.tw{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.6}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;font-weight:700;color:var(--mute);background:var(--bg);white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#f9fbfb}
+td code,.nw{white-space:nowrap}
+table.shots td:first-child{width:1%;white-space:nowrap;font-weight:700;color:var(--sea);font-variant-numeric:tabular-nums}
+table.shots td:last-child{width:9.5em;font-size:13.5px;color:var(--mute)}
+
+/* 복사 상자 */
+.copybox{position:relative;margin:10px 0 18px}
+.copybox pre{margin:0;font:14.5px/1.7 var(--font);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 92px 14px 16px;white-space:pre-wrap;word-break:break-word}
+.copy{position:absolute;top:9px;right:9px;font:700 13px/1.4 var(--font);color:var(--sea);background:var(--paper);border:1px solid #bcd9dc;border-radius:8px;padding:6px 14px;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.copy:hover,.copy.done{background:var(--sea);border-color:var(--sea);color:#fff}
+
+/* 이 페이지 목차: 좁은 화면에서는 제목 아래 접힌 상자, 넓은 화면에서는 오른쪽에 붙어 따라온다 */
+.toc{margin:0 0 30px}
+.toc summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none;font-size:14px;font-weight:700;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 16px}
+.toc summary::-webkit-details-marker{display:none}
+.toc summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:translateY(-2px) rotate(45deg)}
+.toc details[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.toc ol{list-style:none;margin:10px 0 0;padding:0;font-size:14px}
+.toc li{margin:0}
+.toc a{display:block;padding:5px 14px;line-height:1.45;color:var(--mute);text-decoration:none;border-left:2px solid var(--line)}
+.toc a:hover{color:var(--ink)}
+.toc a.on{color:var(--ink);font-weight:700;border-left-color:var(--sun)}
+.toc ol ol{display:none;margin:0;font-size:13px}
+.toc ol ol a{padding-left:26px}
+.toc li.open>ol{display:block}
+.toc li.open>a{color:var(--ink);font-weight:700}
+@media (min-width:1120px){
+  .doc{margin-right:calc(var(--rail) + var(--gap))}
+  .doc.wide{margin-right:0;max-width:none}
+  .toc{position:absolute;top:0;bottom:0;left:calc(100% + var(--gap));width:var(--rail);margin:0}
+  .toc details{position:sticky;top:calc(var(--bar) + 28px);max-height:calc(100vh - var(--bar) - 56px);overflow-y:auto;scrollbar-width:thin;padding-bottom:8px}
+  .toc summary{pointer-events:none;background:none;border:0;border-radius:0;padding:0 0 10px 16px;font-size:12.5px;color:var(--mute);letter-spacing:.04em}
+  .toc summary::after{display:none}
+  .toc ol{margin-top:0}
+}
+
+/* 콘티 그림 카드 */
+.sb{display:grid;grid-template-columns:repeat(auto-fill,minmax(146px,1fr));gap:20px 12px;margin:20px 0 26px}
+.shot{margin:0}
+.shot .fr{position:relative;border-radius:12px;overflow:hidden;line-height:0;box-shadow:0 0 0 1px rgba(20,38,43,.12),0 8px 18px -10px rgba(20,38,43,.4)}
 .shot svg{display:block;width:100%;height:auto}
-.shot .no{position:absolute;top:6px;left:6px;font-size:12px;font-weight:700;line-height:1;color:#1a1405;background:var(--acc);border-radius:999px;min-width:20px;padding:4px 6px;text-align:center}
-.shot .tag{position:absolute;top:6px;right:6px;font-size:11px;font-weight:600;line-height:1;color:#fff;background:rgba(0,0,0,.62);border-radius:6px;padding:4px 6px}
-.shot figcaption{padding:7px 2px 0;font-size:13px;line-height:1.5}
-.shot figcaption b{color:var(--ink);margin-right:6px}.shot figcaption em{font-style:normal;color:var(--acc2);font-size:12px}
-.shot figcaption p{margin:3px 0 0;color:#cfd9d1}
+.shot .no{position:absolute;top:7px;left:7px;font-size:12px;font-weight:800;line-height:1;color:var(--ink);background:var(--sun);border-radius:999px;min-width:22px;padding:5px 6px;text-align:center}
+.shot .tag{position:absolute;top:7px;right:7px;font-size:11px;font-weight:600;line-height:1;color:#fff;background:rgba(20,38,43,.72);border-radius:6px;padding:4px 6px}
+.shot figcaption{padding:9px 2px 0;font-size:13px;line-height:1.55}
+.shot figcaption b{color:var(--ink);margin-right:6px;font-variant-numeric:tabular-nums}
+.shot figcaption em{font-style:normal;font-size:12px;font-weight:600;color:var(--sea)}
+.shot figcaption p{margin:3px 0 0;color:var(--body)}
+
+/* 첫 화면 */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.hero{display:block;width:100%;height:auto;aspect-ratio:4/1;object-fit:cover;border-radius:18px;background:#3d8a94}
+.lead{font-size:17px;line-height:1.7;color:var(--mute);margin:20px 0 0;max-width:42em}
+.hub section{margin-top:40px}
+.hub h2{display:flex;align-items:center;gap:14px;border:0;padding:0;margin:0 0 14px;font-size:14px;font-weight:700;letter-spacing:.02em;color:var(--mute)}
+.hub h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(252px,1fr));gap:12px}
+a.card{display:flex;flex-direction:column;gap:4px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;color:var(--ink);text-decoration:none;transition:border-color .15s,box-shadow .15s,transform .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--sea);box-shadow:0 14px 26px -18px rgba(13,111,123,.6);transform:translateY(-1px)}
+a.card b{font-size:16.5px;font-weight:700;line-height:1.45}
+a.card span{font-size:14px;line-height:1.6;color:var(--mute)}
+a.card.main{background:var(--sun-soft);border-color:#efd27a}
+a.card.main:hover,a.card.main:focus-visible{border-color:#d9a514;box-shadow:0 14px 26px -18px rgba(180,130,0,.7)}
+.src{margin-top:72px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+
+/* 잠금 화면(/drama/gate.css)을 이 사이트의 색으로 */
+#gate{background:var(--bg);color:var(--ink);font-family:var(--font)}
+#gate input{background:var(--paper);border-color:var(--line);color:var(--ink)}
+#gate button{background:var(--sea)}
+#gate input:focus-visible,#gate button:focus-visible{outline-color:var(--sea)}
+
+@media (max-width:720px){
+  .bar{padding:0 14px;gap:14px}.brand{font-size:17px}.g>a{padding:3px 10px 0;font-size:14.5px}.g>a i{display:none}
+  .sub .in{padding:8px 14px}.wrap{padding:26px 16px 90px}
+  h1{font-size:27px}h2{font-size:20.5px;margin-top:48px;padding-top:24px}h3{font-size:17px}
+  .hero{aspect-ratio:auto;height:150px;border-radius:14px}
+  th,td{padding:9px 11px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<header class="top"><nav class="in"><a class="brand" href="/tofu/">TOFU WORLD</a><a href="/tofu/captions-12.html">12월 제목·캡션</a><a href="/tofu/upload.html">업로드 가이드</a><a href="/tofu/overview.html">채널 개요</a><a href="/tofu/guide.html">제작 지침</a><a href="/tofu/conti.html">콘티 (EP009~)</a><a href="/tofu/conti-2027-01.html" class=on>2027년 1월 콘티</a><a href="/tofu/plan.html">구성 기록·계획</a><a href="/tofu/longform.html">롱폼 계획</a><a href="/tofu/research.html">AI 동물 채널 조사</a><a href="/tofu/log-2026-12.html">2026년 12월 로그</a></nav></header>
-<div class="wrap"><p class="crumb"><a href="/tofu/">TOFU WORLD</a> › 2027년 1월 콘티</p><h1 id="tofu-world-2027년-1월-콘티">TOFU WORLD · 2027년 1월 콘티</h1><nav class="toc"><a href="#128-점검에서-바뀐-것">12/8 점검에서 바뀐 것</a><a href="#아직-확인하지-못한-것">아직 확인하지 못한 것</a><a href="#한눈에-보기">한눈에 보기</a><a href="#서울-새해">서울 · 새해</a><a href="#삿포로">삿포로</a><a href="#시드니">시드니</a><a href="#방콕">방콕</a><a href="#로마">로마</a><a href="#스위스-알프스">스위스 알프스</a><a href="#암스테르담">암스테르담</a><a href="#정해-주실-것">정해 주실 것</a></nav>
+<header class="top"><div class="bar"><a class="brand" href="/tofu/"><svg viewBox="0 0 20 25" width="17" height="21" aria-hidden="true"><rect x="6.4" y="1" width="7.2" height="6" rx="1.6" fill="none" stroke="#14262b" stroke-width="1.6"/><rect x="2" y="6" width="16" height="15.5" rx="3.2" fill="#f5b921" stroke="#14262b" stroke-width="1.5"/><path d="M7.2 9.5v8.5M12.8 9.5v8.5" stroke="#14262b" stroke-width="1.2" stroke-linecap="round" opacity=".4"/><circle cx="6" cy="23" r="1.5" fill="#14262b"/><circle cx="14" cy="23" r="1.5" fill="#14262b"/></svg>TOFU WORLD</a><nav class="groups" aria-label="문서 묶음"><div class="g"><a href="/tofu/captions-12.html">업로드<i>2</i></a><div class="drop"><a href="/tofu/captions-12.html">12월 제목·캡션</a><a href="/tofu/upload.html">업로드 가이드</a></div></div><div class="g on"><a href="/tofu/conti.html">콘티<i>2</i></a><div class="drop"><a href="/tofu/conti.html">2026년 12월 콘티</a><a href="/tofu/conti-2027-01.html" class=on aria-current=page>2027년 1월 콘티</a></div></div><div class="g"><a href="/tofu/overview.html">기획·지침<i>5</i></a><div class="drop"><a href="/tofu/overview.html">채널 개요</a><a href="/tofu/guide.html">제작 지침</a><a href="/tofu/plan.html">구성 기록·계획</a><a href="/tofu/longform.html">롱폼 계획</a><a href="/tofu/research.html">AI 동물 채널 조사</a></div></div><div class="g"><a href="/tofu/log-2026-12.html">제작 로그<i>1</i></a><div class="drop"><a href="/tofu/log-2026-12.html">2026년 12월 로그</a></div></div></nav></div></header>
+<nav class="sub" aria-label="콘티 문서"><div class="in"><a href="/tofu/conti.html">2026년 12월 콘티</a><a href="/tofu/conti-2027-01.html" class=on aria-current=page>2027년 1월 콘티</a></div></nav>
+<main class="wrap"><article class="doc"><p class="crumb"><a href="/tofu/">TOFU WORLD</a><span>›</span>콘티</p><h1 id="tofu-world-2027년-1월-콘티">TOFU WORLD · 2027년 1월 콘티</h1><nav class="toc" aria-label="이 페이지 목차"><details><summary>이 페이지 목차</summary><ol><li><a href="#128-점검에서-바뀐-것">12/8 점검에서 바뀐 것</a></li><li><a href="#아직-확인하지-못한-것">아직 확인하지 못한 것</a></li><li><a href="#한눈에-보기">한눈에 보기</a></li><li><a href="#서울-새해">서울 · 새해</a><ol><li><a href="#ep032-서울-새해-첫-해를-기다리는-두부">EP032 · 서울 · 새해 첫 해를 기다리는 두부</a></li><li><a href="#ep033-서울-한복-입고-세배하는-두부">EP033 · 서울 · 한복 입고 세배하는 두부</a></li></ol></li><li><a href="#삿포로">삿포로</a><ol><li><a href="#ep034-서울-삿포로-이동편">EP034 · 서울 → 삿포로 · 이동편</a></li><li><a href="#ep035-삿포로-머리-없는-눈사람을-완성하는-두부">EP035 · 삿포로 · 머리 없는 눈사람을 완성하는 두부</a></li><li><a href="#ep036-삿포로-깊은-눈밭을-건너는-두부">EP036 · 삿포로 · 깊은 눈밭을 건너는 두부</a></li><li><a href="#ep037-삿포로-라멘집-줄에-선-두부">EP037 · 삿포로 · 라멘집 줄에 선 두부</a></li><li><a href="#ep038-삿포로-노면전차를-놓칠-뻔한-두부">EP038 · 삿포로 · 노면전차를 놓칠 뻔한 두부</a></li><li><a href="#ep039-삿포로-얼음-미끄럼틀-앞의-두부">EP039 · 삿포로 · 얼음 미끄럼틀 앞의 두부</a></li><li><a href="#ep040-삿포로-눈-등불을-지키는-두부">EP040 · 삿포로 · 눈 등불을 지키는 두부</a></li><li><a href="#ep041-삿포로-썰매를-끌고-언덕을-오르는-두부">EP041 · 삿포로 · 썰매를 끌고 언덕을 오르는 두부</a></li><li><a href="#ep042-삿포로-처마-밑의-두부">EP042 · 삿포로 · 처마 밑의 두부</a></li><li><a href="#ep043-삿포로-눈집에-들어가고-싶은-두부">EP043 · 삿포로 · 눈집에 들어가고 싶은 두부</a></li></ol></li><li><a href="#시드니">시드니</a><ol><li><a href="#ep044-삿포로-시드니-이동편">EP044 · 삿포로 → 시드니 · 이동편</a></li><li><a href="#ep045-시드니-파도와-술래잡기하는-두부">EP045 · 시드니 · 파도와 술래잡기하는 두부</a></li><li><a href="#ep046-시드니-모래성을-지켜-주는-두부">EP046 · 시드니 · 모래성을 지켜 주는 두부</a></li><li><a href="#ep047-시드니-서핑보드에-올라탄-두부">EP047 · 시드니 · 서핑보드에 올라탄 두부</a></li><li><a href="#ep048-시드니-페리-뱃머리의-두부">EP048 · 시드니 · 페리 뱃머리의 두부</a></li><li><a href="#ep049-시드니-아이스크림이-녹기-전에">EP049 · 시드니 · 아이스크림이 녹기 전에</a></li><li><a href="#ep050-시드니-비치타월-자리를-잡는-두부">EP050 · 시드니 · 비치타월 자리를 잡는 두부</a></li><li><a href="#ep051-시드니-돌아오는-부메랑을-잡는-두부">EP051 · 시드니 · 돌아오는 부메랑을 잡는 두부</a></li><li><a href="#ep052-시드니-모래에-박힌-수레를-밀어-주는-두부">EP052 · 시드니 · 모래에 박힌 수레를 밀어 주는 두부</a></li><li><a href="#ep053-시드니-모래-속-보물을-찾는-두부">EP053 · 시드니 · 모래 속 보물을 찾는 두부</a></li></ol></li><li><a href="#방콕">방콕</a><ol><li><a href="#ep054-시드니-방콕-이동편">EP054 · 시드니 → 방콕 · 이동편</a></li><li><a href="#ep055-방콕-수상시장에서-망고를-받아-낸-두부">EP055 · 방콕 · 수상시장에서 망고를 받아 낸 두부</a></li><li><a href="#ep056-방콕-사원의-작은-종을-울리는-두부">EP056 · 방콕 · 사원의 작은 종을 울리는 두부</a></li><li><a href="#ep057-방콕-긴-사원-계단을-오르는-두부">EP057 · 방콕 · 긴 사원 계단을 오르는 두부</a></li><li><a href="#ep058-방콕-코코넛을-옮기는-두부">EP058 · 방콕 · 코코넛을 옮기는 두부</a></li><li><a href="#ep059-방콕-소나기를-피하는-두부">EP059 · 방콕 · 소나기를 피하는 두부</a></li><li><a href="#ep060-방콕-선풍기-바람을-붙잡는-두부">EP060 · 방콕 · 선풍기 바람을 붙잡는 두부</a></li><li><a href="#ep061-방콕-뾰족한-과일-앞의-두부">EP061 · 방콕 · 뾰족한 과일 앞의 두부</a></li><li><a href="#ep062-방콕-걸린-꽃등을-띄워-주는-두부">EP062 · 방콕 · 걸린 꽃등을 띄워 주는 두부</a></li><li><a href="#ep063-방콕-야시장-고리-던지기">EP063 · 방콕 · 야시장 고리 던지기</a></li></ol></li><li><a href="#로마">로마</a><ol><li><a href="#ep064-방콕-로마-이동편">EP064 · 방콕 → 로마 · 이동편</a></li><li><a href="#ep065-로마-스쿠터-바구니에-탄-두부">EP065 · 로마 · 스쿠터 바구니에 탄 두부</a></li><li><a href="#ep066-로마-떨어진-양말을-돌려주는-두부">EP066 · 로마 · 떨어진 양말을 돌려주는 두부</a></li><li><a href="#ep067-로마-분수에-동전을-넣는-두부">EP067 · 로마 · 분수에 동전을 넣는 두부</a></li><li><a href="#ep068-로마-피자-가게-창-앞의-두부">EP068 · 로마 · 피자 가게 창 앞의 두부</a></li><li><a href="#ep069-로마-돌-얼굴-앞의-두부">EP069 · 로마 · 돌 얼굴 앞의 두부</a></li><li><a href="#ep070-로마-거리-화가의-모델이-된-두부">EP070 · 로마 · 거리 화가의 모델이 된 두부</a></li><li><a href="#ep071-로마-골목-식수대의-두부">EP071 · 로마 · 골목 식수대의 두부</a></li><li><a href="#ep072-로마-날아가는-풍선을-붙잡는-두부">EP072 · 로마 · 날아가는 풍선을 붙잡는 두부</a></li><li><a href="#ep073-로마-긴-면-한-가닥과-두부">EP073 · 로마 · 긴 면 한 가닥과 두부</a></li></ol></li><li><a href="#스위스-알프스">스위스 알프스</a><ol><li><a href="#ep074-로마-스위스-알프스-이동편">EP074 · 로마 → 스위스 알프스 · 이동편</a></li><li><a href="#ep075-스위스-알프스-케이블카를-탄-두부">EP075 · 스위스 알프스 · 케이블카를 탄 두부</a></li><li><a href="#ep076-스위스-알프스-장작을-나르는-두부">EP076 · 스위스 알프스 · 장작을 나르는 두부</a></li><li><a href="#ep077-스위스-알프스-발자국을-따라가는-두부">EP077 · 스위스 알프스 · 발자국을 따라가는 두부</a></li><li><a href="#ep078-스위스-알프스-큰-놋쇠-방울을-건-두부">EP078 · 스위스 알프스 · 큰 놋쇠 방울을 건 두부</a></li><li><a href="#ep079-스위스-알프스-망원경을-들여다보는-두부">EP079 · 스위스 알프스 · 망원경을 들여다보는 두부</a></li><li><a href="#ep080-스위스-알프스-긴-나무-나팔과-두부">EP080 · 스위스 알프스 · 긴 나무 나팔과 두부</a></li><li><a href="#ep081-스위스-알프스-눈-위에-무늬를-그리는-두부">EP081 · 스위스 알프스 · 눈 위에 무늬를 그리는 두부</a></li><li><a href="#ep082-스위스-알프스-고드름에-닿고-싶은-두부">EP082 · 스위스 알프스 · 고드름에 닿고 싶은 두부</a></li><li><a href="#ep083-스위스-알프스-문-앞-눈길을-내-주는-두부">EP083 · 스위스 알프스 · 문 앞 눈길을 내 주는 두부</a></li></ol></li><li><a href="#암스테르담">암스테르담</a><ol><li><a href="#ep084-스위스-알프스-암스테르담-이동편">EP084 · 스위스 알프스 → 암스테르담 · 이동편</a></li><li><a href="#ep085-암스테르담-떨어진-튤립을-바구니에-꽂아-주는-두부">EP085 · 암스테르담 · 떨어진 튤립을 바구니에 꽂아 주는 두부</a></li><li><a href="#ep086-암스테르담-운하-보트의-선장-두부">EP086 · 암스테르담 · 운하 보트의 선장 두부</a></li><li><a href="#ep087-암스테르담-올라가는-다리-앞의-두부">EP087 · 암스테르담 · 올라가는 다리 앞의 두부</a></li><li><a href="#ep088-암스테르담-나막신을-신은-두부">EP088 · 암스테르담 · 나막신을 신은 두부</a></li><li><a href="#ep089-암스테르담-풍차-그림자를-쫓는-두부">EP089 · 암스테르담 · 풍차 그림자를 쫓는 두부</a></li><li><a href="#ep090-암스테르담-굴러가는-치즈-바퀴를-막는-두부">EP090 · 암스테르담 · 굴러가는 치즈 바퀴를 막는 두부</a></li><li><a href="#ep091-암스테르담-가파른-계단을-오르는-두부">EP091 · 암스테르담 · 가파른 계단을 오르는 두부</a></li><li><a href="#ep092-암스테르담-꽃밭에서-바람개비를-찾는-두부">EP092 · 암스테르담 · 꽃밭에서 바람개비를 찾는 두부</a></li><li><a href="#ep093-암스테르담-빈-꽃병에-튤립을-꽂는-두부">EP093 · 암스테르담 · 빈 꽃병에 튤립을 꽂는 두부</a></li></ol></li><li><a href="#정해-주실-것">정해 주실 것</a></li></ol></details></nav><script>(function(){var d=document.querySelector('.toc details'),m=matchMedia('(min-width:1120px)');function s(){d.open=m.matches}s();m.addEventListener&&m.addEventListener('change',s)})();</script>
 <blockquote>
 <p>최종 수정: 2026-12-08 (같은 날 점검에서 다시 썼습니다)
 제작자 확인용입니다. 영상은 아직 한 편도 생성하지 않았습니다.</p>
@@ -80,69 +194,69 @@ a.card.main{border-color:var(--acc);background:#211d10}a.card.main b{color:var(-
 <div class="tw"><table>
 <thead>
 <tr>
-<th>도시</th>
+<th class="nw">도시</th>
 <th>회차</th>
-<th>편수</th>
-<th>길이 합계</th>
-<th>크레딧</th>
+<th class="nw">편수</th>
+<th class="nw">길이 합계</th>
+<th class="nw">크레딧</th>
 <th>다음 도시 예고 소품</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>서울 · 새해</td>
+<td class="nw">서울 · 새해</td>
 <td>EP032~EP033</td>
-<td>2</td>
-<td>35초</td>
-<td>420</td>
+<td class="nw">2</td>
+<td class="nw">35초</td>
+<td class="nw">420</td>
 <td>털모자 (EP033)</td>
 </tr>
 <tr>
-<td>삿포로</td>
+<td class="nw">삿포로</td>
 <td>EP034~EP043</td>
-<td>10</td>
-<td>185초</td>
-<td>2,220</td>
+<td class="nw">10</td>
+<td class="nw">185초</td>
+<td class="nw">2,220</td>
 <td>밀짚모자 (EP043)</td>
 </tr>
 <tr>
-<td>시드니</td>
+<td class="nw">시드니</td>
 <td>EP044~EP053</td>
-<td>10</td>
-<td>180초</td>
-<td>2,160</td>
+<td class="nw">10</td>
+<td class="nw">180초</td>
+<td class="nw">2,160</td>
 <td>삼륜차 장난감 (EP053)</td>
 </tr>
 <tr>
-<td>방콕</td>
+<td class="nw">방콕</td>
 <td>EP054~EP063</td>
-<td>10</td>
-<td>180초</td>
-<td>2,160</td>
+<td class="nw">10</td>
+<td class="nw">180초</td>
+<td class="nw">2,160</td>
 <td>민트색 스쿠터 장난감 (EP063)</td>
 </tr>
 <tr>
-<td>로마</td>
+<td class="nw">로마</td>
 <td>EP064~EP073</td>
-<td>10</td>
-<td>180초</td>
-<td>2,160</td>
+<td class="nw">10</td>
+<td class="nw">180초</td>
+<td class="nw">2,160</td>
 <td>빨간 끈의 작은 방울 (EP073)</td>
 </tr>
 <tr>
-<td>스위스 알프스</td>
+<td class="nw">스위스 알프스</td>
 <td>EP074~EP083</td>
-<td>10</td>
-<td>180초</td>
-<td>2,160</td>
+<td class="nw">10</td>
+<td class="nw">180초</td>
+<td class="nw">2,160</td>
 <td>바람개비 (EP083)</td>
 </tr>
 <tr>
-<td>암스테르담</td>
+<td class="nw">암스테르담</td>
 <td>EP084~EP093</td>
-<td>10</td>
-<td>175초</td>
-<td>2,100</td>
+<td class="nw">10</td>
+<td class="nw">175초</td>
+<td class="nw">2,100</td>
 <td>2월 첫 도시가 정해지면 (EP093)</td>
 </tr>
 </tbody>
@@ -151,571 +265,571 @@ a.card.main{border-color:var(--acc);background:#211d10}a.card.main b{color:var(-
 <div class="tw"><table>
 <thead>
 <tr>
-<th>회차</th>
-<th>도시</th>
+<th class="nw">회차</th>
+<th class="nw">도시</th>
 <th>제목</th>
-<th>구성</th>
-<th>길이</th>
+<th class="nw">구성</th>
+<th class="nw">길이</th>
 <th>응원 장치</th>
 <th>끝까지 보게 하는 질문</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>EP032</td>
-<td>서울</td>
+<td class="nw">EP032</td>
+<td class="nw">서울</td>
 <td>새해 첫 해를 기다리는 두부</td>
-<td>G ⓓ ④</td>
-<td>20초</td>
+<td class="nw">G ⓓ ④</td>
+<td class="nw">20초</td>
 <td>도전+약한 순간</td>
 <td>해가 뜰 때까지 버틸 수 있을까?</td>
 </tr>
 <tr>
-<td>EP033</td>
-<td>서울</td>
+<td class="nw">EP033</td>
+<td class="nw">서울</td>
 <td>한복 입고 세배하는 두부</td>
-<td>L ⓖ ⑥</td>
-<td>15초</td>
+<td class="nw">L ⓖ ⑥</td>
+<td class="nw">15초</td>
 <td>도전</td>
 <td>절을 제대로 할 수 있을까?</td>
 </tr>
 <tr>
-<td>EP034</td>
-<td>삿포로</td>
+<td class="nw">EP034</td>
+<td class="nw">삿포로</td>
 <td>이동편 · 서울 → 삿포로</td>
-<td>F ⓓ ⑦</td>
-<td>25초</td>
+<td class="nw">F ⓓ ⑦</td>
+<td class="nw">25초</td>
 <td>도전</td>
 <td>가방이 닫힐까? 어디로 갈까?</td>
 </tr>
 <tr>
-<td>EP035</td>
-<td>삿포로</td>
+<td class="nw">EP035</td>
+<td class="nw">삿포로</td>
 <td>머리 없는 눈사람을 완성하는 두부</td>
-<td>A ⓕ ④</td>
-<td>20초</td>
+<td class="nw">A ⓕ ④</td>
+<td class="nw">20초</td>
 <td>도전+착한 마음</td>
 <td>눈사람의 머리를 올려 줄 수 있을까?</td>
 </tr>
 <tr>
-<td>EP036</td>
-<td>삿포로</td>
+<td class="nw">EP036</td>
+<td class="nw">삿포로</td>
 <td>깊은 눈밭을 건너는 두부</td>
-<td>I ⓓ ①</td>
-<td>15초</td>
+<td class="nw">I ⓓ ①</td>
+<td class="nw">15초</td>
 <td>도전</td>
 <td>눈밭을 건너 모자를 찾아올 수 있을까?</td>
 </tr>
 <tr>
-<td>EP037</td>
-<td>삿포로</td>
+<td class="nw">EP037</td>
+<td class="nw">삿포로</td>
 <td>라멘집 줄에 선 두부</td>
-<td>E ⓑ ⑤</td>
-<td>20초</td>
+<td class="nw">E ⓑ ⑤</td>
+<td class="nw">20초</td>
 <td>약한 순간+도전 · 간식</td>
 <td>따뜻한 가게에 들어갈 수 있을까?</td>
 </tr>
 <tr>
-<td>EP038</td>
-<td>삿포로</td>
+<td class="nw">EP038</td>
+<td class="nw">삿포로</td>
 <td>노면전차를 놓칠 뻔한 두부</td>
-<td>F ⓔ ④</td>
-<td>15초</td>
+<td class="nw">F ⓔ ④</td>
+<td class="nw">15초</td>
 <td>도전</td>
 <td>전차를 탈 수 있을까?</td>
 </tr>
 <tr>
-<td>EP039</td>
-<td>삿포로</td>
+<td class="nw">EP039</td>
+<td class="nw">삿포로</td>
 <td>얼음 미끄럼틀 앞의 두부</td>
-<td>A ⓓ ③</td>
-<td>20초</td>
+<td class="nw">A ⓓ ③</td>
+<td class="nw">20초</td>
 <td>약한 순간+도전</td>
 <td>저 미끄럼틀을 탈까?</td>
 </tr>
 <tr>
-<td>EP040</td>
-<td>삿포로</td>
+<td class="nw">EP040</td>
+<td class="nw">삿포로</td>
 <td>눈 등불을 지키는 두부</td>
-<td>K ⓑ ⑦</td>
-<td>15초</td>
+<td class="nw">K ⓑ ⑦</td>
+<td class="nw">15초</td>
 <td>착한 마음</td>
 <td>저 불빛은 뭐지? 꺼지지 않을까?</td>
 </tr>
 <tr>
-<td>EP041</td>
-<td>삿포로</td>
+<td class="nw">EP041</td>
+<td class="nw">삿포로</td>
 <td>썰매를 끌고 언덕을 오르는 두부</td>
-<td>I ⓕ ②</td>
-<td>20초</td>
+<td class="nw">I ⓕ ②</td>
+<td class="nw">20초</td>
 <td>도전</td>
 <td>꼭대기까지 끌고 올라갈 수 있을까?</td>
 </tr>
 <tr>
-<td>EP042</td>
-<td>삿포로</td>
+<td class="nw">EP042</td>
+<td class="nw">삿포로</td>
 <td>처마 밑의 두부</td>
-<td>G ⓓ ④</td>
-<td>15초</td>
+<td class="nw">G ⓓ ④</td>
+<td class="nw">15초</td>
 <td>개그</td>
 <td>저 눈이 떨어질까?</td>
 </tr>
 <tr>
-<td>EP043</td>
-<td>삿포로</td>
+<td class="nw">EP043</td>
+<td class="nw">삿포로</td>
 <td>눈집에 들어가고 싶은 두부</td>
-<td>L ⓖ ⑥</td>
-<td>20초</td>
+<td class="nw">L ⓖ ⑥</td>
+<td class="nw">20초</td>
 <td>도전</td>
 <td>저 눈집 안에 들어갈 수 있을까?</td>
 </tr>
 <tr>
-<td>EP044</td>
-<td>시드니</td>
+<td class="nw">EP044</td>
+<td class="nw">시드니</td>
 <td>이동편 · 삿포로 → 시드니</td>
-<td>F ⓓ ①</td>
-<td>25초</td>
+<td class="nw">F ⓓ ①</td>
+<td class="nw">25초</td>
 <td>도전</td>
 <td>털모자를 쓰고 어디로 갈까?</td>
 </tr>
 <tr>
-<td>EP045</td>
-<td>시드니</td>
+<td class="nw">EP045</td>
+<td class="nw">시드니</td>
 <td>파도와 술래잡기하는 두부</td>
-<td>E ⓖ ④</td>
-<td>15초</td>
+<td class="nw">E ⓖ ④</td>
+<td class="nw">15초</td>
 <td>약한 순간</td>
 <td>파도에 잡히지 않고 조개를 가져올 수 있을까?</td>
 </tr>
 <tr>
-<td>EP046</td>
-<td>시드니</td>
+<td class="nw">EP046</td>
+<td class="nw">시드니</td>
 <td>모래성을 지켜 주는 두부</td>
-<td>A ⓓ ⑦</td>
-<td>20초</td>
+<td class="nw">A ⓓ ⑦</td>
+<td class="nw">20초</td>
 <td>착한 마음</td>
 <td>모래성이 무사할까?</td>
 </tr>
 <tr>
-<td>EP047</td>
-<td>시드니</td>
+<td class="nw">EP047</td>
+<td class="nw">시드니</td>
 <td>서핑보드에 올라탄 두부</td>
-<td>L ⓕ ②</td>
-<td>20초</td>
+<td class="nw">L ⓕ ②</td>
+<td class="nw">20초</td>
 <td>도전</td>
 <td>보드 위에 설 수 있을까?</td>
 </tr>
 <tr>
-<td>EP048</td>
-<td>시드니</td>
+<td class="nw">EP048</td>
+<td class="nw">시드니</td>
 <td>페리 뱃머리의 두부</td>
-<td>G ⓓ ④</td>
-<td>15초</td>
+<td class="nw">G ⓓ ④</td>
+<td class="nw">15초</td>
 <td>도전</td>
 <td>모자를 지킬 수 있을까?</td>
 </tr>
 <tr>
-<td>EP049</td>
-<td>시드니</td>
+<td class="nw">EP049</td>
+<td class="nw">시드니</td>
 <td>아이스크림이 녹기 전에</td>
-<td>A ⓑ ①</td>
-<td>15초</td>
+<td class="nw">A ⓑ ①</td>
+<td class="nw">15초</td>
 <td>개그 · 간식</td>
 <td>녹기 전에 맛볼 수 있을까?</td>
 </tr>
 <tr>
-<td>EP050</td>
-<td>시드니</td>
+<td class="nw">EP050</td>
+<td class="nw">시드니</td>
 <td>비치타월 자리를 잡는 두부</td>
-<td>F ⓓ ⑤</td>
-<td>20초</td>
+<td class="nw">F ⓓ ⑤</td>
+<td class="nw">20초</td>
 <td>도전</td>
 <td>타월을 펼 수 있을까?</td>
 </tr>
 <tr>
-<td>EP051</td>
-<td>시드니</td>
+<td class="nw">EP051</td>
+<td class="nw">시드니</td>
 <td>돌아오는 부메랑을 잡는 두부</td>
-<td>I ⓖ ④</td>
-<td>15초</td>
+<td class="nw">I ⓖ ④</td>
+<td class="nw">15초</td>
 <td>약한 순간+도전</td>
 <td>돌아오는 부메랑을 잡을 수 있을까?</td>
 </tr>
 <tr>
-<td>EP052</td>
-<td>시드니</td>
+<td class="nw">EP052</td>
+<td class="nw">시드니</td>
 <td>모래에 박힌 수레를 밀어 주는 두부</td>
-<td>L ⓓ ②</td>
-<td>15초</td>
+<td class="nw">L ⓓ ②</td>
+<td class="nw">15초</td>
 <td>착한 마음+도전</td>
 <td>저 수레를 빼낼 수 있을까?</td>
 </tr>
 <tr>
-<td>EP053</td>
-<td>시드니</td>
+<td class="nw">EP053</td>
+<td class="nw">시드니</td>
 <td>모래 속 보물을 찾는 두부</td>
-<td>K ⓑ ⑥</td>
-<td>20초</td>
+<td class="nw">K ⓑ ⑥</td>
+<td class="nw">20초</td>
 <td>도전</td>
 <td>모래 속에 뭐가 있지?</td>
 </tr>
 <tr>
-<td>EP054</td>
-<td>방콕</td>
+<td class="nw">EP054</td>
+<td class="nw">방콕</td>
 <td>이동편 · 시드니 → 방콕</td>
-<td>F ⓓ ④</td>
-<td>25초</td>
+<td class="nw">F ⓓ ④</td>
+<td class="nw">25초</td>
 <td>도전</td>
 <td>저 작은 차를 탈 수 있을까?</td>
 </tr>
 <tr>
-<td>EP055</td>
-<td>방콕</td>
+<td class="nw">EP055</td>
+<td class="nw">방콕</td>
 <td>수상시장에서 망고를 받아 낸 두부</td>
-<td>E ⓕ ①</td>
-<td>20초</td>
+<td class="nw">E ⓕ ①</td>
+<td class="nw">20초</td>
 <td>착한 마음+도전</td>
 <td>떨어지는 과일을 잡을 수 있을까?</td>
 </tr>
 <tr>
-<td>EP056</td>
-<td>방콕</td>
+<td class="nw">EP056</td>
+<td class="nw">방콕</td>
 <td>사원의 작은 종을 울리는 두부</td>
-<td>J ⓔ ④</td>
-<td>15초</td>
+<td class="nw">J ⓔ ④</td>
+<td class="nw">15초</td>
 <td>도전</td>
 <td>저 종을 울릴 수 있을까?</td>
 </tr>
 <tr>
-<td>EP057</td>
-<td>방콕</td>
+<td class="nw">EP057</td>
+<td class="nw">방콕</td>
 <td>긴 사원 계단을 오르는 두부</td>
-<td>A ⓖ ⑦</td>
-<td>20초</td>
+<td class="nw">A ⓖ ⑦</td>
+<td class="nw">20초</td>
 <td>약한 순간+도전</td>
 <td>꼭대기에 닿을 수 있을까?</td>
 </tr>
 <tr>
-<td>EP058</td>
-<td>방콕</td>
+<td class="nw">EP058</td>
+<td class="nw">방콕</td>
 <td>코코넛을 옮기는 두부</td>
-<td>L ⓓ ④</td>
-<td>15초</td>
+<td class="nw">L ⓓ ④</td>
+<td class="nw">15초</td>
 <td>도전 · 간식</td>
 <td>저 큰 코코넛을 가져갈 수 있을까?</td>
 </tr>
 <tr>
-<td>EP059</td>
-<td>방콕</td>
+<td class="nw">EP059</td>
+<td class="nw">방콕</td>
 <td>소나기를 피하는 두부</td>
-<td>I ⓑ ②</td>
-<td>20초</td>
+<td class="nw">I ⓑ ②</td>
+<td class="nw">20초</td>
 <td>약한 순간+도전</td>
 <td>비를 피할 수 있을까?</td>
 </tr>
 <tr>
-<td>EP060</td>
-<td>방콕</td>
+<td class="nw">EP060</td>
+<td class="nw">방콕</td>
 <td>선풍기 바람을 붙잡는 두부</td>
-<td>G ⓓ ⑤</td>
-<td>15초</td>
+<td class="nw">G ⓓ ⑤</td>
+<td class="nw">15초</td>
 <td>도전</td>
 <td>바람을 붙잡을 수 있을까?</td>
 </tr>
 <tr>
-<td>EP061</td>
-<td>방콕</td>
+<td class="nw">EP061</td>
+<td class="nw">방콕</td>
 <td>뾰족한 과일 앞의 두부</td>
-<td>K ⓑ ②</td>
-<td>15초</td>
+<td class="nw">K ⓑ ②</td>
+<td class="nw">15초</td>
 <td>개그</td>
 <td>저 뾰족한 건 뭐지?</td>
 </tr>
 <tr>
-<td>EP062</td>
-<td>방콕</td>
+<td class="nw">EP062</td>
+<td class="nw">방콕</td>
 <td>걸린 꽃등을 띄워 주는 두부</td>
-<td>A ⓓ ⑦</td>
-<td>15초</td>
+<td class="nw">A ⓓ ⑦</td>
+<td class="nw">15초</td>
 <td>착한 마음</td>
 <td>걸린 꽃등을 띄워 줄 수 있을까?</td>
 </tr>
 <tr>
-<td>EP063</td>
-<td>방콕</td>
+<td class="nw">EP063</td>
+<td class="nw">방콕</td>
 <td>야시장 고리 던지기</td>
-<td>L ⓖ ⑥</td>
-<td>20초</td>
+<td class="nw">L ⓖ ⑥</td>
+<td class="nw">20초</td>
 <td>도전</td>
 <td>고리를 걸 수 있을까?</td>
 </tr>
 <tr>
-<td>EP064</td>
-<td>로마</td>
+<td class="nw">EP064</td>
+<td class="nw">로마</td>
 <td>이동편 · 방콕 → 로마</td>
-<td>F ⓓ ⑦</td>
-<td>25초</td>
+<td class="nw">F ⓓ ⑦</td>
+<td class="nw">25초</td>
 <td>약한 순간+도전</td>
 <td>여권은 어디 갔지? 비행기를 탈 수 있을까?</td>
 </tr>
 <tr>
-<td>EP065</td>
-<td>로마</td>
+<td class="nw">EP065</td>
+<td class="nw">로마</td>
 <td>스쿠터 바구니에 탄 두부</td>
-<td>E ⓖ ②</td>
-<td>20초</td>
+<td class="nw">E ⓖ ②</td>
+<td class="nw">20초</td>
 <td>도전</td>
 <td>바구니에 탈 수 있을까?</td>
 </tr>
 <tr>
-<td>EP066</td>
-<td>로마</td>
+<td class="nw">EP066</td>
+<td class="nw">로마</td>
 <td>떨어진 양말을 돌려주는 두부</td>
-<td>A ⓓ ④</td>
-<td>20초</td>
+<td class="nw">A ⓓ ④</td>
+<td class="nw">20초</td>
 <td>착한 마음</td>
 <td>저 높은 창까지 양말을 돌려줄 수 있을까?</td>
 </tr>
 <tr>
-<td>EP067</td>
-<td>로마</td>
+<td class="nw">EP067</td>
+<td class="nw">로마</td>
 <td>분수에 동전을 넣는 두부</td>
-<td>L ⓔ ⑦</td>
-<td>20초</td>
+<td class="nw">L ⓔ ⑦</td>
+<td class="nw">20초</td>
 <td>도전</td>
 <td>동전이 분수에 들어갈까?</td>
 </tr>
 <tr>
-<td>EP068</td>
-<td>로마</td>
+<td class="nw">EP068</td>
+<td class="nw">로마</td>
 <td>피자 가게 창 앞의 두부</td>
-<td>G ⓓ ④</td>
-<td>15초</td>
+<td class="nw">G ⓓ ④</td>
+<td class="nw">15초</td>
 <td>개그</td>
 <td>저 빙글빙글 도는 건 뭘까?</td>
 </tr>
 <tr>
-<td>EP069</td>
-<td>로마</td>
+<td class="nw">EP069</td>
+<td class="nw">로마</td>
 <td>돌 얼굴 앞의 두부</td>
-<td>K ⓑ ①</td>
-<td>20초</td>
+<td class="nw">K ⓑ ①</td>
+<td class="nw">20초</td>
 <td>약한 순간+도전</td>
 <td>저 입에 발을 넣을 수 있을까?</td>
 </tr>
 <tr>
-<td>EP070</td>
-<td>로마</td>
+<td class="nw">EP070</td>
+<td class="nw">로마</td>
 <td>거리 화가의 모델이 된 두부</td>
-<td>A ⓓ ④</td>
-<td>15초</td>
+<td class="nw">A ⓓ ④</td>
+<td class="nw">15초</td>
 <td>도전</td>
 <td>끝까지 가만히 있을 수 있을까?</td>
 </tr>
 <tr>
-<td>EP071</td>
-<td>로마</td>
+<td class="nw">EP071</td>
+<td class="nw">로마</td>
 <td>골목 식수대의 두부</td>
-<td>J ⓔ ②</td>
-<td>15초</td>
+<td class="nw">J ⓔ ②</td>
+<td class="nw">15초</td>
 <td>도전</td>
 <td>물을 마실 수 있을까?</td>
 </tr>
 <tr>
-<td>EP072</td>
-<td>로마</td>
+<td class="nw">EP072</td>
+<td class="nw">로마</td>
 <td>날아가는 풍선을 붙잡는 두부</td>
-<td>E ⓖ ④</td>
-<td>15초</td>
+<td class="nw">E ⓖ ④</td>
+<td class="nw">15초</td>
 <td>착한 마음+도전</td>
 <td>풍선이 날아가기 전에 끈을 잡을 수 있을까?</td>
 </tr>
 <tr>
-<td>EP073</td>
-<td>로마</td>
+<td class="nw">EP073</td>
+<td class="nw">로마</td>
 <td>긴 면 한 가닥과 두부</td>
-<td>G ⓓ ⑥</td>
-<td>15초</td>
+<td class="nw">G ⓓ ⑥</td>
+<td class="nw">15초</td>
 <td>개그 · 간식</td>
 <td>저 긴 면을 어떻게 할까?</td>
 </tr>
 <tr>
-<td>EP074</td>
-<td>스위스 알프스</td>
+<td class="nw">EP074</td>
+<td class="nw">스위스 알프스</td>
 <td>이동편 · 로마 → 스위스 알프스</td>
-<td>F ⓔ ②</td>
-<td>25초</td>
+<td class="nw">F ⓔ ②</td>
+<td class="nw">25초</td>
 <td>약한 순간+도전</td>
 <td>기차에 올라탈 수 있을까? 터널 끝엔 뭐가 있을까?</td>
 </tr>
 <tr>
-<td>EP075</td>
-<td>스위스 알프스</td>
+<td class="nw">EP075</td>
+<td class="nw">스위스 알프스</td>
 <td>케이블카를 탄 두부</td>
-<td>E ⓓ ⑦</td>
-<td>20초</td>
+<td class="nw">E ⓓ ⑦</td>
+<td class="nw">20초</td>
 <td>약한 순간+도전</td>
 <td>창밖을 내다볼 수 있을까?</td>
 </tr>
 <tr>
-<td>EP076</td>
-<td>스위스 알프스</td>
+<td class="nw">EP076</td>
+<td class="nw">스위스 알프스</td>
 <td>장작을 나르는 두부</td>
-<td>L ⓑ ⑤</td>
-<td>20초</td>
+<td class="nw">L ⓑ ⑤</td>
+<td class="nw">20초</td>
 <td>착한 마음+도전</td>
 <td>장작을 안으로 가져갈 수 있을까?</td>
 </tr>
 <tr>
-<td>EP077</td>
-<td>스위스 알프스</td>
+<td class="nw">EP077</td>
+<td class="nw">스위스 알프스</td>
 <td>발자국을 따라가는 두부</td>
-<td>A ⓓ ④</td>
-<td>15초</td>
+<td class="nw">A ⓓ ④</td>
+<td class="nw">15초</td>
 <td>개그</td>
 <td>저 발자국의 주인은 누구일까?</td>
 </tr>
 <tr>
-<td>EP078</td>
-<td>스위스 알프스</td>
+<td class="nw">EP078</td>
+<td class="nw">스위스 알프스</td>
 <td>큰 놋쇠 방울을 건 두부</td>
-<td>J ⓔ ②</td>
-<td>20초</td>
+<td class="nw">J ⓔ ②</td>
+<td class="nw">20초</td>
 <td>도전</td>
 <td>저 큰 방울을 달고 걸을 수 있을까?</td>
 </tr>
 <tr>
-<td>EP079</td>
-<td>스위스 알프스</td>
+<td class="nw">EP079</td>
+<td class="nw">스위스 알프스</td>
 <td>망원경을 들여다보는 두부</td>
-<td>E ⓖ ①</td>
-<td>15초</td>
+<td class="nw">E ⓖ ①</td>
+<td class="nw">15초</td>
 <td>약한 순간+도전</td>
 <td>저 망원경으로 뭘 볼 수 있을까?</td>
 </tr>
 <tr>
-<td>EP080</td>
-<td>스위스 알프스</td>
+<td class="nw">EP080</td>
+<td class="nw">스위스 알프스</td>
 <td>긴 나무 나팔과 두부</td>
-<td>K ⓑ ④</td>
-<td>15초</td>
+<td class="nw">K ⓑ ④</td>
+<td class="nw">15초</td>
 <td>개그</td>
 <td>저 긴 나무 관은 뭐지?</td>
 </tr>
 <tr>
-<td>EP081</td>
-<td>스위스 알프스</td>
+<td class="nw">EP081</td>
+<td class="nw">스위스 알프스</td>
 <td>눈 위에 무늬를 그리는 두부</td>
-<td>G ⓓ ③</td>
-<td>15초</td>
+<td class="nw">G ⓓ ③</td>
+<td class="nw">15초</td>
 <td>도전</td>
 <td>눈 위에 무늬를 만들 수 있을까?</td>
 </tr>
 <tr>
-<td>EP082</td>
-<td>스위스 알프스</td>
+<td class="nw">EP082</td>
+<td class="nw">스위스 알프스</td>
 <td>고드름에 닿고 싶은 두부</td>
-<td>I ⓔ ④</td>
-<td>15초</td>
+<td class="nw">I ⓔ ④</td>
+<td class="nw">15초</td>
 <td>도전</td>
 <td>저 고드름에 닿을 수 있을까?</td>
 </tr>
 <tr>
-<td>EP083</td>
-<td>스위스 알프스</td>
+<td class="nw">EP083</td>
+<td class="nw">스위스 알프스</td>
 <td>문 앞 눈길을 내 주는 두부</td>
-<td>A ⓓ ⑥</td>
-<td>20초</td>
+<td class="nw">A ⓓ ⑥</td>
+<td class="nw">20초</td>
 <td>착한 마음+도전</td>
 <td>문 앞까지 길을 낼 수 있을까?</td>
 </tr>
 <tr>
-<td>EP084</td>
-<td>암스테르담</td>
+<td class="nw">EP084</td>
+<td class="nw">암스테르담</td>
 <td>이동편 · 스위스 알프스 → 암스테르담</td>
-<td>F ⓕ ④</td>
-<td>25초</td>
+<td class="nw">F ⓕ ④</td>
+<td class="nw">25초</td>
 <td>약한 순간+도전</td>
 <td>마지막엔 뭘 타게 될까?</td>
 </tr>
 <tr>
-<td>EP085</td>
-<td>암스테르담</td>
+<td class="nw">EP085</td>
+<td class="nw">암스테르담</td>
 <td>떨어진 튤립을 바구니에 꽂아 주는 두부</td>
-<td>L ⓓ ①</td>
-<td>15초</td>
+<td class="nw">L ⓓ ①</td>
+<td class="nw">15초</td>
 <td>착한 마음+도전</td>
 <td>저 높은 바구니에 꽃을 넣어 줄 수 있을까?</td>
 </tr>
 <tr>
-<td>EP086</td>
-<td>암스테르담</td>
+<td class="nw">EP086</td>
+<td class="nw">암스테르담</td>
 <td>운하 보트의 선장 두부</td>
-<td>A ⓖ ⑦</td>
-<td>20초</td>
+<td class="nw">A ⓖ ⑦</td>
+<td class="nw">20초</td>
 <td>도전</td>
 <td>낮은 다리 밑을 무사히 지날까?</td>
 </tr>
 <tr>
-<td>EP087</td>
-<td>암스테르담</td>
+<td class="nw">EP087</td>
+<td class="nw">암스테르담</td>
 <td>올라가는 다리 앞의 두부</td>
-<td>E ⓔ ②</td>
-<td>15초</td>
+<td class="nw">E ⓔ ②</td>
+<td class="nw">15초</td>
 <td>약한 순간</td>
 <td>저 다리를 건널 수 있을까?</td>
 </tr>
 <tr>
-<td>EP088</td>
-<td>암스테르담</td>
+<td class="nw">EP088</td>
+<td class="nw">암스테르담</td>
 <td>나막신을 신은 두부</td>
-<td>J ⓑ ④</td>
-<td>20초</td>
+<td class="nw">J ⓑ ④</td>
+<td class="nw">20초</td>
 <td>개그</td>
 <td>저 신발을 신고 걸을 수 있을까?</td>
 </tr>
 <tr>
-<td>EP089</td>
-<td>암스테르담</td>
+<td class="nw">EP089</td>
+<td class="nw">암스테르담</td>
 <td>풍차 그림자를 쫓는 두부</td>
-<td>L ⓓ ⑤</td>
-<td>15초</td>
+<td class="nw">L ⓓ ⑤</td>
+<td class="nw">15초</td>
 <td>도전</td>
 <td>저 그림자를 잡을 수 있을까?</td>
 </tr>
 <tr>
-<td>EP090</td>
-<td>암스테르담</td>
+<td class="nw">EP090</td>
+<td class="nw">암스테르담</td>
 <td>굴러가는 치즈 바퀴를 막는 두부</td>
-<td>F ⓔ ④</td>
-<td>15초</td>
+<td class="nw">F ⓔ ④</td>
+<td class="nw">15초</td>
 <td>착한 마음+도전</td>
 <td>달아나는 치즈를 멈출 수 있을까?</td>
 </tr>
 <tr>
-<td>EP091</td>
-<td>암스테르담</td>
+<td class="nw">EP091</td>
+<td class="nw">암스테르담</td>
 <td>가파른 계단을 오르는 두부</td>
-<td>A ⓖ ⑦</td>
-<td>20초</td>
+<td class="nw">A ⓖ ⑦</td>
+<td class="nw">20초</td>
 <td>약한 순간+도전</td>
 <td>꼭대기 방까지 갈 수 있을까?</td>
 </tr>
 <tr>
-<td>EP092</td>
-<td>암스테르담</td>
+<td class="nw">EP092</td>
+<td class="nw">암스테르담</td>
 <td>꽃밭에서 바람개비를 찾는 두부</td>
-<td>K ⓑ ②</td>
-<td>15초</td>
+<td class="nw">K ⓑ ②</td>
+<td class="nw">15초</td>
 <td>도전</td>
 <td>꽃밭에서 바람개비를 찾을 수 있을까?</td>
 </tr>
 <tr>
-<td>EP093</td>
-<td>암스테르담</td>
+<td class="nw">EP093</td>
+<td class="nw">암스테르담</td>
 <td>빈 꽃병에 튤립을 꽂는 두부</td>
-<td>G ⓓ ⑥</td>
-<td>15초</td>
+<td class="nw">G ⓓ ⑥</td>
+<td class="nw">15초</td>
 <td>착한 마음</td>
 <td>튤립을 꽃병에 꽂을 수 있을까?</td>
 </tr>
@@ -723,108 +837,108 @@ a.card.main{border-color:var(--acc);background:#211d10}a.card.main b{color:var(-
 </table></div>
 <h2 id="서울-새해">서울 · 새해</h2>
 <p>12월의 서울에서 이어집니다. 새해 두 편으로 1월을 열고, 세배 회차에서 삿포로의 털모자를 받습니다.</p>
-<h3 id="ep032-서울-새해-첫-해를-기다리는-두부">EP032 · 서울 · 새해 첫 해를 기다리는 두부</h3>
+<h3 id="ep032-서울-새해-첫-해를-기다리는-두부"><span class="ep">EP032</span>서울 · 새해 첫 해를 기다리는 두부</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 추워도 보고 싶은 것은 끝까지 기다린다</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "해가 뜰 때까지 버틸 수 있을까?"</li>
 <li><strong>길이와 구성</strong> — 20초, 컷 없는 1샷, G 고정 카메라(정면. 해는 카메라 뒤에서 뜸) · 오프닝 ⓓ 이미 행동 중 · 엔딩 ④ 정지 · 아침(새벽에서 해돋이) · 도전+약한 순간</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
-<th>역할</th>
+<th class="nw">역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>새벽 언덕의 벤치. 담요를 두른 두부가 캄캄한 앞쪽을 보며 덜덜 떨고, 입김이 하얗게 나옴</td>
-<td>질문 걸기</td>
+<td class="nw">질문 걸기</td>
 </tr>
 <tr>
-<td>2–4.5</td>
+<td class="nw">2–4.5</td>
 <td>찬바람이 훅 불어 귀가 뒤로 넘어감. 담요 속으로 쏙 들어가 코만 내놓음</td>
-<td>작은 반응</td>
+<td class="nw">작은 반응</td>
 </tr>
 <tr>
-<td>4.5–7</td>
+<td class="nw">4.5–7</td>
 <td>담요를 두른 채 일어서려다 담요 자락을 밟고 벤치 위에서 데굴 구름</td>
-<td>시도 1 실패</td>
+<td class="nw">시도 1 실패</td>
 </tr>
 <tr>
-<td>7–9.5</td>
+<td class="nw">7–9.5</td>
 <td>담요에 돌돌 말린 채 얼굴만 나와 눈을 깜빡임</td>
-<td>작은 반응</td>
+<td class="nw">작은 반응</td>
 </tr>
 <tr>
-<td>9.5–12</td>
+<td class="nw">9.5–12</td>
 <td>바람에 담요가 벗겨져 벤치 아래로 떨어짐. 내려다보고 다시 앞을 봄</td>
-<td>예상 밖의 일</td>
+<td class="nw">예상 밖의 일</td>
 </tr>
 <tr>
-<td>12–14.5</td>
+<td class="nw">12–14.5</td>
 <td>담요 없이 반듯이 앉아 버팀. 몸을 한 번 부르르 떨고 발을 번갈아 듦</td>
-<td>약한 순간, 다시</td>
+<td class="nw">약한 순간, 다시</td>
 </tr>
 <tr>
-<td>14.5–17</td>
+<td class="nw">14.5–17</td>
 <td>앞쪽에서 주황빛이 번져 와 털끝이 물듦. 귀가 쫑긋 서고 꼬리가 천천히 움직임</td>
-<td>거의 됨</td>
+<td class="nw">거의 됨</td>
 </tr>
 <tr>
-<td>17–20</td>
+<td class="nw">17–20</td>
 <td>해가 떠올라 얼굴 전체가 금빛으로 물듦. 입이 활짝 벌어지고 꼬리가 빨라짐. 그대로 끝</td>
-<td>결과</td>
+<td class="nw">결과</td>
 </tr>
 </tbody>
 </table></div>
 <ul>
 <li><strong>바뀐 점</strong> — 처음 안은 졸음을 참는 이야기였습니다. 잠 묘사는 심의에 걸린 적이 있어 추위를 버티는 이야기로 바꿨습니다.</li>
 </ul>
-<h3 id="ep033-서울-한복-입고-세배하는-두부">EP033 · 서울 · 한복 입고 세배하는 두부</h3>
+<h3 id="ep033-서울-한복-입고-세배하는-두부"><span class="ep">EP033</span>서울 · 한복 입고 세배하는 두부</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 서툴러도 정성껏 인사한다</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "절을 제대로 할 수 있을까?"</li>
 <li><strong>길이와 구성</strong> — 15초, 6샷, L 세 번 시도 · 오프닝 ⓖ 두부 시점 · 엔딩 ⑥ 다음 도시 예고 소품 · 낮 · 도전</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
 <th>역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>두부 시점: 방석 너머로 한복 치마와 무릎 위에 모은 손(1초) → 한복을 입고 방석 앞에서 숨을 고르는 두부 얼굴</td>
 <td>질문 걸기</td>
 </tr>
 <tr>
-<td>2–4.5</td>
+<td class="nw">2–4.5</td>
 <td>앞발을 모으고 고개를 숙이다 그대로 앞으로 데굴 구름</td>
 <td>시도 1 실패</td>
 </tr>
 <tr>
-<td>4.5–7</td>
+<td class="nw">4.5–7</td>
 <td>벌떡 일어나 흐트러진 옷고름을 내려다보고 고개를 갸웃</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>7–9.5</td>
+<td class="nw">7–9.5</td>
 <td>이번엔 천천히 숙이지만 엉덩이만 높이 들려 꼬리가 살랑살랑</td>
 <td>시도 2, 거의 됨</td>
 </tr>
 <tr>
-<td>9.5–12</td>
+<td class="nw">9.5–12</td>
 <td>그 자세로 눈만 위로 치켜뜨자, 모은 손이 방석을 톡톡 두드려 줌</td>
 <td>예상 밖의 일, 작은 반응</td>
 </tr>
 <tr>
-<td>12–15</td>
+<td class="nw">12–15</td>
 <td>가슴까지 바닥에 붙여 절 성공. 손이 복주머니를 앞에 내려놓고, 주머니에서 폭신한 털모자가 삐져나옴</td>
 <td>시도 3, 결과, 다음 도시 예고</td>
 </tr>
@@ -835,176 +949,176 @@ a.card.main{border-color:var(--acc);background:#211d10}a.card.main b{color:var(-
 </ul>
 <h2 id="삿포로">삿포로</h2>
 <p>서울에서 비행기로 갑니다. 깊은 눈과 따뜻한 김이 대비되는 도시입니다. 세배 때 받은 털모자를 쓰고 다니고, 마지막 회차에서 시드니의 밀짚모자를 얻습니다.</p>
-<h3 id="ep034-서울-삿포로-이동편">EP034 · 서울 → 삿포로 · 이동편</h3>
+<h3 id="ep034-서울-삿포로-이동편"><span class="ep">EP034</span>서울 → 삿포로 · 이동편</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 짐을 직접 싸는 진짜 여행자</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "가방이 닫힐까? 어디로 갈까?"</li>
 <li><strong>길이와 구성</strong> — 25초, 10샷, F 몽타주 · 오프닝 ⓓ 이미 행동 중 · 엔딩 ⑦ 풍경으로 빠짐 · 낮 · 도전</li>
 <li><strong>한 장소 규칙의 예외</strong> — 이동편만 여러 장소를 씁니다.</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
 <th>역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>온돌방. 두부가 열린 노란 캐리어에 장난감을 물어다 넣는 중. 캐리어가 산처럼 수북함</td>
 <td>질문 걸기</td>
 </tr>
 <tr>
-<td>2–4.5</td>
+<td class="nw">2–4.5</td>
 <td>뚜껑을 머리로 덮고 올라가 눌러도 다시 튀어 오름</td>
 <td>시도 1 실패</td>
 </tr>
 <tr>
-<td>4.5–7</td>
+<td class="nw">4.5–7</td>
 <td>고민하다 가장 큰 인형을 꺼내 한 번 핥고 방석 위에 내려놓음</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>7–9.5</td>
+<td class="nw">7–9.5</td>
 <td>다시 올라가 엉덩이로 꾹 앉자 딸깍 닫힘. 가슴을 폄</td>
 <td>다시</td>
 </tr>
 <tr>
-<td>9.5–12</td>
+<td class="nw">9.5–12</td>
 <td>털모자를 쓰는데 모자가 눈까지 내려와 앞이 안 보임. 제자리에서 빙글 돎</td>
 <td>예상 밖의 일</td>
 </tr>
 <tr>
-<td>12–14.5</td>
+<td class="nw">12–14.5</td>
 <td>공항. 여권을 물고 캐리어를 끌며 총총 걸어감</td>
 <td>이음</td>
 </tr>
 <tr>
-<td>14.5–17</td>
+<td class="nw">14.5–17</td>
 <td>검색대의 빈 바구니에 스스로 들어가 얌전히 앉음</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>17–19.5</td>
+<td class="nw">17–19.5</td>
 <td>기내 창가. 좌석에 올라 창틀에 앞발을 올림</td>
 <td>이음</td>
 </tr>
 <tr>
-<td>19.5–22</td>
+<td class="nw">19.5–22</td>
 <td>창밖이 온통 하얀 눈밭. 눈이 커지고, 입김으로 뿌예진 창을 코로 동그랗게 닦음</td>
 <td>예상 밖의 일, 작은 반응</td>
 </tr>
 <tr>
-<td>22–25</td>
+<td class="nw">22–25</td>
 <td>눈 내리는 삿포로 거리. 털모자를 쓴 두부가 캐리어를 끌고 눈 위에 첫 발자국을 찍음. 그 자세 그대로 화면이 넓어져 눈 덮인 거리가 보임</td>
 <td>결과</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="ep035-삿포로-머리-없는-눈사람을-완성하는-두부">EP035 · 삿포로 · 머리 없는 눈사람을 완성하는 두부</h3>
+<h3 id="ep035-삿포로-머리-없는-눈사람을-완성하는-두부"><span class="ep">EP035</span>삿포로 · 머리 없는 눈사람을 완성하는 두부</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 남이 만들다 만 것을 끝까지 완성해 준다</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "눈사람의 머리를 올려 줄 수 있을까?"</li>
 <li><strong>길이와 구성</strong> — 20초, 8샷, A 기본형 · 오프닝 ⓕ 장소 와이드 · 엔딩 ④ 정지 · 낮 · 도전+착한 마음</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
-<th>역할</th>
+<th class="nw">역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>눈 덮인 공원의 넓은 화면(1초): 머리 없는 눈사람 몸통과 멀리 작은 두부 → 코로 작은 눈덩이를 밀며 달려오는 두부 얼굴</td>
-<td>질문 걸기</td>
+<td class="nw">질문 걸기</td>
 </tr>
 <tr>
-<td>2–4.5</td>
+<td class="nw">2–4.5</td>
 <td>코끝에 눈이 소복이 쌓여 재채기</td>
-<td>작은 반응</td>
+<td class="nw">작은 반응</td>
 </tr>
 <tr>
-<td>4.5–7</td>
+<td class="nw">4.5–7</td>
 <td>눈덩이가 굴러갈수록 커져 머리로 밀기 시작</td>
-<td>시도 1</td>
+<td class="nw">시도 1</td>
 </tr>
 <tr>
-<td>7–9.5</td>
+<td class="nw">7–9.5</td>
 <td>눈덩이가 두부보다 커져 꿈쩍도 안 함. 뒷발이 헛돎</td>
-<td>방해</td>
+<td class="nw">방해</td>
 </tr>
 <tr>
-<td>9.5–12</td>
+<td class="nw">9.5–12</td>
 <td>뒤로 물러났다가 온몸으로 달려가 부딪침. 눈덩이가 한 뼘 움직임</td>
-<td>다시</td>
+<td class="nw">다시</td>
 </tr>
 <tr>
-<td>12–14.5</td>
+<td class="nw">12–14.5</td>
 <td>눈덩이가 비탈을 타고 저절로 굴러가 눈사람 몸통 위에 쿵 올라앉음</td>
-<td>예상 밖의 일</td>
+<td class="nw">예상 밖의 일</td>
 </tr>
 <tr>
-<td>14.5–17</td>
+<td class="nw">14.5–17</td>
 <td>눈을 동그랗게 뜨고 눈사람과 자기 발을 번갈아 봄</td>
-<td>작은 반응</td>
+<td class="nw">작은 반응</td>
 </tr>
 <tr>
-<td>17–20</td>
+<td class="nw">17–20</td>
 <td>나뭇가지를 물어다 눈사람 옆구리에 꽂아 팔을 만들어 줌. 나란히 앉아 눈사람과 같은 쪽으로 고개를 기울임. 그대로 끝</td>
-<td>결과</td>
+<td class="nw">결과</td>
 </tr>
 </tbody>
 </table></div>
 <ul>
 <li><strong>바뀐 점</strong> — 처음 안은 자기 털모자를 눈사람에게 주고 끝났습니다. 다음 회차에서 그 모자를 쫓아가야 해서 나뭇가지 팔로 바꿨습니다.</li>
 </ul>
-<h3 id="ep036-삿포로-깊은-눈밭을-건너는-두부">EP036 · 삿포로 · 깊은 눈밭을 건너는 두부</h3>
+<h3 id="ep036-삿포로-깊은-눈밭을-건너는-두부"><span class="ep">EP036</span>삿포로 · 깊은 눈밭을 건너는 두부</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 막혀도 자기 방식으로 길을 낸다</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "눈밭을 건너 모자를 찾아올 수 있을까?"</li>
 <li><strong>길이와 구성</strong> — 15초, 6샷, I 슬로모션 절정 · 오프닝 ⓓ 이미 행동 중 · 엔딩 ① 카메라 응시 · 아침 · 도전</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
 <th>역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>바람에 털모자가 벗겨져 새하얀 눈밭 한가운데로 날아감. 두부가 눈밭 가장자리에서 앞발을 들썩임</td>
 <td>질문 걸기</td>
 </tr>
 <tr>
-<td>2–4</td>
+<td class="nw">2–4</td>
 <td>힘차게 뛰어들자 푹 꺼져 귀 끝만 보임</td>
 <td>시도 1 실패</td>
 </tr>
 <tr>
-<td>4–6.5</td>
+<td class="nw">4–6.5</td>
 <td>눈 위로 얼굴만 쏙 내밀고 눈을 깜빡임. 머리에 눈이 소복</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>6.5–9</td>
+<td class="nw">6.5–9</td>
 <td>높이 솟구쳐 뛰자 빠지지 않고 통통 나아감. 뛸 때마다 눈가루가 터짐</td>
 <td>시도 2, 방법 발견</td>
 </tr>
 <tr>
-<td>9–11.5</td>
+<td class="nw">9–11.5</td>
 <td>모자 바로 앞에서 바람이 불어 모자가 한 번 더 굴러감. 혀를 내민 채 멈칫</td>
 <td>거의 놓침, 작은 반응</td>
 </tr>
 <tr>
-<td>11.5–15</td>
+<td class="nw">11.5–15</td>
 <td>슬로모션: 마지막 점프. 귀와 눈가루가 휘날리며 날아올라 모자 옆에 착지. 모자를 물고 눈투성이 얼굴로 카메라를 봄</td>
 <td>결과</td>
 </tr>
@@ -1013,217 +1127,217 @@ a.card.main{border-color:var(--acc);background:#211d10}a.card.main b{color:var(-
 <ul>
 <li><strong>바뀐 점</strong> — 목표를 빨간 공에서 바람에 날아간 털모자로 바꿨습니다.</li>
 </ul>
-<h3 id="ep037-삿포로-라멘집-줄에-선-두부">EP037 · 삿포로 · 라멘집 줄에 선 두부</h3>
+<h3 id="ep037-삿포로-라멘집-줄에-선-두부"><span class="ep">EP037</span>삿포로 · 라멘집 줄에 선 두부</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 추워도 차례를 지킨다</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "따뜻한 가게에 들어갈 수 있을까?"</li>
 <li><strong>길이와 구성</strong> — 20초, 8샷, E 두부 시점 · 오프닝 ⓑ 미스터리 클로즈업 · 엔딩 ⑤ 쉬기 · 밤 · 약한 순간+도전 · 간식</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
-<th>역할</th>
+<th class="nw">역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>가게 앞, 눈이 소복이 쌓인 작은 둔덕이 부르르 떨더니 눈이 날리고 두부 얼굴이 나옴. 줄 맨 끝에 앉아 있음</td>
-<td>질문 걸기</td>
+<td class="nw">질문 걸기</td>
 </tr>
 <tr>
-<td>2–4.5</td>
+<td class="nw">2–4.5</td>
 <td>두부 시점: 사람 다리들 너머로 김이 새어 나오는 따뜻한 문</td>
-<td>목표</td>
+<td class="nw">목표</td>
 </tr>
 <tr>
-<td>4.5–7</td>
+<td class="nw">4.5–7</td>
 <td>줄이 한 칸 움직임. 총총 따라가 다시 반듯이 앉고 코를 벌름</td>
-<td>작은 반응</td>
+<td class="nw">작은 반응</td>
 </tr>
 <tr>
-<td>7–9.5</td>
+<td class="nw">7–9.5</td>
 <td>앞사람이 들어가며 문이 닫힘. 김이 끊기고 귀가 내려감. 몸을 한 번 떪</td>
-<td>방해, 약한 순간</td>
+<td class="nw">방해, 약한 순간</td>
 </tr>
 <tr>
-<td>9.5–12</td>
+<td class="nw">9.5–12</td>
 <td>창에 앞발을 대고 서서 안을 들여다봄. 입김으로 창이 동그랗게 뿌예짐</td>
-<td>작은 반응</td>
+<td class="nw">작은 반응</td>
 </tr>
 <tr>
-<td>12–14.5</td>
+<td class="nw">12–14.5</td>
 <td>두부 시점: 문이 열리고 따뜻한 빛과 김이 쏟아져 나옴</td>
-<td>예상 밖의 일</td>
+<td class="nw">예상 밖의 일</td>
 </tr>
 <tr>
-<td>14.5–17</td>
+<td class="nw">14.5–17</td>
 <td>카운터 의자에 올라앉음. 턱이 간신히 카운터 위로 올라옴</td>
-<td>거의 됨</td>
+<td class="nw">거의 됨</td>
 </tr>
 <tr>
-<td>17–20</td>
+<td class="nw">17–20</td>
 <td>사람 손이 김이 오르는 강아지용 작은 그릇을 놓음. 김이 얼굴을 감싸자 눈을 감고 의자 위에서 스르르 녹아내림. 그대로 끝</td>
-<td>결과</td>
+<td class="nw">결과</td>
 </tr>
 </tbody>
 </table></div>
 <ul>
 <li><strong>위험</strong> — 그릇에 담긴 것을 먹는 장면은 넣지 않습니다. 가게 앞에 간판이나 글자가 나오지 않게 씁니다.</li>
 </ul>
-<h3 id="ep038-삿포로-노면전차를-놓칠-뻔한-두부">EP038 · 삿포로 · 노면전차를 놓칠 뻔한 두부</h3>
+<h3 id="ep038-삿포로-노면전차를-놓칠-뻔한-두부"><span class="ep">EP038</span>삿포로 · 노면전차를 놓칠 뻔한 두부</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 작은 다리로도 끝까지 뛴다</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "전차를 탈 수 있을까?"</li>
 <li><strong>길이와 구성</strong> — 15초, 7샷, F 몽타주 · 오프닝 ⓔ 소리 먼저 · 엔딩 ④ 정지 · 해 질 녘 · 도전</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
 <th>역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>땡땡 종소리. 눈 쌓인 정류장으로 전차가 들어오고, 길 건너의 두부가 고개를 번쩍 들고 뛰기 시작</td>
 <td>질문 걸기</td>
 </tr>
 <tr>
-<td>2–4</td>
+<td class="nw">2–4</td>
 <td>눈길에 미끄러지며 네 발이 제각각. 그래도 앞으로 감</td>
 <td>시도</td>
 </tr>
 <tr>
-<td>4–6</td>
+<td class="nw">4–6</td>
 <td>털모자가 벗겨져 뒤로 날아감. 멈춰서 모자와 전차를 번갈아 봄</td>
 <td>방해</td>
 </tr>
 <tr>
-<td>6–8</td>
+<td class="nw">6–8</td>
 <td>모자를 물고 다시 전력 질주. 귀가 뒤로 납작해짐</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>8–10</td>
+<td class="nw">8–10</td>
 <td>전차 문이 닫히기 시작함. 눈이 커짐</td>
 <td>예상 밖의 일</td>
 </tr>
 <tr>
-<td>10–12</td>
+<td class="nw">10–12</td>
 <td>발판 앞에서 엉덩이를 씰룩인 뒤 폴짝. 문이 닫히기 직전에 올라탐</td>
 <td>거의 놓침, 작은 반응</td>
 </tr>
 <tr>
-<td>12–15</td>
+<td class="nw">12–15</td>
 <td>창가 좌석. 모자를 삐뚤게 쓴 두부가 창에 앞발을 대고 숨을 몰아쉬며 웃음. 그대로 끝</td>
 <td>결과</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="ep039-삿포로-얼음-미끄럼틀-앞의-두부">EP039 · 삿포로 · 얼음 미끄럼틀 앞의 두부</h3>
+<h3 id="ep039-삿포로-얼음-미끄럼틀-앞의-두부"><span class="ep">EP039</span>삿포로 · 얼음 미끄럼틀 앞의 두부</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 무서워도 한 번은 해 본다</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "저 미끄럼틀을 탈까?"</li>
 <li><strong>길이와 구성</strong> — 20초, 8샷, A 기본형 · 오프닝 ⓓ 이미 행동 중 · 엔딩 ③ 루프 · 낮 · 약한 순간+도전</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
 <th>역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>얼음 미끄럼틀 꼭대기. 두부가 가장자리에서 아래를 내려다보고 침을 꿀꺽</td>
 <td>질문 걸기</td>
 </tr>
 <tr>
-<td>2–4.5</td>
+<td class="nw">2–4.5</td>
 <td>앞발 하나를 얼음에 올렸다가 재빨리 뗌</td>
 <td>시도 1 실패</td>
 </tr>
 <tr>
-<td>4.5–7</td>
+<td class="nw">4.5–7</td>
 <td>뒤로 두 걸음 물러나 앉아 꼬리로 바닥을 탁탁 침. 귀가 뒤로 젖혀짐</td>
 <td>약한 순간, 작은 반응</td>
 </tr>
 <tr>
-<td>7–9.5</td>
+<td class="nw">7–9.5</td>
 <td>다시 다가가 이번엔 두 앞발을 올림. 몸이 덜덜 떨림</td>
 <td>시도 2</td>
 </tr>
 <tr>
-<td>9.5–12</td>
+<td class="nw">9.5–12</td>
 <td>뒷발이 미끄러지며 그대로 출발. 눈이 휘둥그레짐</td>
 <td>예상 밖의 일</td>
 </tr>
 <tr>
-<td>12–14.5</td>
+<td class="nw">12–14.5</td>
 <td>내려가며 귀와 볼살이 뒤로 휘날림. 겁먹은 얼굴이 점점 웃는 얼굴로</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>14.5–17</td>
+<td class="nw">14.5–17</td>
 <td>끝에서 눈 더미로 풍덩. 눈가루가 날림</td>
 <td>이음</td>
 </tr>
 <tr>
-<td>17–20</td>
+<td class="nw">17–20</td>
 <td>눈 속에서 얼굴을 쏙 내밀더니 곧장 계단을 달려 올라가 다시 꼭대기 가장자리에 섬. 첫 장면으로 이어짐</td>
 <td>결과, 루프</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="ep040-삿포로-눈-등불을-지키는-두부">EP040 · 삿포로 · 눈 등불을 지키는 두부</h3>
+<h3 id="ep040-삿포로-눈-등불을-지키는-두부"><span class="ep">EP040</span>삿포로 · 눈 등불을 지키는 두부</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 작은 빛을 소중히 지킨다</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "저 불빛은 뭐지? 꺼지지 않을까?"</li>
 <li><strong>길이와 구성</strong> — 15초, 6샷, K 미스터리 리빌 · 오프닝 ⓑ 미스터리 클로즈업 · 엔딩 ⑦ 풍경으로 빠짐 · 밤 · 착한 마음</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
 <th>역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>어둠 속에 흔들리는 주황 불빛 하나. 불빛이 밝아지며, 눈으로 만든 작은 등에 코를 가까이 댄 두부 얼굴이 드러남</td>
 <td>질문 걸기</td>
 </tr>
 <tr>
-<td>2–4.5</td>
+<td class="nw">2–4.5</td>
 <td>불꽃을 따라 고개가 좌우로 갸웃갸웃</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>4.5–7</td>
+<td class="nw">4.5–7</td>
 <td>바람이 불어 불꽃이 눕고 눈발이 날림</td>
 <td>예상 밖의 일</td>
 </tr>
 <tr>
-<td>7–9.5</td>
+<td class="nw">7–9.5</td>
 <td>바람 부는 쪽에 몸을 둥글게 말고 막아섬. 털이 휘날림</td>
 <td>시도</td>
 </tr>
 <tr>
-<td>9.5–12</td>
+<td class="nw">9.5–12</td>
 <td>불꽃이 가물가물. 한쪽 눈만 살짝 떠서 살아 있는지 확인</td>
 <td>거의 놓침, 작은 반응</td>
 </tr>
 <tr>
-<td>12–15</td>
+<td class="nw">12–15</td>
 <td>바람이 멎고 불꽃이 다시 섬. 꼬리를 흔드는 자세 그대로 화면이 넓어져 길 따라 켜진 눈 등불 수십 개가 보임</td>
 <td>결과</td>
 </tr>
@@ -1232,162 +1346,162 @@ a.card.main{border-color:var(--acc);background:#211d10}a.card.main b{color:var(-
 <ul>
 <li><strong>위험</strong> — 불빛이 눈동자에 비치는 클로즈업은 쓰지 않습니다(EP011에서 눈동자 전체가 금색으로 빛남).</li>
 </ul>
-<h3 id="ep041-삿포로-썰매를-끌고-언덕을-오르는-두부">EP041 · 삿포로 · 썰매를 끌고 언덕을 오르는 두부</h3>
+<h3 id="ep041-삿포로-썰매를-끌고-언덕을-오르는-두부"><span class="ep">EP041</span>삿포로 · 썰매를 끌고 언덕을 오르는 두부</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 재미있는 일은 수고해서 얻는다</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "꼭대기까지 끌고 올라갈 수 있을까?"</li>
 <li><strong>길이와 구성</strong> — 20초, 8샷, I 슬로모션 절정 · 오프닝 ⓕ 장소 와이드 · 엔딩 ② 퇴장 · 해 질 녘 · 도전</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
 <th>역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>노을 진 눈 언덕의 넓은 화면(1초): 언덕 아래 빨간 썰매와 작은 두부 → 썰매 끈을 물고 꼭대기를 올려다보는 두부 얼굴</td>
 <td>질문 걸기</td>
 </tr>
 <tr>
-<td>2–4</td>
+<td class="nw">2–4</td>
 <td>끈을 물고 씩씩하게 오름. 썰매가 뒤에서 덜컹덜컹</td>
 <td>시도 1</td>
 </tr>
 <tr>
-<td>4–6.5</td>
+<td class="nw">4–6.5</td>
 <td>중간에 썰매가 혼자 미끄러져 내려감. 끈이 입에서 빠짐</td>
 <td>방해</td>
 </tr>
 <tr>
-<td>6.5–9</td>
+<td class="nw">6.5–9</td>
 <td>내려가는 썰매를 멍하니 보다 한숨. 입김이 하얗게</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>9–11.5</td>
+<td class="nw">9–11.5</td>
 <td>다시 내려가 이번엔 끈을 몸에 두르고 오름. 혀가 나옴</td>
 <td>방법 발견, 시도 2</td>
 </tr>
 <tr>
-<td>11.5–14</td>
+<td class="nw">11.5–14</td>
 <td>꼭대기에 닿자 썰매 위에 턱을 올리고 숨을 고름</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>14–16.5</td>
+<td class="nw">14–16.5</td>
 <td>썰매에 올라앉아 앞발로 눈을 한 번 밀어냄. 썰매가 기우뚱</td>
 <td>거의 됨</td>
 </tr>
 <tr>
-<td>16.5–20</td>
+<td class="nw">16.5–20</td>
 <td>슬로모션: 썰매가 내달리고 귀와 눈가루가 휘날림. 입을 벌리고 웃는 두부가 썰매째 화면 밖으로 미끄러져 나감</td>
 <td>결과</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="ep042-삿포로-처마-밑의-두부">EP042 · 삿포로 · 처마 밑의 두부</h3>
+<h3 id="ep042-삿포로-처마-밑의-두부"><span class="ep">EP042</span>삿포로 · 처마 밑의 두부</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 놀라도 금방 웃는다</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "저 눈이 떨어질까?"</li>
 <li><strong>길이와 구성</strong> — 15초, 컷 없는 1샷, G 고정 카메라(가게 앞 정면) · 오프닝 ⓓ 이미 행동 중 · 엔딩 ④ 정지 · 낮 · 개그</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
 <th>역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>목조 가게 처마 아래. 두부가 처마 끝의 큼직한 눈 뭉치를 올려다보며 뒷걸음질 중. 눈 뭉치가 조금 기욺</td>
 <td>질문 걸기</td>
 </tr>
 <tr>
-<td>2–4.5</td>
+<td class="nw">2–4.5</td>
 <td>고개를 왼쪽, 오른쪽으로 갸웃. 눈 뭉치도 따라 기우뚱</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>4.5–7</td>
+<td class="nw">4.5–7</td>
 <td>한 발 옆으로 비켜서자 눈 뭉치가 원래 자리에 톡 떨어짐. 가슴을 폄</td>
 <td>시도 1</td>
 </tr>
 <tr>
-<td>7–9.5</td>
+<td class="nw">7–9.5</td>
 <td>떨어진 눈을 앞발로 톡톡 치며 꼬리를 흔듦</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>9.5–12</td>
+<td class="nw">9.5–12</td>
 <td>안심하고 고개를 든 순간, 바로 위 처마의 더 큰 눈이 스르르 미끄러지기 시작. 귀가 쫑긋</td>
 <td>예상 밖의 일, 거의 놓침</td>
 </tr>
 <tr>
-<td>12–15</td>
+<td class="nw">12–15</td>
 <td>눈이 머리 위로 폭삭. 눈 모자를 쓴 채 굳어 있다가 눈만 깜빡이고, 혀를 내밀고 웃음. 그대로 끝</td>
 <td>결과</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="ep043-삿포로-눈집에-들어가고-싶은-두부">EP043 · 삿포로 · 눈집에 들어가고 싶은 두부</h3>
+<h3 id="ep043-삿포로-눈집에-들어가고-싶은-두부"><span class="ep">EP043</span>삿포로 · 눈집에 들어가고 싶은 두부</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 막힌 문도 끝내 연다</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "저 눈집 안에 들어갈 수 있을까?"</li>
 <li><strong>길이와 구성</strong> — 20초, 8샷, L 세 번 시도 · 오프닝 ⓖ 두부 시점 · 엔딩 ⑥ 다음 도시 예고 소품 · 밤 · 도전</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
 <th>역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>두부 시점: 눈으로 지은 작은 집의 낮은 입구에서 새어 나오는 따뜻한 불빛(1초) → 눈을 맞으며 코를 벌름거리는 두부 얼굴</td>
 <td>질문 걸기</td>
 </tr>
 <tr>
-<td>2–4.5</td>
+<td class="nw">2–4.5</td>
 <td>입구로 머리를 넣자 쌓인 눈이 무너져 입구가 반쯤 막힘. 머리에 눈이 폭삭</td>
 <td>시도 1 실패</td>
 </tr>
 <tr>
-<td>4.5–7</td>
+<td class="nw">4.5–7</td>
 <td>눈 모자를 쓴 채 눈을 깜빡이고 몸을 부르르 턺</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>7–9.5</td>
+<td class="nw">7–9.5</td>
 <td>앞발로 눈을 마구 파냄. 눈이 뒤로 날림</td>
 <td>시도 2</td>
 </tr>
 <tr>
-<td>9.5–12</td>
+<td class="nw">9.5–12</td>
 <td>거의 뚫렸는데 지붕의 눈이 또 스르르 내려와 덮임</td>
 <td>거의 놓침</td>
 </tr>
 <tr>
-<td>12–14.5</td>
+<td class="nw">12–14.5</td>
 <td>한숨을 쉬다 귀가 쫑긋. 이번엔 엉덩이를 높이 들고 코로 눈을 밀며 굴을 팜</td>
 <td>방법 발견, 작은 반응</td>
 </tr>
 <tr>
-<td>14.5–17</td>
+<td class="nw">14.5–17</td>
 <td>굴로 쏙 들어감. 엉덩이와 꼬리만 보이다 사라짐</td>
 <td>시도 3</td>
 </tr>
 <tr>
-<td>17–20</td>
+<td class="nw">17–20</td>
 <td>눈집 안. 촛불 옆 담요 위에 놓인 밀짚모자를 발견하고 앞발을 얹음. 꼬리가 빨라짐</td>
 <td>결과, 다음 도시 예고</td>
 </tr>
@@ -1398,116 +1512,116 @@ a.card.main{border-color:var(--acc);background:#211d10}a.card.main b{color:var(-
 </ul>
 <h2 id="시드니">시드니</h2>
 <p>겨울에서 한여름으로 갑니다. 바다와 햇빛의 도시입니다. 밀짚모자와 선글라스를 쓰고 다니고, 마지막 회차에서 방콕의 삼륜차 장난감을 얻습니다. 젖은 털이 뾰족하게 굳어 보인 적이 있어 두부가 물에 빠지는 장면은 넣지 않았습니다.</p>
-<h3 id="ep044-삿포로-시드니-이동편">EP044 · 삿포로 → 시드니 · 이동편</h3>
+<h3 id="ep044-삿포로-시드니-이동편"><span class="ep">EP044</span>삿포로 → 시드니 · 이동편</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 어디서든 금방 적응한다</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "털모자를 쓰고 어디로 갈까?"</li>
 <li><strong>길이와 구성</strong> — 25초, 10샷, F 몽타주 · 오프닝 ⓓ 이미 행동 중 · 엔딩 ① 카메라 응시 · 아침 · 도전</li>
 <li><strong>한 장소 규칙의 예외</strong> — 이동편만 여러 장소를 씁니다.</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
-<th>역할</th>
+<th class="nw">역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>눈 오는 공항 앞. 털모자에 목도리를 한 두부가 캐리어를 끌고 달려 들어감. 캐리어 위에 밀짚모자가 얹혀 있음</td>
-<td>질문 걸기</td>
+<td class="nw">질문 걸기</td>
 </tr>
 <tr>
-<td>2–4.5</td>
+<td class="nw">2–4.5</td>
 <td>자동문 바람에 목도리가 얼굴을 덮음. 고개를 흔들어 벗겨냄</td>
-<td>방해, 작은 반응</td>
+<td class="nw">방해, 작은 반응</td>
 </tr>
 <tr>
-<td>4.5–7</td>
+<td class="nw">4.5–7</td>
 <td>기내 창가. 좌석 위에서 뱅글 돌아 자리를 잡고 엎드림</td>
-<td>이음</td>
+<td class="nw">이음</td>
 </tr>
 <tr>
-<td>7–9.5</td>
+<td class="nw">7–9.5</td>
 <td>사람 손이 작은 담요를 덮어 줌. 담요 속에서 코만 내밂</td>
-<td>작은 반응</td>
+<td class="nw">작은 반응</td>
 </tr>
 <tr>
-<td>9.5–12</td>
+<td class="nw">9.5–12</td>
 <td>창밖이 밤에서 눈부신 아침 바다로 바뀜. 실눈을 뜨다 눈이 커짐</td>
-<td>예상 밖의 일</td>
+<td class="nw">예상 밖의 일</td>
 </tr>
 <tr>
-<td>12–14.5</td>
+<td class="nw">12–14.5</td>
 <td>공항 문을 나서자 뜨거운 햇빛. 털모자를 쓴 채 혀가 쭉 나옴</td>
-<td>예상 밖의 일</td>
+<td class="nw">예상 밖의 일</td>
 </tr>
 <tr>
-<td>14.5–17</td>
+<td class="nw">14.5–17</td>
 <td>목도리를 앞발로 벗기고, 털모자를 캐리어 위에 올려놓음</td>
-<td>시도</td>
+<td class="nw">시도</td>
 </tr>
 <tr>
-<td>17–19.5</td>
+<td class="nw">17–19.5</td>
 <td>밀짚모자를 쓰려는데 바람에 날아감. 폴짝 뛰어 입으로 낚아챔</td>
-<td>거의 놓침</td>
+<td class="nw">거의 놓침</td>
 </tr>
 <tr>
-<td>19.5–22</td>
+<td class="nw">19.5–22</td>
 <td>밀짚모자를 삐뚤게 쓰고 선글라스를 코로 톡 올려 씀</td>
-<td>작은 반응</td>
+<td class="nw">작은 반응</td>
 </tr>
 <tr>
-<td>22–25</td>
+<td class="nw">22–25</td>
 <td>야자수 길. 반짝이는 바다와 하얀 조개 모양 지붕을 뒤로하고, 캐리어에 앞발을 올린 두부가 카메라를 보고 웃음</td>
-<td>결과</td>
+<td class="nw">결과</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="ep045-시드니-파도와-술래잡기하는-두부">EP045 · 시드니 · 파도와 술래잡기하는 두부</h3>
+<h3 id="ep045-시드니-파도와-술래잡기하는-두부"><span class="ep">EP045</span>시드니 · 파도와 술래잡기하는 두부</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 무서워도 갖고 싶은 것은 가져온다</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "파도에 잡히지 않고 조개를 가져올 수 있을까?"</li>
 <li><strong>길이와 구성</strong> — 15초, 6샷, E 두부 시점 · 오프닝 ⓖ 두부 시점 · 엔딩 ④ 정지 · 해 질 녘 · 약한 순간</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
 <th>역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>두부 시점: 파도가 빠진 모래 위에서 반짝이는 조개껍데기(1초) → 귀가 쫑긋 선 두부 얼굴</td>
 <td>질문 걸기</td>
 </tr>
 <tr>
-<td>2–4.5</td>
+<td class="nw">2–4.5</td>
 <td>살금살금 다가가는데 파도가 밀려옴. 뒤로 폴짝폴짝 도망</td>
 <td>시도 1 실패</td>
 </tr>
 <tr>
-<td>4.5–7</td>
+<td class="nw">4.5–7</td>
 <td>젖은 모래에 찍힌 자기 발자국이 지워지는 걸 보고 귀가 젖혀짐</td>
 <td>약한 순간, 작은 반응</td>
 </tr>
 <tr>
-<td>7–9.5</td>
+<td class="nw">7–9.5</td>
 <td>두부 시점: 파도가 조개를 조금 더 바다 쪽으로 끌고 감</td>
 <td>예상 밖의 일</td>
 </tr>
 <tr>
-<td>9.5–12</td>
+<td class="nw">9.5–12</td>
 <td>물이 빠지자 전력 질주. 발끝 바로 뒤로 다음 파도가 따라옴</td>
 <td>거의 놓침, 작은 반응</td>
 </tr>
 <tr>
-<td>12–15</td>
+<td class="nw">12–15</td>
 <td>조개를 물고 마른 모래로 뛰어올라 착지. 파도가 발 앞에서 멈추고, 조개를 문 채 가슴을 폄. 그대로 끝</td>
 <td>결과</td>
 </tr>
@@ -1516,118 +1630,118 @@ a.card.main{border-color:var(--acc);background:#211d10}a.card.main b{color:var(-
 <ul>
 <li><strong>바뀐 점</strong> — 처음 안은 파도에 배까지 젖고 물에 뛰어드는 이야기였습니다. 젖지 않고 조개를 가져오는 이야기로 바꿨습니다.</li>
 </ul>
-<h3 id="ep046-시드니-모래성을-지켜-주는-두부">EP046 · 시드니 · 모래성을 지켜 주는 두부</h3>
+<h3 id="ep046-시드니-모래성을-지켜-주는-두부"><span class="ep">EP046</span>시드니 · 모래성을 지켜 주는 두부</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 남이 만든 것을 끝까지 지켜 준다</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "모래성이 무사할까?"</li>
 <li><strong>길이와 구성</strong> — 20초, 8샷, A 기본형 · 오프닝 ⓓ 이미 행동 중 · 엔딩 ⑦ 풍경으로 빠짐 · 낮 · 착한 마음</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
-<th>역할</th>
+<th class="nw">역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>해변. 아이의 작은 삽이 꽂힌 모래성 앞으로 파도가 밀려옴. 두부가 벌떡 일어나 성 앞을 막아섬</td>
-<td>질문 걸기</td>
+<td class="nw">질문 걸기</td>
 </tr>
 <tr>
-<td>2–4.5</td>
+<td class="nw">2–4.5</td>
 <td>발끝에 물이 닿자 깜짝 놀라 발을 하나씩 들어 턺</td>
-<td>작은 반응</td>
+<td class="nw">작은 반응</td>
 </tr>
 <tr>
-<td>4.5–7</td>
+<td class="nw">4.5–7</td>
 <td>앞발로 모래를 마구 파서 성 앞에 둑을 쌓음. 모래가 뒤로 날림</td>
-<td>시도 1</td>
+<td class="nw">시도 1</td>
 </tr>
 <tr>
-<td>7–9.5</td>
+<td class="nw">7–9.5</td>
 <td>얼굴과 코가 모래투성이. 재채기 한 번</td>
-<td>작은 반응</td>
+<td class="nw">작은 반응</td>
 </tr>
 <tr>
-<td>9.5–12</td>
+<td class="nw">9.5–12</td>
 <td>큰 파도가 와 둑 한쪽이 무너짐. 물이 성벽 바로 앞까지 옴</td>
-<td>거의 놓침</td>
+<td class="nw">거의 놓침</td>
 </tr>
 <tr>
-<td>12–14.5</td>
+<td class="nw">12–14.5</td>
 <td>무너진 곳에 엎드려 몸으로 막고, 뒷발로 모래를 끌어모음</td>
-<td>시도 2</td>
+<td class="nw">시도 2</td>
 </tr>
 <tr>
-<td>14.5–17</td>
+<td class="nw">14.5–17</td>
 <td>파도가 둑에 부딪쳐 갈라지고, 두부가 판 구덩이에 물이 고여 작은 연못이 됨</td>
-<td>예상 밖의 일</td>
+<td class="nw">예상 밖의 일</td>
 </tr>
 <tr>
-<td>17–20</td>
+<td class="nw">17–20</td>
 <td>돌아온 아이의 손이 두부를 쓰다듬음. 성 옆에 가슴을 펴고 앉은 자세 그대로 화면이 넓어져 바다와 모래성이 함께 보임</td>
-<td>결과</td>
+<td class="nw">결과</td>
 </tr>
 </tbody>
 </table></div>
 <ul>
 <li><strong>바뀐 점</strong> — 자기가 만든 성에서 아이의 성으로 바꿔 착한 마음 회차로 만들었습니다.</li>
 </ul>
-<h3 id="ep047-시드니-서핑보드에-올라탄-두부">EP047 · 시드니 · 서핑보드에 올라탄 두부</h3>
+<h3 id="ep047-시드니-서핑보드에-올라탄-두부"><span class="ep">EP047</span>시드니 · 서핑보드에 올라탄 두부</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 넘어져도 다시 올라간다</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "보드 위에 설 수 있을까?"</li>
 <li><strong>길이와 구성</strong> — 20초, 8샷, L 세 번 시도 · 오프닝 ⓕ 장소 와이드 · 엔딩 ② 퇴장 · 아침 · 도전</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
 <th>역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>아침 해변의 넓은 화면(1초): 물가 모래 위에 놓인 작은 서핑보드와 그 앞의 두부 → 보드를 보며 앞발을 들썩이는 두부 얼굴</td>
 <td>질문 걸기</td>
 </tr>
 <tr>
-<td>2–4.5</td>
+<td class="nw">2–4.5</td>
 <td>뛰어오르자 보드가 기우뚱. 반대편으로 데굴 굴러 모래에 떨어짐</td>
 <td>시도 1 실패</td>
 </tr>
 <tr>
-<td>4.5–7</td>
+<td class="nw">4.5–7</td>
 <td>모래투성이 얼굴로 일어나 몸을 부르르 턺</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>7–9.5</td>
+<td class="nw">7–9.5</td>
 <td>이번엔 배부터 올려 엎드림. 네 다리가 대자로 벌어짐</td>
 <td>시도 2</td>
 </tr>
 <tr>
-<td>9.5–12</td>
+<td class="nw">9.5–12</td>
 <td>엎드린 채 눈만 굴리며 좌우 균형을 잡음</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>12–14.5</td>
+<td class="nw">12–14.5</td>
 <td>떨리는 다리로 천천히 일어섬. 엉덩이가 좌우로 흔들림</td>
 <td>시도 3, 거의 됨</td>
 </tr>
 <tr>
-<td>14.5–17</td>
+<td class="nw">14.5–17</td>
 <td>얕은 파도가 보드를 밀어 물가를 따라 쭉 미끄러지기 시작. 눈이 커짐</td>
 <td>예상 밖의 일</td>
 </tr>
 <tr>
-<td>17–20</td>
+<td class="nw">17–20</td>
 <td>보드 위에 서서 귀를 휘날리며 물가를 따라 미끄러져 화면 밖으로 나감. 입이 활짝</td>
 <td>결과</td>
 </tr>
@@ -1636,207 +1750,207 @@ a.card.main{border-color:var(--acc);background:#211d10}a.card.main b{color:var(-
 <ul>
 <li><strong>바뀐 점</strong> — 물에 빠지는 장면을 모래에 떨어지는 장면으로 바꿨습니다.</li>
 </ul>
-<h3 id="ep048-시드니-페리-뱃머리의-두부">EP048 · 시드니 · 페리 뱃머리의 두부</h3>
+<h3 id="ep048-시드니-페리-뱃머리의-두부"><span class="ep">EP048</span>시드니 · 페리 뱃머리의 두부</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 바람도 여행의 일부로 즐긴다</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "모자를 지킬 수 있을까?"</li>
 <li><strong>길이와 구성</strong> — 15초, 컷 없는 1샷, G 고정 카메라(뱃머리 쪽에서 본 정면) · 오프닝 ⓓ 이미 행동 중 · 엔딩 ④ 정지 · 낮 · 도전</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
-<th>역할</th>
+<th class="nw">역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>페리 갑판. 밀짚모자에 선글라스를 쓴 두부가 뱃머리로 걸어오는데 배가 속도를 내며 털이 전부 뒤로 넘어감. 뒤로 큰 아치 다리가 지나감</td>
-<td>질문 걸기</td>
+<td class="nw">질문 걸기</td>
 </tr>
 <tr>
-<td>2–4.5</td>
+<td class="nw">2–4.5</td>
 <td>선글라스가 삐뚤어지고 볼살이 펄럭임. 그래도 버팀</td>
-<td>작은 반응</td>
+<td class="nw">작은 반응</td>
 </tr>
 <tr>
-<td>4.5–7</td>
+<td class="nw">4.5–7</td>
 <td>밀짚모자가 바람에 들썩이더니 훌쩍 벗겨짐. 눈이 커짐</td>
-<td>예상 밖의 일</td>
+<td class="nw">예상 밖의 일</td>
 </tr>
 <tr>
-<td>7–9.5</td>
+<td class="nw">7–9.5</td>
 <td>폴짝 뛰어 앞발로 모자 끈을 밟아 잡음. 모자가 갑판 끝에서 멈춤</td>
-<td>거의 놓침</td>
+<td class="nw">거의 놓침</td>
 </tr>
 <tr>
-<td>9.5–12</td>
+<td class="nw">9.5–12</td>
 <td>모자를 물고 와 머리를 숙여 다시 쓰고, 이번엔 앞발 하나로 꾹 누름</td>
-<td>작은 반응</td>
+<td class="nw">작은 반응</td>
 </tr>
 <tr>
-<td>12–15</td>
+<td class="nw">12–15</td>
 <td>발을 넓게 벌리고 뱃머리에 섬. 한 발로 모자를 누른 채 혀가 바람에 옆으로 날림. 그대로 끝</td>
-<td>결과</td>
+<td class="nw">결과</td>
 </tr>
 </tbody>
 </table></div>
 <ul>
 <li><strong>바뀐 점</strong> — 처음 안은 뱃머리에서 풍경을 바라보며 끝났습니다. 바람에 날아가는 모자를 지키는 이야기로 바꿨습니다.</li>
 </ul>
-<h3 id="ep049-시드니-아이스크림이-녹기-전에">EP049 · 시드니 · 아이스크림이 녹기 전에</h3>
+<h3 id="ep049-시드니-아이스크림이-녹기-전에"><span class="ep">EP049</span>시드니 · 아이스크림이 녹기 전에</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 아껴 두다 놓쳐도 웃는다</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "녹기 전에 맛볼 수 있을까?"</li>
 <li><strong>길이와 구성</strong> — 15초, 6샷, A 기본형 · 오프닝 ⓑ 미스터리 클로즈업 · 엔딩 ① 카메라 응시 · 낮 · 개그 · 간식</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
-<th>역할</th>
+<th class="nw">역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>벤치 위 하얗고 동그란 것 뒤에서 까만 코와 눈 두 개가 쑥 올라옴. 강아지용 컵 아이스크림 너머의 두부 얼굴</td>
-<td>질문 걸기</td>
+<td class="nw">질문 걸기</td>
 </tr>
 <tr>
-<td>2–4.5</td>
+<td class="nw">2–4.5</td>
 <td>바로 먹지 않고 컵을 한 바퀴 돌며 냄새부터 맡음</td>
-<td>작은 반응</td>
+<td class="nw">작은 반응</td>
 </tr>
 <tr>
-<td>4.5–7</td>
+<td class="nw">4.5–7</td>
 <td>햇빛에 아이스크림이 주르륵 녹기 시작. 당황해 발을 동동</td>
-<td>예상 밖의 일</td>
+<td class="nw">예상 밖의 일</td>
 </tr>
 <tr>
-<td>7–9.5</td>
+<td class="nw">7–9.5</td>
 <td>컵을 그늘로 옮기려 코로 밂. 컵이 벤치 끝에서 아슬아슬하게 멈춤</td>
-<td>시도, 거의 놓침</td>
+<td class="nw">시도, 거의 놓침</td>
 </tr>
 <tr>
-<td>9.5–12</td>
+<td class="nw">9.5–12</td>
 <td>코끝에 크림이 묻어 눈이 가운데로 모임</td>
-<td>작은 반응</td>
+<td class="nw">작은 반응</td>
 </tr>
 <tr>
-<td>12–15</td>
+<td class="nw">12–15</td>
 <td>혀로 코를 날름 핥고 눈이 커짐. 코에 하얀 크림을 묻힌 채 카메라를 보고 웃음</td>
-<td>결과</td>
+<td class="nw">결과</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="ep050-시드니-비치타월-자리를-잡는-두부">EP050 · 시드니 · 비치타월 자리를 잡는 두부</h3>
+<h3 id="ep050-시드니-비치타월-자리를-잡는-두부"><span class="ep">EP050</span>시드니 · 비치타월 자리를 잡는 두부</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 자기 자리를 스스로 만든다</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "타월을 펼 수 있을까?"</li>
 <li><strong>길이와 구성</strong> — 20초, 9샷, F 몽타주 · 오프닝 ⓓ 이미 행동 중 · 엔딩 ⑤ 쉬기 · 낮 · 도전</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
-<th>역할</th>
+<th class="nw">역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>모래사장. 두부가 돌돌 말린 줄무늬 타월 끝을 물고 뒤로 걸으며 펼치는 중</td>
-<td>질문 걸기</td>
+<td class="nw">질문 걸기</td>
 </tr>
 <tr>
-<td>2–4</td>
+<td class="nw">2–4</td>
 <td>바람이 불어 타월이 두부를 덮어 버림. 타월 덩어리가 꿈틀꿈틀</td>
-<td>방해</td>
+<td class="nw">방해</td>
 </tr>
 <tr>
-<td>4–6</td>
+<td class="nw">4–6</td>
 <td>타월 밑에서 얼굴만 쏙 나옴. 머리에 타월을 쓴 모습</td>
-<td>작은 반응</td>
+<td class="nw">작은 반응</td>
 </tr>
 <tr>
-<td>6–8</td>
+<td class="nw">6–8</td>
 <td>귀퉁이를 하나씩 물어다 펴고 앞발로 꾹꾹 누름</td>
-<td>다시</td>
+<td class="nw">다시</td>
 </tr>
 <tr>
-<td>8–10</td>
+<td class="nw">8–10</td>
 <td>또 바람. 한쪽 귀퉁이가 들림</td>
-<td>방해</td>
+<td class="nw">방해</td>
 </tr>
 <tr>
-<td>10–12</td>
+<td class="nw">10–12</td>
 <td>그 귀퉁이 위에 엉덩이로 털썩 앉아 버림</td>
-<td>작은 반응</td>
+<td class="nw">작은 반응</td>
 </tr>
 <tr>
-<td>12–14.5</td>
+<td class="nw">12–14.5</td>
 <td>반대쪽 귀퉁이가 들림. 양쪽을 번갈아 보다 귀가 쫑긋</td>
-<td>예상 밖의 일</td>
+<td class="nw">예상 밖의 일</td>
 </tr>
 <tr>
-<td>14.5–17</td>
+<td class="nw">14.5–17</td>
 <td>조개껍데기를 물어다 귀퉁이마다 하나씩 올려놓음</td>
-<td>방법 발견</td>
+<td class="nw">방법 발견</td>
 </tr>
 <tr>
-<td>17–20</td>
+<td class="nw">17–20</td>
 <td>선글라스를 쓰고 타월 위에 배를 깔고 엎드림. 턱을 내려놓고 눈을 감으며 납작하게 녹아내림. 그대로 끝</td>
-<td>결과</td>
+<td class="nw">결과</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="ep051-시드니-돌아오는-부메랑을-잡는-두부">EP051 · 시드니 · 돌아오는 부메랑을 잡는 두부</h3>
+<h3 id="ep051-시드니-돌아오는-부메랑을-잡는-두부"><span class="ep">EP051</span>시드니 · 돌아오는 부메랑을 잡는 두부</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 쫓지 않고 기다렸다 잡는다</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "돌아오는 부메랑을 잡을 수 있을까?"</li>
 <li><strong>길이와 구성</strong> — 15초, 6샷, I 슬로모션 절정 · 오프닝 ⓖ 두부 시점 · 엔딩 ④ 정지 · 해 질 녘 · 약한 순간+도전</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
 <th>역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>두부 시점: 노을 하늘로 빙글빙글 날아가는 말랑한 장난감 부메랑(1초) → 고개를 돌려 눈으로 쫓는 두부 얼굴</td>
 <td>질문 걸기</td>
 </tr>
 <tr>
-<td>2–4</td>
+<td class="nw">2–4</td>
 <td>부메랑을 쫓아 달려가는데 부메랑이 크게 돌아 되돌아옴</td>
 <td>시도 1</td>
 </tr>
 <tr>
-<td>4–6.5</td>
+<td class="nw">4–6.5</td>
 <td>머리 위로 휙 지나가자 납작 엎드려 귀를 접음</td>
 <td>약한 순간, 작은 반응</td>
 </tr>
 <tr>
-<td>6.5–9</td>
+<td class="nw">6.5–9</td>
 <td>부메랑이 모래에 툭 떨어짐. 살금살금 다가가 코로 톡 건드려 봄</td>
 <td>예상 밖의 일, 작은 반응</td>
 </tr>
 <tr>
-<td>9–11.5</td>
+<td class="nw">9–11.5</td>
 <td>사람 손이 다시 던짐. 이번엔 쫓지 않고 제자리에서 엉덩이를 씰룩이며 기다림. 첫 점프는 한 뼘 모자람</td>
 <td>시도 2, 거의 됨</td>
 </tr>
 <tr>
-<td>11.5–15</td>
+<td class="nw">11.5–15</td>
 <td>슬로모션: 되돌아오는 부메랑을 향해 뛰어올라 입으로 덥석. 귀와 모래가 휘날리고, 문 채로 착지해 가슴을 폄</td>
 <td>결과</td>
 </tr>
@@ -1845,48 +1959,48 @@ a.card.main{border-color:var(--acc);background:#211d10}a.card.main b{color:var(-
 <ul>
 <li><strong>바뀐 점</strong> — 처음 안은 스프링클러 물줄기와 노는 이야기였습니다. 얼굴이 흠뻑 젖는 장면이라 부메랑으로 바꿨습니다.</li>
 </ul>
-<h3 id="ep052-시드니-모래에-박힌-수레를-밀어-주는-두부">EP052 · 시드니 · 모래에 박힌 수레를 밀어 주는 두부</h3>
+<h3 id="ep052-시드니-모래에-박힌-수레를-밀어-주는-두부"><span class="ep">EP052</span>시드니 · 모래에 박힌 수레를 밀어 주는 두부</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 힘이 모자라도 끝까지 돕는다</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "저 수레를 빼낼 수 있을까?"</li>
 <li><strong>길이와 구성</strong> — 15초, 6샷, L 세 번 시도 · 오프닝 ⓓ 이미 행동 중 · 엔딩 ② 퇴장 · 아침 · 착한 마음+도전</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
 <th>역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>아침 해변. 장난감을 실은 아이의 작은 수레 바퀴가 모래에 박혀 있고, 두부가 뒤에서 머리로 밀고 있음</td>
 <td>질문 걸기</td>
 </tr>
 <tr>
-<td>2–4.5</td>
+<td class="nw">2–4.5</td>
 <td>힘껏 밀지만 뒷발만 모래를 파며 헛돎. 수레는 그대로</td>
 <td>시도 1 실패</td>
 </tr>
 <tr>
-<td>4.5–7</td>
+<td class="nw">4.5–7</td>
 <td>숨을 몰아쉬며 박힌 바퀴를 들여다보고 고개를 갸웃</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>7–9.5</td>
+<td class="nw">7–9.5</td>
 <td>바퀴 앞의 모래를 앞발로 파내고 다시 밂. 수레가 한 뼘 움직였다 도로 박힘</td>
 <td>시도 2, 거의 됨</td>
 </tr>
 <tr>
-<td>9.5–12</td>
+<td class="nw">9.5–12</td>
 <td>두리번거리다 납작한 나무판을 물어 와 바퀴 앞에 깖</td>
 <td>방법 발견, 작은 반응</td>
 </tr>
 <tr>
-<td>12–15</td>
+<td class="nw">12–15</td>
 <td>온몸으로 밀자 수레가 판을 타고 쑥 빠져나옴. 아이 손이 끈을 잡고, 두부가 수레 옆을 따라 화면 밖으로 뛰어 나감</td>
 <td>시도 3, 결과</td>
 </tr>
@@ -1895,58 +2009,58 @@ a.card.main{border-color:var(--acc);background:#211d10}a.card.main b{color:var(-
 <ul>
 <li><strong>바뀐 점</strong> — 처음 안은 소라 껍데기 소리를 듣는 이야기였습니다. 도전이 없어서 바꿨고, 소라 개그는 다음 회차에 넣었습니다.</li>
 </ul>
-<h3 id="ep053-시드니-모래-속-보물을-찾는-두부">EP053 · 시드니 · 모래 속 보물을 찾는 두부</h3>
+<h3 id="ep053-시드니-모래-속-보물을-찾는-두부"><span class="ep">EP053</span>시드니 · 모래 속 보물을 찾는 두부</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 궁금한 것은 끝까지 파 본다</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "모래 속에 뭐가 있지?"</li>
 <li><strong>길이와 구성</strong> — 20초, 8샷, K 미스터리 리빌 · 오프닝 ⓑ 미스터리 클로즈업 · 엔딩 ⑥ 다음 도시 예고 소품 · 해 질 녘 · 도전</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
 <th>역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>모래에서 삐죽 나온 알록달록한 모서리 하나. 옆에서 모래가 풀풀 날리더니 모래투성이 두부 얼굴이 쑥 올라옴</td>
 <td>질문 걸기</td>
 </tr>
 <tr>
-<td>2–4.5</td>
+<td class="nw">2–4.5</td>
 <td>앞발로 마구 파냄. 모래가 뒤로 분수처럼 날림</td>
 <td>시도 1</td>
 </tr>
 <tr>
-<td>4.5–7</td>
+<td class="nw">4.5–7</td>
 <td>코에 모래가 들어가 재채기. 귀에 모래가 얹힘</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>7–9.5</td>
+<td class="nw">7–9.5</td>
 <td>먼저 나온 것은 큰 소라 껍데기. 코를 대자 귀에 쏙 끼어 따라 올라옴</td>
 <td>예상 밖의 일</td>
 </tr>
 <tr>
-<td>9.5–12</td>
+<td class="nw">9.5–12</td>
 <td>소라를 한쪽 귀에 쓴 채 고개를 갸웃. 털어서 떨어뜨림</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>12–14.5</td>
+<td class="nw">12–14.5</td>
 <td>다시 파는데 구덩이 벽이 무너져 도로 메워짐</td>
 <td>시도 2, 거의 놓침</td>
 </tr>
 <tr>
-<td>14.5–17</td>
+<td class="nw">14.5–17</td>
 <td>엉덩이를 높이 들고 얼굴까지 넣어 파냄. 꼬리만 빙글빙글</td>
 <td>다시</td>
 </tr>
 <tr>
-<td>17–20</td>
+<td class="nw">17–20</td>
 <td>물고 나온 것은 알록달록한 삼륜차 장난감. 모래 위에 놓고 앞발로 굴려 보며 꼬리를 흔듦</td>
 <td>결과, 다음 도시 예고</td>
 </tr>
@@ -1957,176 +2071,176 @@ a.card.main{border-color:var(--acc);background:#211d10}a.card.main b{color:var(-
 </ul>
 <h2 id="방콕">방콕</h2>
 <p>탈것과 시장의 도시입니다. 더위, 과일, 소나기가 재료입니다. 과일은 두부가 먹지 않습니다. 마지막 회차에서 로마의 민트색 스쿠터 장난감을 얻습니다.</p>
-<h3 id="ep054-시드니-방콕-이동편">EP054 · 시드니 → 방콕 · 이동편</h3>
+<h3 id="ep054-시드니-방콕-이동편"><span class="ep">EP054</span>시드니 → 방콕 · 이동편</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 낯선 탈것도 겁내지 않는다</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "저 작은 차를 탈 수 있을까?"</li>
 <li><strong>길이와 구성</strong> — 25초, 10샷, F 몽타주 · 오프닝 ⓓ 이미 행동 중 · 엔딩 ④ 정지 · 밤 · 도전</li>
 <li><strong>한 장소 규칙의 예외</strong> — 이동편만 여러 장소를 씁니다.</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
 <th>역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>밤 공항의 짐 찾는 곳. 돌아가는 벨트 위의 노란 캐리어 끈을 두부가 물고 당기는 중. 도로 끌려감</td>
 <td>질문 걸기</td>
 </tr>
 <tr>
-<td>2–4.5</td>
+<td class="nw">2–4.5</td>
 <td>버티다가 엉덩방아. 캐리어는 한 바퀴 더 돎</td>
 <td>시도 1 실패, 작은 반응</td>
 </tr>
 <tr>
-<td>4.5–7</td>
+<td class="nw">4.5–7</td>
 <td>두 번째엔 미리 기다렸다가 온몸으로 당겨 끌어내림. 가슴을 폄</td>
 <td>다시</td>
 </tr>
 <tr>
-<td>7–9.5</td>
+<td class="nw">7–9.5</td>
 <td>공항 문을 나서자 후끈한 밤공기. 혀가 쭉 나오고 선글라스가 뿌예짐</td>
 <td>예상 밖의 일</td>
 </tr>
 <tr>
-<td>9.5–12</td>
+<td class="nw">9.5–12</td>
 <td>선글라스를 앞발로 문질러 닦고 고쳐 씀</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>12–14.5</td>
+<td class="nw">12–14.5</td>
 <td>알록달록한 삼륜차가 앞에 멈춤. 입에 문 장난감과 번갈아 보고 귀가 쫑긋</td>
 <td>예상 밖의 일</td>
 </tr>
 <tr>
-<td>14.5–17</td>
+<td class="nw">14.5–17</td>
 <td>발판이 높아 한 번 실패. 뒷발이 허공에서 버둥</td>
 <td>방해</td>
 </tr>
 <tr>
-<td>17–19.5</td>
+<td class="nw">17–19.5</td>
 <td>캐리어를 밟고 올라가 좌석에 착지. 자랑스러운 표정</td>
 <td>방법 발견</td>
 </tr>
 <tr>
-<td>19.5–22</td>
+<td class="nw">19.5–22</td>
 <td>출발. 바람에 귀가 날리고 불빛이 얼굴 위로 스쳐 지나감</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>22–25</td>
+<td class="nw">22–25</td>
 <td>금빛 사원 지붕이 보이는 밤거리. 좌석에 앞발을 올리고 선 두부가 입을 벌리고 웃음. 그대로 끝</td>
 <td>결과</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="ep055-방콕-수상시장에서-망고를-받아-낸-두부">EP055 · 방콕 · 수상시장에서 망고를 받아 낸 두부</h3>
+<h3 id="ep055-방콕-수상시장에서-망고를-받아-낸-두부"><span class="ep">EP055</span>방콕 · 수상시장에서 망고를 받아 낸 두부</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 흔들려도 남의 것을 지켜 준다</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "떨어지는 과일을 잡을 수 있을까?"</li>
 <li><strong>길이와 구성</strong> — 20초, 8샷, E 두부 시점 · 오프닝 ⓕ 장소 와이드 · 엔딩 ① 카메라 응시 · 아침 · 착한 마음+도전</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
-<th>역할</th>
+<th class="nw">역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>아침 운하에 과일 배가 가득한 넓은 화면(1초) → 작은 나무배 위, 바구니 사이에서 발을 넓게 벌리고 선 두부 얼굴</td>
-<td>질문 걸기</td>
+<td class="nw">질문 걸기</td>
 </tr>
 <tr>
-<td>2–4.5</td>
+<td class="nw">2–4.5</td>
 <td>배가 흔들리자 눈이 커지고 네 발로 바닥을 꼭 붙듦</td>
-<td>작은 반응</td>
+<td class="nw">작은 반응</td>
 </tr>
 <tr>
-<td>4.5–7</td>
+<td class="nw">4.5–7</td>
 <td>두부 시점: 옆 배의 과일 더미 꼭대기에서 노란 망고 하나가 기우뚱 흔들림</td>
-<td>예상 밖의 일</td>
+<td class="nw">예상 밖의 일</td>
 </tr>
 <tr>
-<td>7–9.5</td>
+<td class="nw">7–9.5</td>
 <td>뱃전에 앞발을 올리고 목을 빼는데 배가 그쪽으로 확 기욺. 얼른 물러남</td>
-<td>시도 1 실패</td>
+<td class="nw">시도 1 실패</td>
 </tr>
 <tr>
-<td>9.5–12</td>
+<td class="nw">9.5–12</td>
 <td>한가운데로 돌아와 숨을 고르고 망고를 올려다봄. 엉덩이를 씰룩</td>
-<td>작은 반응</td>
+<td class="nw">작은 반응</td>
 </tr>
 <tr>
-<td>12–14.5</td>
+<td class="nw">12–14.5</td>
 <td>두부 시점: 망고가 더미에서 굴러떨어져 뱃전을 넘어오려 함</td>
-<td>거의 놓침</td>
+<td class="nw">거의 놓침</td>
 </tr>
 <tr>
-<td>14.5–17</td>
+<td class="nw">14.5–17</td>
 <td>폴짝 뛰어 두 앞발로 망고를 꾹 눌러 잡음. 물에 빠지기 직전</td>
-<td>결과 1</td>
+<td class="nw">결과 1</td>
 </tr>
 <tr>
-<td>17–20</td>
+<td class="nw">17–20</td>
 <td>망고를 코로 밀어 옆 배의 손에 돌려줌. 그 손이 꽃목걸이를 걸어 주고, 두부가 카메라를 보고 웃음</td>
-<td>결과 2</td>
+<td class="nw">결과 2</td>
 </tr>
 </tbody>
 </table></div>
 <ul>
 <li><strong>바뀐 점</strong> — 처음 안은 바나나를 얻어 무는 이야기였습니다. 떨어지는 망고를 받아 돌려주는 이야기로 바꿨습니다.</li>
 </ul>
-<h3 id="ep056-방콕-사원의-작은-종을-울리는-두부">EP056 · 방콕 · 사원의 작은 종을 울리는 두부</h3>
+<h3 id="ep056-방콕-사원의-작은-종을-울리는-두부"><span class="ep">EP056</span>방콕 · 사원의 작은 종을 울리는 두부</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 작은 소리도 스스로 내 본다</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "저 종을 울릴 수 있을까?"</li>
 <li><strong>길이와 구성</strong> — 15초, 6샷, J 소리 중심 · 오프닝 ⓔ 소리 먼저 · 엔딩 ④ 정지 · 낮 · 도전</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
 <th>역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>딸랑. 사원 처마에 줄지어 달린 작은 종이 바람에 울리고, 그 아래서 두부의 귀가 한쪽씩 쫑긋 섬</td>
 <td>질문 걸기</td>
 </tr>
 <tr>
-<td>2–4.5</td>
+<td class="nw">2–4.5</td>
 <td>종이 울릴 때마다 고개가 왼쪽, 오른쪽으로 갸웃</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>4.5–7</td>
+<td class="nw">4.5–7</td>
 <td>가장 낮은 종 아래에서 뒷발로 서서 앞발을 뻗음. 한 뼘 모자라 휘청</td>
 <td>시도 1 실패</td>
 </tr>
 <tr>
-<td>7–9.5</td>
+<td class="nw">7–9.5</td>
 <td>바람이 멎어 종이 조용해짐. 종과 하늘을 번갈아 보고 낑</td>
 <td>예상 밖의 일, 작은 반응</td>
 </tr>
 <tr>
-<td>9.5–12</td>
+<td class="nw">9.5–12</td>
 <td>돌계단 위로 올라가 다시 앞발을 뻗음. 발끝이 종 끈을 스침</td>
 <td>시도 2, 거의 됨</td>
 </tr>
 <tr>
-<td>12–15</td>
+<td class="nw">12–15</td>
 <td>폴짝 뛰어 코로 종을 톡. 댕 하고 울리자 귀가 쫑긋 서고 꼬리가 빨라짐. 그대로 끝</td>
 <td>결과</td>
 </tr>
@@ -2135,162 +2249,162 @@ a.card.main{border-color:var(--acc);background:#211d10}a.card.main b{color:var(-
 <ul>
 <li><strong>바뀐 점</strong> — 처음 안은 망고 가게 줄에 서는 이야기였습니다. 줄 서기가 12월과 삿포로에 이미 있어 종으로 바꿨습니다.</li>
 </ul>
-<h3 id="ep057-방콕-긴-사원-계단을-오르는-두부">EP057 · 방콕 · 긴 사원 계단을 오르는 두부</h3>
+<h3 id="ep057-방콕-긴-사원-계단을-오르는-두부"><span class="ep">EP057</span>방콕 · 긴 사원 계단을 오르는 두부</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 끝이 안 보여도 한 칸씩 간다</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "꼭대기에 닿을 수 있을까?"</li>
 <li><strong>길이와 구성</strong> — 20초, 8샷, A 기본형 · 오프닝 ⓖ 두부 시점 · 엔딩 ⑦ 풍경으로 빠짐 · 해 질 녘 · 약한 순간+도전</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
 <th>역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>두부 시점: 까마득히 이어진 금빛 사원 계단의 꼭대기(1초) → 첫 칸에 앞발을 올린 두부 얼굴</td>
 <td>질문 걸기</td>
 </tr>
 <tr>
-<td>2–4.5</td>
+<td class="nw">2–4.5</td>
 <td>첫 몇 칸은 신나게 폴짝폴짝</td>
 <td>시도 1</td>
 </tr>
 <tr>
-<td>4.5–7</td>
+<td class="nw">4.5–7</td>
 <td>열 칸쯤에서 멈춰 혀를 쭉 내밀고 헐떡임</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>7–9.5</td>
+<td class="nw">7–9.5</td>
 <td>뒤를 돌아보니 아래가 까마득함. 다리가 후들거리고 귀가 젖혀짐</td>
 <td>약한 순간</td>
 </tr>
 <tr>
-<td>9.5–12</td>
+<td class="nw">9.5–12</td>
 <td>계단에 납작 엎드려 눈을 꼭 감았다가 한쪽만 살며시 뜸</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>12–14.5</td>
+<td class="nw">12–14.5</td>
 <td>위에서 꽃잎 하나가 팔랑팔랑 내려와 코에 앉음. 위를 올려다봄</td>
 <td>예상 밖의 일</td>
 </tr>
 <tr>
-<td>14.5–17</td>
+<td class="nw">14.5–17</td>
 <td>위만 보며 한 칸, 또 한 칸. 마지막 칸에 앞발만 걸리고 뒷발이 버둥</td>
 <td>시도 2, 거의 놓침</td>
 </tr>
 <tr>
-<td>17–20</td>
+<td class="nw">17–20</td>
 <td>올라서서 바람을 맞으며 가슴을 폄. 귀가 날리는 자세 그대로 화면이 넓어져 노을 진 도시가 내려다보임</td>
 <td>결과</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="ep058-방콕-코코넛을-옮기는-두부">EP058 · 방콕 · 코코넛을 옮기는 두부</h3>
+<h3 id="ep058-방콕-코코넛을-옮기는-두부"><span class="ep">EP058</span>방콕 · 코코넛을 옮기는 두부</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 안 되는 건 다른 방법으로 한다</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "저 큰 코코넛을 가져갈 수 있을까?"</li>
 <li><strong>길이와 구성</strong> — 15초, 6샷, L 세 번 시도 · 오프닝 ⓓ 이미 행동 중 · 엔딩 ④ 정지 · 낮 · 도전 · 간식</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
 <th>역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>야자수 아래. 두부가 자기 머리만 한 초록 코코넛을 입으로 물려는 중. 입이 미끄러짐</td>
 <td>질문 걸기</td>
 </tr>
 <tr>
-<td>2–4.5</td>
+<td class="nw">2–4.5</td>
 <td>입을 몇 번 벌렸다 닫으며 코코넛을 노려봄</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>4.5–7</td>
+<td class="nw">4.5–7</td>
 <td>앞발 두 개로 끌어안고 당김. 뒤로 벌렁 넘어짐</td>
 <td>시도 2 실패</td>
 </tr>
 <tr>
-<td>7–9.5</td>
+<td class="nw">7–9.5</td>
 <td>누운 채 코코넛이 데굴 구르는 걸 보고 귀가 쫑긋</td>
 <td>방법 발견, 작은 반응</td>
 </tr>
 <tr>
-<td>9.5–12</td>
+<td class="nw">9.5–12</td>
 <td>코로 밀며 데굴데굴. 내리막에서 코코넛이 혼자 달아나자 전력 질주로 앞질러 막음</td>
 <td>시도 3, 거의 놓침</td>
 </tr>
 <tr>
-<td>12–15</td>
+<td class="nw">12–15</td>
 <td>사람 손이 반으로 가른 코코넛에 물을 담아 옆에 놓음. 두 코코넛 사이에 앉아 혀를 내밀고 웃음. 그대로 끝</td>
 <td>결과</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="ep059-방콕-소나기를-피하는-두부">EP059 · 방콕 · 소나기를 피하는 두부</h3>
+<h3 id="ep059-방콕-소나기를-피하는-두부"><span class="ep">EP059</span>방콕 · 소나기를 피하는 두부</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 갑작스러운 일에도 방법을 찾는다</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "비를 피할 수 있을까?"</li>
 <li><strong>길이와 구성</strong> — 20초, 8샷, I 슬로모션 절정 · 오프닝 ⓑ 미스터리 클로즈업 · 엔딩 ② 퇴장 · 낮 · 약한 순간+도전</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
 <th>역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>햇빛 쨍쨍한 골목 바닥에 물방울 자국이 톡, 톡 찍힘. 화면이 올라가며 코에 한 방울 맞은 두부 얼굴</td>
 <td>질문 걸기</td>
 </tr>
 <tr>
-<td>2–4</td>
+<td class="nw">2–4</td>
 <td>코를 핥고 하늘을 올려다봄. 두 번째 방울이 이마에</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>4–6.5</td>
+<td class="nw">4–6.5</td>
 <td>순식간에 장대비. 귀가 젖혀지고 이리저리 뜀</td>
 <td>약한 순간</td>
 </tr>
 <tr>
-<td>6.5–9</td>
+<td class="nw">6.5–9</td>
 <td>처마 밑으로 뛰어들지만 좁아서 엉덩이가 비를 맞음</td>
 <td>시도 1 실패</td>
 </tr>
 <tr>
-<td>9–11.5</td>
+<td class="nw">9–11.5</td>
 <td>뒤를 돌아보고 억울한 표정. 엉덩이를 처마 안으로 끌어당김</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>11.5–14</td>
+<td class="nw">11.5–14</td>
 <td>바닥에 떨어진 큰 바나나 잎을 발견. 귀가 쫑긋</td>
 <td>예상 밖의 일</td>
 </tr>
 <tr>
-<td>14–16.5</td>
+<td class="nw">14–16.5</td>
 <td>잎자루를 물고 들어 올리다 한 번 놓침. 다시 물어 머리 위로</td>
 <td>방법 발견, 거의 놓침</td>
 </tr>
 <tr>
-<td>16.5–20</td>
+<td class="nw">16.5–20</td>
 <td>슬로모션: 바나나 잎 우산을 쓰고 빗속을 당당히 걸어감. 빗방울이 잎에서 튀고, 그대로 화면 밖으로 나감</td>
 <td>결과</td>
 </tr>
@@ -2299,48 +2413,48 @@ a.card.main{border-color:var(--acc);background:#211d10}a.card.main b{color:var(-
 <ul>
 <li><strong>위험</strong> — 비에 젖은 털을 가까이에서 보여 주지 않습니다(젖은 털이 뾰족하게 굳어 보인 적이 있음).</li>
 </ul>
-<h3 id="ep060-방콕-선풍기-바람을-붙잡는-두부">EP060 · 방콕 · 선풍기 바람을 붙잡는 두부</h3>
+<h3 id="ep060-방콕-선풍기-바람을-붙잡는-두부"><span class="ep">EP060</span>방콕 · 선풍기 바람을 붙잡는 두부</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 더위도 꾀로 이겨 낸다</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "바람을 붙잡을 수 있을까?"</li>
 <li><strong>길이와 구성</strong> — 15초, 컷 없는 1샷, G 고정 카메라(정면) · 오프닝 ⓓ 이미 행동 중 · 엔딩 ⑤ 쉬기 · 낮 · 도전</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
 <th>역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>더운 가게 앞. 혀를 길게 뺀 두부 앞으로 회전하는 선풍기 바람이 지나가며 털이 날림. 눈이 스르르 감기다 바람이 떠남</td>
 <td>질문 걸기</td>
 </tr>
 <tr>
-<td>2–4.5</td>
+<td class="nw">2–4.5</td>
 <td>선풍기 머리를 따라 옆걸음으로 졸졸 따라감</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>4.5–7</td>
+<td class="nw">4.5–7</td>
 <td>바람이 돌아오자 또 반대로 옆걸음. 발이 꼬여 콩 주저앉음</td>
 <td>시도 실패</td>
 </tr>
 <tr>
-<td>7–9.5</td>
+<td class="nw">7–9.5</td>
 <td>주저앉은 눈높이에 선풍기 뒤의 단추가 보임. 고개를 갸웃</td>
 <td>예상 밖의 일, 작은 반응</td>
 </tr>
 <tr>
-<td>9.5–12</td>
+<td class="nw">9.5–12</td>
 <td>코로 단추를 꾹. 선풍기가 엉뚱한 쪽에서 멈춤. 다시 꾹 눌러 돌리고 자기 앞에서 또 꾹</td>
 <td>방법 발견, 거의 됨</td>
 </tr>
 <tr>
-<td>12–15</td>
+<td class="nw">12–15</td>
 <td>바람이 두부 앞에 딱 멈춤. 배를 깔고 엎드려 귀를 펄럭이며 눈을 감고 납작하게 녹아내림. 그대로 끝</td>
 <td>결과</td>
 </tr>
@@ -2349,95 +2463,95 @@ a.card.main{border-color:var(--acc);background:#211d10}a.card.main b{color:var(-
 <ul>
 <li><strong>바뀐 점</strong> — 처음 안은 사람 손이 회전을 멈춰 줬습니다. 두부가 스스로 단추를 눌러 해내게 바꿨습니다.</li>
 </ul>
-<h3 id="ep061-방콕-뾰족한-과일-앞의-두부">EP061 · 방콕 · 뾰족한 과일 앞의 두부</h3>
+<h3 id="ep061-방콕-뾰족한-과일-앞의-두부"><span class="ep">EP061</span>방콕 · 뾰족한 과일 앞의 두부</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 처음 보는 것도 궁금해한다</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "저 뾰족한 건 뭐지?"</li>
 <li><strong>길이와 구성</strong> — 15초, 6샷, K 미스터리 리빌 · 오프닝 ⓑ 미스터리 클로즈업 · 엔딩 ② 퇴장 · 아침 · 개그</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
-<th>역할</th>
+<th class="nw">역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>가시가 뾰족뾰족한 초록 덩어리의 클로즈업. 그 뒤에서 귀 두 개가 올라오고 두부 얼굴이 빼꼼</td>
-<td>질문 걸기</td>
+<td class="nw">질문 걸기</td>
 </tr>
 <tr>
-<td>2–4.5</td>
+<td class="nw">2–4.5</td>
 <td>고개를 왼쪽, 오른쪽으로 갸웃. 귀가 따로 움직임</td>
-<td>작은 반응</td>
+<td class="nw">작은 반응</td>
 </tr>
 <tr>
-<td>4.5–7</td>
+<td class="nw">4.5–7</td>
 <td>조심스레 앞발로 가시 끝을 톡. 얼른 뗌</td>
-<td>시도 1 실패</td>
+<td class="nw">시도 1 실패</td>
 </tr>
 <tr>
-<td>7–9.5</td>
+<td class="nw">7–9.5</td>
 <td>코를 가까이 대고 한 번 킁. 눈이 휘둥그레지며 뒤로 벌렁 넘어짐</td>
-<td>예상 밖의 일</td>
+<td class="nw">예상 밖의 일</td>
 </tr>
 <tr>
-<td>9.5–12</td>
+<td class="nw">9.5–12</td>
 <td>일어나 앞발로 코를 문지르고 재채기</td>
-<td>작은 반응</td>
+<td class="nw">작은 반응</td>
 </tr>
 <tr>
-<td>12–15</td>
+<td class="nw">12–15</td>
 <td>과일을 한 번 흘겨보고 옆의 꽃바구니로 옮겨 가 꽃 냄새를 깊이 맡음. 고개를 흔들며 총총 화면 밖으로 나감</td>
-<td>결과</td>
+<td class="nw">결과</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="ep062-방콕-걸린-꽃등을-띄워-주는-두부">EP062 · 방콕 · 걸린 꽃등을 띄워 주는 두부</h3>
+<h3 id="ep062-방콕-걸린-꽃등을-띄워-주는-두부"><span class="ep">EP062</span>방콕 · 걸린 꽃등을 띄워 주는 두부</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 남의 소원을 밀어 준다</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "걸린 꽃등을 띄워 줄 수 있을까?"</li>
 <li><strong>길이와 구성</strong> — 15초, 6샷, A 기본형 · 오프닝 ⓓ 이미 행동 중 · 엔딩 ⑦ 풍경으로 빠짐 · 밤 · 착한 마음</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
 <th>역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>밤 강가. 촛불 켠 연꽃 등이 물가 풀에 걸려 제자리에서 맴돌고, 두부가 물가에서 앞발을 뻗고 있음</td>
 <td>질문 걸기</td>
 </tr>
 <tr>
-<td>2–4.5</td>
+<td class="nw">2–4.5</td>
 <td>앞발이 닿지 않음. 물에 발끝이 닿자 얼른 뗌</td>
 <td>시도 1 실패</td>
 </tr>
 <tr>
-<td>4.5–7</td>
+<td class="nw">4.5–7</td>
 <td>젖은 발끝을 털고 꽃등과 아이의 손을 번갈아 봄</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>7–9.5</td>
+<td class="nw">7–9.5</td>
 <td>두리번거리다 긴 나뭇가지를 물고 옴. 가지가 길어 고개가 기우뚱</td>
 <td>방법 발견, 작은 반응</td>
 </tr>
 <tr>
-<td>9.5–12</td>
+<td class="nw">9.5–12</td>
 <td>가지 끝으로 톡. 꽃등이 풀에서 빠졌다가 물살에 도로 밀려옴</td>
 <td>시도 2, 거의 됨</td>
 </tr>
 <tr>
-<td>12–15</td>
+<td class="nw">12–15</td>
 <td>한 번 더 길게 밀자 꽃등이 물살을 타고 떠남. 가지를 문 채 꼬리를 흔드는 자세 그대로 화면이 넓어져 강 위의 꽃등 수십 개가 보임</td>
 <td>결과</td>
 </tr>
@@ -2447,58 +2561,58 @@ a.card.main{border-color:var(--acc);background:#211d10}a.card.main b{color:var(-
 <li><strong>바뀐 점</strong> — 처음 안의 이 자리는 야시장 불빛을 구경하는 이야기였습니다. 야시장은 다음 회차로 옮기고, 이 회차는 착한 마음 이야기로 새로 썼습니다.</li>
 <li><strong>위험</strong> — 입에 문 나뭇가지로 미는 동작이 어색하게 나오면 코로 미는 동작으로 바꿉니다.</li>
 </ul>
-<h3 id="ep063-방콕-야시장-고리-던지기">EP063 · 방콕 · 야시장 고리 던지기</h3>
+<h3 id="ep063-방콕-야시장-고리-던지기"><span class="ep">EP063</span>방콕 · 야시장 고리 던지기</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 안 맞으면 자기 방식으로 맞힌다</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "고리를 걸 수 있을까?"</li>
 <li><strong>길이와 구성</strong> — 20초, 8샷, L 세 번 시도 · 오프닝 ⓖ 두부 시점 · 엔딩 ⑥ 다음 도시 예고 소품 · 밤 · 도전</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
 <th>역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>두부 시점: 전구 불빛 아래 줄지어 선 말뚝들과 맨 뒤에 놓인 민트색 스쿠터 장난감(1초) → 고리를 입에 문 두부 얼굴</td>
 <td>질문 걸기</td>
 </tr>
 <tr>
-<td>2–4.5</td>
+<td class="nw">2–4.5</td>
 <td>고개를 휙 돌려 던짐. 고리가 바로 발 앞에 떨어짐</td>
 <td>시도 1 실패</td>
 </tr>
 <tr>
-<td>4.5–7</td>
+<td class="nw">4.5–7</td>
 <td>발 앞의 고리를 내려다보고 귀가 처짐</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>7–9.5</td>
+<td class="nw">7–9.5</td>
 <td>뒤로 물러났다 달려오며 던짐. 고리가 말뚝에 맞고 튕겨 나감</td>
 <td>시도 2, 거의 됨</td>
 </tr>
 <tr>
-<td>9.5–12</td>
+<td class="nw">9.5–12</td>
 <td>튕겨 나온 고리가 굴러와 코에 걸림. 눈이 가운데로 모임</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>12–14.5</td>
+<td class="nw">12–14.5</td>
 <td>고리를 코에 건 채 좌판 위로 폴짝 올라섬</td>
 <td>예상 밖의 일</td>
 </tr>
 <tr>
-<td>14.5–17</td>
+<td class="nw">14.5–17</td>
 <td>말뚝 바로 앞까지 걸어가 고개를 숙여 고리를 쏙 걸어 놓음</td>
 <td>시도 3</td>
 </tr>
 <tr>
-<td>17–20</td>
+<td class="nw">17–20</td>
 <td>사람 손이 민트색 스쿠터 장난감을 내려 줌. 앞발을 얹고 꼬리를 흔듦</td>
 <td>결과, 다음 도시 예고</td>
 </tr>
@@ -2509,69 +2623,69 @@ a.card.main{border-color:var(--acc);background:#211d10}a.card.main b{color:var(-
 </ul>
 <h2 id="로마">로마</h2>
 <p>분수, 계단, 스쿠터의 도시입니다. 사람 음식은 두부가 먹지 않습니다. 방콕에서 얻은 스쿠터 장난감이 진짜 스쿠터로 이어지고, 마지막 회차에서 알프스의 작은 방울을 얻습니다.</p>
-<h3 id="ep064-방콕-로마-이동편">EP064 · 방콕 → 로마 · 이동편</h3>
+<h3 id="ep064-방콕-로마-이동편"><span class="ep">EP064</span>방콕 → 로마 · 이동편</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 잃어버려도 침착하게 찾는다</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "여권은 어디 갔지? 비행기를 탈 수 있을까?"</li>
 <li><strong>길이와 구성</strong> — 25초, 10샷, F 몽타주 · 오프닝 ⓓ 이미 행동 중 · 엔딩 ⑦ 풍경으로 빠짐 · 아침 · 약한 순간+도전</li>
 <li><strong>한 장소 규칙의 예외</strong> — 이동편만 여러 장소를 씁니다.</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
 <th>역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>공항 탑승구 앞. 캐리어를 끌고 달려오던 두부가 급정거. 입에 물고 있어야 할 여권이 없음</td>
 <td>질문 걸기</td>
 </tr>
 <tr>
-<td>2–4.5</td>
+<td class="nw">2–4.5</td>
 <td>제자리에서 빙글 돌며 발밑을 살핌. 귀가 뒤로 젖혀짐</td>
 <td>약한 순간, 작은 반응</td>
 </tr>
 <tr>
-<td>4.5–7</td>
+<td class="nw">4.5–7</td>
 <td>되돌아가 대기석 의자 밑을 뒤짐. 엉덩이만 보임</td>
 <td>시도 1</td>
 </tr>
 <tr>
-<td>7–9.5</td>
+<td class="nw">7–9.5</td>
 <td>캐리어 뒤, 화분 뒤를 차례로 들여다봄. 없음</td>
 <td>시도 2 실패</td>
 </tr>
 <tr>
-<td>9.5–12</td>
+<td class="nw">9.5–12</td>
 <td>캐리어 위에 턱을 올리고 한숨. 그때 캐리어 옆주머니에서 여권 모서리가 삐죽 보임</td>
 <td>예상 밖의 일, 작은 반응</td>
 </tr>
 <tr>
-<td>12–14.5</td>
+<td class="nw">12–14.5</td>
 <td>여권을 물고 전력 질주. 탑승구 줄이 줄어드는 중</td>
 <td>거의 놓침</td>
 </tr>
 <tr>
-<td>14.5–17</td>
+<td class="nw">14.5–17</td>
 <td>뒷발로 서서 여권을 내밀고 통과. 꼬리가 빠르게 움직임</td>
 <td>이음</td>
 </tr>
 <tr>
-<td>17–19.5</td>
+<td class="nw">17–19.5</td>
 <td>기내 창가. 창에 코를 붙이고 구름을 봄. 유리에 코 자국</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>19.5–22</td>
+<td class="nw">19.5–22</td>
 <td>구름이 걷히자 아래로 붉은 지붕들과 둥근 경기장이 보임. 귀가 쫑긋</td>
 <td>예상 밖의 일</td>
 </tr>
 <tr>
-<td>22–25</td>
+<td class="nw">22–25</td>
 <td>돌길 위. 캐리어를 끌던 두부가 멈춰 서서 올려다봄. 그 자세 그대로 화면이 넓어져 햇빛 속의 거대한 아치 경기장이 보임</td>
 <td>결과</td>
 </tr>
@@ -2580,115 +2694,115 @@ a.card.main{border-color:var(--acc);background:#211d10}a.card.main b{color:var(-
 <ul>
 <li><strong>바뀐 점</strong> — 기내식 빵을 먹는 장면을 뺐습니다.</li>
 </ul>
-<h3 id="ep065-로마-스쿠터-바구니에-탄-두부">EP065 · 로마 · 스쿠터 바구니에 탄 두부</h3>
+<h3 id="ep065-로마-스쿠터-바구니에-탄-두부"><span class="ep">EP065</span>로마 · 스쿠터 바구니에 탄 두부</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 높은 자리도 꾀로 올라탄다</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "바구니에 탈 수 있을까?"</li>
 <li><strong>길이와 구성</strong> — 20초, 8샷, E 두부 시점 · 오프닝 ⓖ 두부 시점 · 엔딩 ② 퇴장 · 낮 · 도전</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
-<th>역할</th>
+<th class="nw">역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>두부 시점: 골목에 세워진 민트색 스쿠터의 앞 바구니를 올려다봄(1초) → 입에 문 장난감 스쿠터와 번갈아 보는 두부 얼굴</td>
-<td>질문 걸기</td>
+<td class="nw">질문 걸기</td>
 </tr>
 <tr>
-<td>2–4.5</td>
+<td class="nw">2–4.5</td>
 <td>뛰어올라 보지만 바구니 테두리에 앞발만 걸림</td>
-<td>시도 1 실패</td>
+<td class="nw">시도 1 실패</td>
 </tr>
 <tr>
-<td>4.5–7</td>
+<td class="nw">4.5–7</td>
 <td>매달린 채 뒷발을 허우적. 엉덩이가 좌우로 흔들리다 툭 떨어짐</td>
-<td>작은 반응</td>
+<td class="nw">작은 반응</td>
 </tr>
 <tr>
-<td>7–9.5</td>
+<td class="nw">7–9.5</td>
 <td>두부 시점: 스쿠터 옆의 화분과 발판이 계단처럼 이어져 있음</td>
-<td>방법 발견</td>
+<td class="nw">방법 발견</td>
 </tr>
 <tr>
-<td>9.5–12</td>
+<td class="nw">9.5–12</td>
 <td>화분을 딛고 발판으로, 발판에서 점프. 바구니 안으로 쏙</td>
-<td>시도 2</td>
+<td class="nw">시도 2</td>
 </tr>
 <tr>
-<td>12–14.5</td>
+<td class="nw">12–14.5</td>
 <td>바구니에서 얼굴만 내밀고 선글라스를 코로 올려 씀</td>
-<td>작은 반응</td>
+<td class="nw">작은 반응</td>
 </tr>
 <tr>
-<td>14.5–17</td>
+<td class="nw">14.5–17</td>
 <td>사람 손이 시동을 걺. 부르릉 떨림에 귀가 쫑긋, 눈이 커짐</td>
-<td>예상 밖의 일</td>
+<td class="nw">예상 밖의 일</td>
 </tr>
 <tr>
-<td>17–20</td>
+<td class="nw">17–20</td>
 <td>스쿠터가 골목을 달려 나감. 바구니 속 두부의 귀와 혀가 바람에 날리며 화면 밖으로</td>
-<td>결과</td>
+<td class="nw">결과</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="ep066-로마-떨어진-양말을-돌려주는-두부">EP066 · 로마 · 떨어진 양말을 돌려주는 두부</h3>
+<h3 id="ep066-로마-떨어진-양말을-돌려주는-두부"><span class="ep">EP066</span>로마 · 떨어진 양말을 돌려주는 두부</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 떨어진 것은 주인에게 돌려준다</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "저 높은 창까지 양말을 돌려줄 수 있을까?"</li>
 <li><strong>길이와 구성</strong> — 20초, 8샷, A 기본형 · 오프닝 ⓓ 이미 행동 중 · 엔딩 ④ 정지 · 아침 · 착한 마음</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
 <th>역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>아침 골목. 빨랫줄에서 빨간 양말 한 짝이 팔랑팔랑 떨어져 두부 머리에 얹힘. 두부가 위를 올려다봄</td>
 <td>질문 걸기</td>
 </tr>
 <tr>
-<td>2–4.5</td>
+<td class="nw">2–4.5</td>
 <td>양말을 머리에 얹은 채 고개를 갸웃. 양말이 코 앞으로 흘러내림</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>4.5–7</td>
+<td class="nw">4.5–7</td>
 <td>양말을 물고 벽을 향해 폴짝폴짝. 창은 까마득히 높음</td>
 <td>시도 1 실패</td>
 </tr>
 <tr>
-<td>7–9.5</td>
+<td class="nw">7–9.5</td>
 <td>계단 몇 칸을 올라가 보지만 창은 여전히 멀음. 낑 소리</td>
 <td>시도 2</td>
 </tr>
 <tr>
-<td>9.5–12</td>
+<td class="nw">9.5–12</td>
 <td>위층 창에서 줄에 매단 작은 바구니가 스르르 내려옴. 귀가 쫑긋</td>
 <td>예상 밖의 일</td>
 </tr>
 <tr>
-<td>12–14.5</td>
+<td class="nw">12–14.5</td>
 <td>양말을 바구니에 넣으려는데 바구니가 빙글 돌아 양말이 테두리에 걸쳐짐</td>
 <td>거의 놓침, 작은 반응</td>
 </tr>
 <tr>
-<td>14.5–17</td>
+<td class="nw">14.5–17</td>
 <td>앞발로 바구니를 붙잡고 코로 양말을 쏙 밀어 넣음</td>
 <td>다시</td>
 </tr>
 <tr>
-<td>17–20</td>
+<td class="nw">17–20</td>
 <td>바구니가 올라갔다가 다시 내려옴. 안에는 노란 꽃 한 송이. 바구니에 앞발을 얹고 위를 보며 꼬리를 흔듦. 그대로 끝</td>
 <td>결과</td>
 </tr>
@@ -2697,58 +2811,58 @@ a.card.main{border-color:var(--acc);background:#211d10}a.card.main b{color:var(-
 <ul>
 <li><strong>바뀐 점</strong> — 처음 안은 젤라토 가게에서 맛을 고르는 이야기였습니다. 줄 서기와 간식이 겹쳐서 바꿨습니다.</li>
 </ul>
-<h3 id="ep067-로마-분수에-동전을-넣는-두부">EP067 · 로마 · 분수에 동전을 넣는 두부</h3>
+<h3 id="ep067-로마-분수에-동전을-넣는-두부"><span class="ep">EP067</span>로마 · 분수에 동전을 넣는 두부</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 소원은 스스로 던진다</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "동전이 분수에 들어갈까?"</li>
 <li><strong>길이와 구성</strong> — 20초, 8샷, L 세 번 시도 · 오프닝 ⓔ 소리 먼저 · 엔딩 ⑦ 풍경으로 빠짐 · 해 질 녘 · 도전</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
 <th>역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>퐁당. 누군가 던진 동전이 분수에 떨어져 물결이 퍼지고, 난간 아래의 두부가 귀를 세우고 그 물결을 봄</td>
 <td>질문 걸기</td>
 </tr>
 <tr>
-<td>2–4.5</td>
+<td class="nw">2–4.5</td>
 <td>발 앞에 떨어져 있는 동전 하나를 발견. 코로 톡 건드리고 갸웃</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>4.5–7</td>
+<td class="nw">4.5–7</td>
 <td>앞발로 동전을 쳐서 날림. 난간에 맞고 되돌아옴</td>
 <td>시도 1 실패</td>
 </tr>
 <tr>
-<td>7–9.5</td>
+<td class="nw">7–9.5</td>
 <td>되돌아온 동전을 앞발로 꾹 누르고 분수를 올려다봄</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>9.5–12</td>
+<td class="nw">9.5–12</td>
 <td>코로 동전을 계단 위 난간 턱까지 밀어 올림. 턱에 걸려 멈춤</td>
 <td>시도 2, 거의 됨</td>
 </tr>
 <tr>
-<td>12–14.5</td>
+<td class="nw">12–14.5</td>
 <td>난간 위로 뛰어오르자 분수 물보라가 얼굴에 튐. 눈을 질끈 감고 부르르</td>
 <td>예상 밖의 일</td>
 </tr>
 <tr>
-<td>14.5–17</td>
+<td class="nw">14.5–17</td>
 <td>앞발로 동전을 살며시 톡 밀어 넣음. 퐁당</td>
 <td>시도 3</td>
 </tr>
 <tr>
-<td>17–20</td>
+<td class="nw">17–20</td>
 <td>물결이 퍼짐. 난간에 앉아 눈을 감고 소원을 비는 자세 그대로 화면이 넓어져 노을빛 조각 분수가 보임</td>
 <td>결과</td>
 </tr>
@@ -2757,155 +2871,155 @@ a.card.main{border-color:var(--acc);background:#211d10}a.card.main b{color:var(-
 <ul>
 <li><strong>바뀐 점</strong> — 동전을 입에 물지 않고 코와 앞발로만 옮기게 바꿨습니다.</li>
 </ul>
-<h3 id="ep068-로마-피자-가게-창-앞의-두부">EP068 · 로마 · 피자 가게 창 앞의 두부</h3>
+<h3 id="ep068-로마-피자-가게-창-앞의-두부"><span class="ep">EP068</span>로마 · 피자 가게 창 앞의 두부</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 신기한 것은 끝까지 지켜본다</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "저 빙글빙글 도는 건 뭘까?"</li>
 <li><strong>길이와 구성</strong> — 15초, 컷 없는 1샷, G 고정 카메라(가게 안에서 창밖을 봄) · 오프닝 ⓓ 이미 행동 중 · 엔딩 ④ 정지 · 밤 · 개그</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
-<th>역할</th>
+<th class="nw">역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>밤의 피자 가게 창. 창턱에 앞발을 올린 두부의 고개가, 안에서 공중에 던져지는 반죽을 따라 위아래로 움직임</td>
-<td>질문 걸기</td>
+<td class="nw">질문 걸기</td>
 </tr>
 <tr>
-<td>2–4.5</td>
+<td class="nw">2–4.5</td>
 <td>반죽이 높이 뜰 때마다 두부도 제자리에서 폴짝</td>
-<td>작은 반응</td>
+<td class="nw">작은 반응</td>
 </tr>
 <tr>
-<td>4.5–7</td>
+<td class="nw">4.5–7</td>
 <td>반죽이 빙글 돌자 고개도 빙글. 어지러워 비틀</td>
-<td>작은 반응</td>
+<td class="nw">작은 반응</td>
 </tr>
 <tr>
-<td>7–9.5</td>
+<td class="nw">7–9.5</td>
 <td>손이 창을 열고 밀가루 묻은 나무판을 창턱에 내놓음. 밀가루가 폴폴 날려 코가 하얘짐</td>
-<td>예상 밖의 일</td>
+<td class="nw">예상 밖의 일</td>
 </tr>
 <tr>
-<td>9.5–12</td>
+<td class="nw">9.5–12</td>
 <td>재채기를 참으려 코를 찡긋찡긋. 결국 에취, 밀가루가 구름처럼 피어오름</td>
-<td>거의 됨</td>
+<td class="nw">거의 됨</td>
 </tr>
 <tr>
-<td>12–15</td>
+<td class="nw">12–15</td>
 <td>구름이 걷히자 얼굴이 하얀 두부. 나무판 위에 앞발을 꾹 눌러 발 도장을 찍고 그걸 보며 웃음. 그대로 끝</td>
-<td>결과</td>
+<td class="nw">결과</td>
 </tr>
 </tbody>
 </table></div>
 <ul>
 <li><strong>바뀐 점</strong> — 생반죽 조각을 받는 장면을 밀가루 발 도장으로 바꿨습니다(생반죽은 강아지에게 해롭습니다).</li>
 </ul>
-<h3 id="ep069-로마-돌-얼굴-앞의-두부">EP069 · 로마 · 돌 얼굴 앞의 두부</h3>
+<h3 id="ep069-로마-돌-얼굴-앞의-두부"><span class="ep">EP069</span>로마 · 돌 얼굴 앞의 두부</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 겁나도 한 번은 용기를 낸다</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "저 입에 발을 넣을 수 있을까?"</li>
 <li><strong>길이와 구성</strong> — 20초, 8샷, K 미스터리 리빌 · 오프닝 ⓑ 미스터리 클로즈업 · 엔딩 ① 카메라 응시 · 낮 · 약한 순간+도전</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
 <th>역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>커다란 돌 눈과 뻥 뚫린 캄캄한 입의 클로즈업. 화면이 물러나며 그 앞에 굳어 선 두부 얼굴이 드러남</td>
 <td>질문 걸기</td>
 </tr>
 <tr>
-<td>2–4.5</td>
+<td class="nw">2–4.5</td>
 <td>돌 얼굴과 눈을 맞추고 침을 꿀꺽. 귀가 뒤로 젖혀짐</td>
 <td>약한 순간, 작은 반응</td>
 </tr>
 <tr>
-<td>4.5–7</td>
+<td class="nw">4.5–7</td>
 <td>앞발을 천천히 들어 입 가까이 가져갔다가 얼른 뺌</td>
 <td>시도 1 실패</td>
 </tr>
 <tr>
-<td>7–9.5</td>
+<td class="nw">7–9.5</td>
 <td>자기 앞발이 무사한지 뒤집어 확인하고 핥음</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>9.5–12</td>
+<td class="nw">9.5–12</td>
 <td>눈을 질끈 감고 앞발을 쑥 넣음. 온몸이 굳음</td>
 <td>시도 2</td>
 </tr>
 <tr>
-<td>12–14.5</td>
+<td class="nw">12–14.5</td>
 <td>아무 일도 없음. 한쪽 눈만 살짝 뜸</td>
 <td>거의 됨</td>
 </tr>
 <tr>
-<td>14.5–17</td>
+<td class="nw">14.5–17</td>
 <td>입 안쪽의 마른 잎이 발에 붙어 따라 나옴. 화들짝 뒤로 점프</td>
 <td>예상 밖의 일</td>
 </tr>
 <tr>
-<td>17–20</td>
+<td class="nw">17–20</td>
 <td>잎인 걸 알고 머쓱하게 돌아와, 돌 얼굴 옆에 앉아 똑같이 입을 벌리고 카메라를 봄</td>
 <td>결과</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="ep070-로마-거리-화가의-모델이-된-두부">EP070 · 로마 · 거리 화가의 모델이 된 두부</h3>
+<h3 id="ep070-로마-거리-화가의-모델이-된-두부"><span class="ep">EP070</span>로마 · 거리 화가의 모델이 된 두부</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 맡은 일은 끝까지 가만히 해낸다</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "끝까지 가만히 있을 수 있을까?"</li>
 <li><strong>길이와 구성</strong> — 15초, 6샷, A 기본형 · 오프닝 ⓓ 이미 행동 중 · 엔딩 ④ 정지 · 낮 · 도전</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
 <th>역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>광장의 작은 의자 위. 반듯이 앉은 두부 앞에서 연필 든 손이 이젤 위로 쓱쓱 움직임. 두부의 눈만 손을 따라감</td>
 <td>질문 걸기</td>
 </tr>
 <tr>
-<td>2–4.5</td>
+<td class="nw">2–4.5</td>
 <td>코가 간질간질. 코를 찡긋거리며 꾹 참음</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>4.5–7</td>
+<td class="nw">4.5–7</td>
 <td>꽃잎 하나가 팔랑 날아와 코끝에 앉음. 눈이 가운데로 모임</td>
 <td>방해</td>
 </tr>
 <tr>
-<td>7–9.5</td>
+<td class="nw">7–9.5</td>
 <td>엉덩이가 들썩이고 앞발이 올라가다 멈칫. 도로 내려놓음</td>
 <td>거의 놓침</td>
 </tr>
 <tr>
-<td>9.5–12</td>
+<td class="nw">9.5–12</td>
 <td>꼬리만 참지 못하고 의자를 탁탁 침. 꽃잎이 숨결에 날아감</td>
 <td>예상 밖의 일, 작은 반응</td>
 </tr>
 <tr>
-<td>12–15</td>
+<td class="nw">12–15</td>
 <td>손이 이젤을 돌려 보여 줌. 종이에는 코에 꽃잎을 얹은 동그란 강아지 그림. 두부가 그림과 똑같이 고개를 기울이고 웃음. 그대로 끝</td>
 <td>결과</td>
 </tr>
@@ -2915,95 +3029,95 @@ a.card.main{border-color:var(--acc);background:#211d10}a.card.main b{color:var(-
 <li><strong>바뀐 점</strong> — 처음 안은 아치 사이에서 그림자를 쫓는 이야기였습니다. 암스테르담의 풍차 그림자와 겹쳐서 바꿨습니다.</li>
 <li><strong>위험</strong> — 그림 속 그림이 이상하게 나올 수 있습니다. 안 되면 손이 두부를 쓰다듬는 결말로 바꿉니다.</li>
 </ul>
-<h3 id="ep071-로마-골목-식수대의-두부">EP071 · 로마 · 골목 식수대의 두부</h3>
+<h3 id="ep071-로마-골목-식수대의-두부"><span class="ep">EP071</span>로마 · 골목 식수대의 두부</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 작은 실패도 귀엽게 넘긴다</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "물을 마실 수 있을까?"</li>
 <li><strong>길이와 구성</strong> — 15초, 6샷, J 소리 중심 · 오프닝 ⓔ 소리 먼저 · 엔딩 ② 퇴장 · 아침 · 도전</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
 <th>역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>졸졸졸. 돌길 골목의 구부러진 쇠 꼭지에서 물줄기가 흐르고, 혀를 내민 두부가 그 소리에 귀를 세우고 다가옴</td>
 <td>질문 걸기</td>
 </tr>
 <tr>
-<td>2–4.5</td>
+<td class="nw">2–4.5</td>
 <td>물줄기를 입으로 물려다 코에 맞음. 푸르르</td>
 <td>시도 1 실패</td>
 </tr>
 <tr>
-<td>4.5–7</td>
+<td class="nw">4.5–7</td>
 <td>젖은 코를 찡긋거리며 물줄기를 노려봄</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>7–9.5</td>
+<td class="nw">7–9.5</td>
 <td>앞발로 꼭지 끝을 막자 꼭지 위의 작은 구멍에서 물이 포물선으로 솟음. 눈이 동그래짐</td>
 <td>예상 밖의 일, 작은 반응</td>
 </tr>
 <tr>
-<td>9.5–12</td>
+<td class="nw">9.5–12</td>
 <td>솟는 물줄기를 향해 혀를 날름. 절반은 턱으로 흐름</td>
 <td>시도 2, 거의 됨</td>
 </tr>
 <tr>
-<td>12–15</td>
+<td class="nw">12–15</td>
 <td>제대로 받아 마시고 턱에서 물방울을 뚝뚝 흘리며 웃음. 몸을 한 번 털고 총총 화면 밖으로 나감</td>
 <td>결과</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="ep072-로마-날아가는-풍선을-붙잡는-두부">EP072 · 로마 · 날아가는 풍선을 붙잡는 두부</h3>
+<h3 id="ep072-로마-날아가는-풍선을-붙잡는-두부"><span class="ep">EP072</span>로마 · 날아가는 풍선을 붙잡는 두부</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 날아가는 것도 잡아서 돌려준다</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "풍선이 날아가기 전에 끈을 잡을 수 있을까?"</li>
 <li><strong>길이와 구성</strong> — 15초, 6샷, E 두부 시점 · 오프닝 ⓖ 두부 시점 · 엔딩 ④ 정지 · 낮 · 착한 마음+도전</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
 <th>역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>두부 시점: 아이 손에서 빠져나간 빨간 풍선의 끈이 돌길 위를 스치며 달아남(1초) → 튀어 나가는 두부 얼굴</td>
 <td>질문 걸기</td>
 </tr>
 <tr>
-<td>2–4.5</td>
+<td class="nw">2–4.5</td>
 <td>끈을 덮치지만 바람에 풍선이 떠올라 끈이 발 사이로 빠져나감</td>
 <td>시도 1 실패</td>
 </tr>
 <tr>
-<td>4.5–7</td>
+<td class="nw">4.5–7</td>
 <td>귀를 펄럭이며 달림. 혀가 나옴</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>7–9.5</td>
+<td class="nw">7–9.5</td>
 <td>두부 시점: 풍선이 분수대 난간 너머로 넘어가려 함. 끈 끝이 난간에 걸려 팽팽</td>
 <td>예상 밖의 일</td>
 </tr>
 <tr>
-<td>9.5–12</td>
+<td class="nw">9.5–12</td>
 <td>난간 위로 폴짝 뛰어올라 끈을 덥석. 풍선에 끌려 앞발이 살짝 들림</td>
 <td>거의 놓침, 작은 반응</td>
 </tr>
 <tr>
-<td>12–15</td>
+<td class="nw">12–15</td>
 <td>끈을 문 채 버티고 내려와 아이 손에 건넴. 손이 쓰다듬자 풍선 아래서 가슴을 펴고 꼬리를 흔듦. 그대로 끝</td>
 <td>결과</td>
 </tr>
@@ -3012,48 +3126,48 @@ a.card.main{border-color:var(--acc);background:#211d10}a.card.main b{color:var(-
 <ul>
 <li><strong>바뀐 점</strong> — 처음 안의 돌계단 회차(계단을 올라 풍경을 보는 이야기)를 바꿨습니다. 계단 오르기가 방콕과 암스테르담에도 있어 겹쳤습니다.</li>
 </ul>
-<h3 id="ep073-로마-긴-면-한-가닥과-두부">EP073 · 로마 · 긴 면 한 가닥과 두부</h3>
+<h3 id="ep073-로마-긴-면-한-가닥과-두부"><span class="ep">EP073</span>로마 · 긴 면 한 가닥과 두부</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 먹는 것보다 노는 게 먼저</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "저 긴 면을 어떻게 할까?"</li>
 <li><strong>길이와 구성</strong> — 15초, 컷 없는 1샷, G 고정 카메라(테이블 높이 정면) · 오프닝 ⓓ 이미 행동 중 · 엔딩 ⑥ 다음 도시 예고 소품 · 밤 · 개그 · 간식</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
 <th>역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>밤의 식당 테라스 의자. 강아지용 접시에 담긴 소스 없는 긴 면 한 가닥의 끝을 두부가 물고 고개를 드는 중. 면이 끝없이 딸려 올라옴</td>
 <td>질문 걸기</td>
 </tr>
 <tr>
-<td>2–4.5</td>
+<td class="nw">2–4.5</td>
 <td>눈이 가운데로 모여 눈앞의 면을 봄</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>4.5–7</td>
+<td class="nw">4.5–7</td>
 <td>고개를 흔들자 면이 코 위에 척 걸림. 수염처럼 양쪽으로 늘어짐</td>
 <td>시도 실패</td>
 </tr>
 <tr>
-<td>7–9.5</td>
+<td class="nw">7–9.5</td>
 <td>면 수염을 단 채 굳어서 눈만 좌우로 굴림</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>9.5–12</td>
+<td class="nw">9.5–12</td>
 <td>혀를 내밀어 떼려 하지만 닿지 않음. 그때 옆에서 딸랑 소리. 귀가 쫑긋</td>
 <td>예상 밖의 일, 거의 됨</td>
 </tr>
 <tr>
-<td>12–15</td>
+<td class="nw">12–15</td>
 <td>사람 손이 면을 떼어 주고, 빨간 끈에 달린 작은 방울을 접시 옆에 놓음. 방울을 코로 톡 쳐 울리고 꼬리를 흔듦</td>
 <td>결과, 다음 도시 예고</td>
 </tr>
@@ -3064,183 +3178,183 @@ a.card.main{border-color:var(--acc);background:#211d10}a.card.main b{color:var(-
 </ul>
 <h2 id="스위스-알프스">스위스 알프스</h2>
 <p>기차와 케이블카, 설산의 도시입니다. 풍경이 좋아도 풍경만 보는 결말은 쓰지 않습니다. 로마에서 얻은 작은 방울을 목에 걸고 다니고, 마지막 회차에서 암스테르담의 바람개비를 얻습니다.</p>
-<h3 id="ep074-로마-스위스-알프스-이동편">EP074 · 로마 → 스위스 알프스 · 이동편</h3>
+<h3 id="ep074-로마-스위스-알프스-이동편"><span class="ep">EP074</span>로마 → 스위스 알프스 · 이동편</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 무서운 틈도 눈 딱 감고 넘는다</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "기차에 올라탈 수 있을까? 터널 끝엔 뭐가 있을까?"</li>
 <li><strong>길이와 구성</strong> — 25초, 10샷, F 몽타주 · 오프닝 ⓔ 소리 먼저 · 엔딩 ② 퇴장 · 낮 · 약한 순간+도전</li>
 <li><strong>한 장소 규칙의 예외</strong> — 이동편만 여러 장소를 씁니다.</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
 <th>역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>삐익. 호루라기 소리에 빨간 기차 문이 열리고, 캐리어를 끌고 달려온 두부가 문 앞에서 급정거</td>
 <td>질문 걸기</td>
 </tr>
 <tr>
-<td>2–4.5</td>
+<td class="nw">2–4.5</td>
 <td>승강장과 기차 사이의 틈을 내려다봄. 귀가 젖혀지고 한 발 물러남</td>
 <td>약한 순간</td>
 </tr>
 <tr>
-<td>4.5–7</td>
+<td class="nw">4.5–7</td>
 <td>목에 건 작은 방울이 딸랑. 방울을 내려다보고 숨을 크게 들이쉼</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>7–9.5</td>
+<td class="nw">7–9.5</td>
 <td>눈을 감은 채 폴짝. 무사히 착지하지만 캐리어가 틈에 턱 걸림</td>
 <td>시도, 방해</td>
 </tr>
 <tr>
-<td>9.5–12</td>
+<td class="nw">9.5–12</td>
 <td>돌아서서 끈을 물고 온몸으로 당김. 캐리어가 쑥 올라옴</td>
 <td>다시</td>
 </tr>
 <tr>
-<td>12–14.5</td>
+<td class="nw">12–14.5</td>
 <td>창가 좌석에 올라 창에 코를 붙임. 풍경이 빠르게 지나감</td>
 <td>이음</td>
 </tr>
 <tr>
-<td>14.5–17</td>
+<td class="nw">14.5–17</td>
 <td>터널에 들어가 창이 캄캄해짐. 유리에 비친 자기 얼굴을 보고 갸웃, 앞발로 톡</td>
 <td>예상 밖의 일, 작은 반응</td>
 </tr>
 <tr>
-<td>17–19.5</td>
+<td class="nw">17–19.5</td>
 <td>터널을 빠져나오자 창 가득 새하얀 설산. 눈이 커짐</td>
 <td>예상 밖의 일</td>
 </tr>
 <tr>
-<td>19.5–22</td>
+<td class="nw">19.5–22</td>
 <td>앞발을 창에 대고 일어섬. 입김으로 창이 뿌예짐</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>22–25</td>
+<td class="nw">22–25</td>
 <td>눈 덮인 산골 역. 털모자를 쓴 두부가 캐리어를 끌고 기차에서 내려, 방울을 울리며 눈길을 따라 화면 밖으로 걸어 나감</td>
 <td>결과</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="ep075-스위스-알프스-케이블카를-탄-두부">EP075 · 스위스 알프스 · 케이블카를 탄 두부</h3>
+<h3 id="ep075-스위스-알프스-케이블카를-탄-두부"><span class="ep">EP075</span>스위스 알프스 · 케이블카를 탄 두부</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 무서운 높이도 결국 즐긴다</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "창밖을 내다볼 수 있을까?"</li>
 <li><strong>길이와 구성</strong> — 20초, 8샷, E 두부 시점 · 오프닝 ⓓ 이미 행동 중 · 엔딩 ⑦ 풍경으로 빠짐 · 아침 · 약한 순간+도전</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
 <th>역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>케이블카 안. 바닥 한가운데 납작 엎드린 두부가 흔들릴 때마다 네 발을 더 넓게 벌림</td>
 <td>질문 걸기</td>
 </tr>
 <tr>
-<td>2–4.5</td>
+<td class="nw">2–4.5</td>
 <td>눈만 좌우로 굴림. 목의 방울이 딸랑</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>4.5–7</td>
+<td class="nw">4.5–7</td>
 <td>창가 의자로 살금살금 기어가 올라감</td>
 <td>시도 1</td>
 </tr>
 <tr>
-<td>7–9.5</td>
+<td class="nw">7–9.5</td>
 <td>덜컹, 케이블카가 출렁. 의자에 얼굴을 묻음</td>
 <td>약한 순간, 방해</td>
 </tr>
 <tr>
-<td>9.5–12</td>
+<td class="nw">9.5–12</td>
 <td>귀만 쫑긋 세워 밖의 소리를 들음</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>12–14.5</td>
+<td class="nw">12–14.5</td>
 <td>두부 시점: 한쪽 눈만 뜨고 본 창밖. 발아래로 눈 덮인 숲과 작은 집들이 지나감</td>
 <td>예상 밖의 일</td>
 </tr>
 <tr>
-<td>14.5–17</td>
+<td class="nw">14.5–17</td>
 <td>천천히 고개를 들고 앞발을 창에 올림. 꼬리가 조금씩 움직임</td>
 <td>시도 2, 거의 됨</td>
 </tr>
 <tr>
-<td>17–20</td>
+<td class="nw">17–20</td>
 <td>창에 앞발을 대고 서서 입이 벌어짐. 그 자세 그대로 화면이 넓어져 설산 봉우리 사이를 오르는 케이블카가 보임</td>
 <td>결과</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="ep076-스위스-알프스-장작을-나르는-두부">EP076 · 스위스 알프스 · 장작을 나르는 두부</h3>
+<h3 id="ep076-스위스-알프스-장작을-나르는-두부"><span class="ep">EP076</span>스위스 알프스 · 장작을 나르는 두부</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 작은 힘도 보태면 따뜻해진다</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "장작을 안으로 가져갈 수 있을까?"</li>
 <li><strong>길이와 구성</strong> — 20초, 8샷, L 세 번 시도 · 오프닝 ⓑ 미스터리 클로즈업 · 엔딩 ⑤ 쉬기 · 밤 · 착한 마음+도전</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
 <th>역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>눈 위에서 장작 하나가 저 혼자 꿈틀꿈틀 움직임. 장작 뒤에서 그걸 가로로 문 두부 얼굴이 올라옴</td>
 <td>질문 걸기</td>
 </tr>
 <tr>
-<td>2–4.5</td>
+<td class="nw">2–4.5</td>
 <td>산장 문으로 돌진. 가로로 문 장작이 문틀 양쪽에 턱 걸려 뒤로 튕김</td>
 <td>시도 1 실패</td>
 </tr>
 <tr>
-<td>4.5–7</td>
+<td class="nw">4.5–7</td>
 <td>엉덩방아를 찧고 장작과 문을 번갈아 봄. 고개 갸웃</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>7–9.5</td>
+<td class="nw">7–9.5</td>
 <td>더 세게 돌진. 또 턱. 장작이 입에서 빠져 눈 위에 떨어짐</td>
 <td>시도 2 실패</td>
 </tr>
 <tr>
-<td>9.5–12</td>
+<td class="nw">9.5–12</td>
 <td>떨어진 장작이 세로로 놓인 걸 보고 귀가 쫑긋. 한쪽 끝을 묾</td>
 <td>방법 발견, 작은 반응</td>
 </tr>
 <tr>
-<td>12–14.5</td>
+<td class="nw">12–14.5</td>
 <td>뒷걸음으로 끌고 들어감. 문턱에서 한 번 걸려 낑낑</td>
 <td>시도 3, 거의 됨</td>
 </tr>
 <tr>
-<td>14.5–17</td>
+<td class="nw">14.5–17</td>
 <td>안에서 사람 손이 장작을 받아 벽난로에 넣고 두부를 쓰다듬음. 불꽃이 살아남</td>
 <td>결과 1</td>
 </tr>
 <tr>
-<td>17–20</td>
+<td class="nw">17–20</td>
 <td>양털 러그 위. 불빛 앞에서 턱을 앞발에 올리고 눈을 감으며 납작하게 녹아내림. 그대로 끝</td>
 <td>결과 2</td>
 </tr>
@@ -3249,48 +3363,48 @@ a.card.main{border-color:var(--acc);background:#211d10}a.card.main b{color:var(-
 <ul>
 <li><strong>바뀐 점</strong> — 처음 안의 치즈 냄비 회차와 벽난로 회차를 하나로 합쳐 바꿨습니다. 녹인 치즈는 두부가 먹으면 안 되는 음식이고, 벽난로 회차는 잠드는 결말이었습니다.</li>
 </ul>
-<h3 id="ep077-스위스-알프스-발자국을-따라가는-두부">EP077 · 스위스 알프스 · 발자국을 따라가는 두부</h3>
+<h3 id="ep077-스위스-알프스-발자국을-따라가는-두부"><span class="ep">EP077</span>스위스 알프스 · 발자국을 따라가는 두부</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 자기 발자국도 신기해한다</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "저 발자국의 주인은 누구일까?"</li>
 <li><strong>길이와 구성</strong> — 15초, 6샷, A 기본형 · 오프닝 ⓓ 이미 행동 중 · 엔딩 ④ 정지 · 낮 · 개그</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
 <th>역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>산장 앞 눈밭. 두부가 눈 위에 찍힌 작은 발자국 줄에 코를 박고 킁킁거리며 따라가는 중</td>
 <td>질문 걸기</td>
 </tr>
 <tr>
-<td>2–4.5</td>
+<td class="nw">2–4.5</td>
 <td>발자국 하나에 자기 앞발을 대 봄. 딱 맞음. 고개를 갸웃</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>4.5–7</td>
+<td class="nw">4.5–7</td>
 <td>꼬리를 세우고 빠른 걸음으로 추적. 발자국이 나무를 한 바퀴 돎</td>
 <td>시도</td>
 </tr>
 <tr>
-<td>7–9.5</td>
+<td class="nw">7–9.5</td>
 <td>나무를 돌자 발자국이 두 줄로 늘어남. 눈이 커지고 뒤를 휙 돌아봄</td>
 <td>예상 밖의 일</td>
 </tr>
 <tr>
-<td>9.5–12</td>
+<td class="nw">9.5–12</td>
 <td>살금살금 낮은 자세로 한 바퀴 더. 발자국이 세 줄</td>
 <td>거의 됨, 작은 반응</td>
 </tr>
 <tr>
-<td>12–15</td>
+<td class="nw">12–15</td>
 <td>위에서 본 화면: 나무 둘레에 동그랗게 찍힌 발자국 고리 위에서, 두부가 자기 꼬리를 보고 멈춰 혀를 내밀고 웃음. 그대로 끝</td>
 <td>결과</td>
 </tr>
@@ -3299,58 +3413,58 @@ a.card.main{border-color:var(--acc);background:#211d10}a.card.main b{color:var(-
 <ul>
 <li><strong>바뀐 점</strong> — 처음 안은 눈밭에 얼굴을 넣어 솔방울을 찾는 이야기였습니다. 얼굴이 안 보이는 샷이 길어 바꿨습니다.</li>
 </ul>
-<h3 id="ep078-스위스-알프스-큰-놋쇠-방울을-건-두부">EP078 · 스위스 알프스 · 큰 놋쇠 방울을 건 두부</h3>
+<h3 id="ep078-스위스-알프스-큰-놋쇠-방울을-건-두부"><span class="ep">EP078</span>스위스 알프스 · 큰 놋쇠 방울을 건 두부</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 어울리지 않아도 당당하다</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "저 큰 방울을 달고 걸을 수 있을까?"</li>
 <li><strong>길이와 구성</strong> — 20초, 8샷, J 소리 중심 · 오프닝 ⓔ 소리 먼저 · 엔딩 ② 퇴장 · 낮 · 도전</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
 <th>역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>뎅. 산장 벽에 걸린 커다란 놋쇠 방울이 바람에 울리고, 그 아래서 두부가 자기 목의 작은 방울과 번갈아 봄</td>
 <td>질문 걸기</td>
 </tr>
 <tr>
-<td>2–4.5</td>
+<td class="nw">2–4.5</td>
 <td>작은 방울을 딸랑 흔들어 대답하고 고개를 갸웃</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>4.5–7</td>
+<td class="nw">4.5–7</td>
 <td>앞발로 큰 방울을 톡. 뎅 하고 울리자 깜짝 뒤로 폴짝</td>
 <td>시도 1</td>
 </tr>
 <tr>
-<td>7–9.5</td>
+<td class="nw">7–9.5</td>
 <td>사람 손이 큰 방울을 내려 두부 목에 걸어 줌. 방울이 몸통만 함</td>
 <td>예상 밖의 일</td>
 </tr>
 <tr>
-<td>9.5–12</td>
+<td class="nw">9.5–12</td>
 <td>한 걸음 떼자 방울 무게에 턱이 눈 위에 닿음</td>
 <td>시도 2 실패</td>
 </tr>
 <tr>
-<td>12–14.5</td>
+<td class="nw">12–14.5</td>
 <td>턱을 눈에 댄 채 눈만 위로 올려 봄. 하얀 입김</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>14.5–17</td>
+<td class="nw">14.5–17</td>
 <td>목에 힘을 주고 가슴을 펴 일어섬. 뎅, 한 걸음. 뎅, 또 한 걸음</td>
 <td>시도 3, 거의 됨</td>
 </tr>
 <tr>
-<td>17–20</td>
+<td class="nw">17–20</td>
 <td>방울 소리를 울리며 눈 덮인 길을 당당히 걸어 화면 밖으로 나감. 작은 방울도 함께 딸랑</td>
 <td>결과</td>
 </tr>
@@ -3359,48 +3473,48 @@ a.card.main{border-color:var(--acc);background:#211d10}a.card.main b{color:var(-
 <ul>
 <li><strong>위험</strong> — 프롬프트에는 '큰 놋쇠 방울'로 씁니다. 소 방울이라고 쓰면 소가 그려질 수 있습니다. 무거워 힘들어 보이지 않게 턱이 닿는 장면은 짧게 씁니다.</li>
 </ul>
-<h3 id="ep079-스위스-알프스-망원경을-들여다보는-두부">EP079 · 스위스 알프스 · 망원경을 들여다보는 두부</h3>
+<h3 id="ep079-스위스-알프스-망원경을-들여다보는-두부"><span class="ep">EP079</span>스위스 알프스 · 망원경을 들여다보는 두부</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 높은 곳이 무서워도 보고 싶은 건 본다</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "저 망원경으로 뭘 볼 수 있을까?"</li>
 <li><strong>길이와 구성</strong> — 15초, 6샷, E 두부 시점 · 오프닝 ⓖ 두부 시점 · 엔딩 ① 카메라 응시 · 낮 · 약한 순간+도전</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
 <th>역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>두부 시점: 전망대 난간에 달린 망원경을 아래에서 올려다봄(1초) → 귀가 쫑긋 선 두부 얼굴</td>
 <td>질문 걸기</td>
 </tr>
 <tr>
-<td>2–4.5</td>
+<td class="nw">2–4.5</td>
 <td>뒷발로 서서 앞발을 뻗지만 받침대에도 닿지 않음</td>
 <td>시도 1 실패</td>
 </tr>
 <tr>
-<td>4.5–7</td>
+<td class="nw">4.5–7</td>
 <td>난간 너머가 까마득해 귀가 젖혀지고 한 발 물러남. 침을 꿀꺽</td>
 <td>약한 순간, 작은 반응</td>
 </tr>
 <tr>
-<td>7–9.5</td>
+<td class="nw">7–9.5</td>
 <td>옆의 나무 발판을 코로 밀어 망원경 아래에 놓음</td>
 <td>방법 발견</td>
 </tr>
 <tr>
-<td>9.5–12</td>
+<td class="nw">9.5–12</td>
 <td>발판에 올라 한쪽 눈을 망원경에 댐. 꼬리가 멈춤</td>
 <td>시도 2, 작은 반응</td>
 </tr>
 <tr>
-<td>12–15</td>
+<td class="nw">12–15</td>
 <td>두부 시점: 둥근 시야 가득 눈부신 설산 봉우리 → 망원경에서 얼굴을 떼고 눈이 동그래진 채 카메라를 돌아봄</td>
 <td>결과</td>
 </tr>
@@ -3409,48 +3523,48 @@ a.card.main{border-color:var(--acc);background:#211d10}a.card.main b{color:var(-
 <ul>
 <li><strong>바뀐 점</strong> — 처음 안은 골짜기에 짖어 메아리를 듣는 이야기였습니다. 소리 없이는 읽히지 않아 망원경으로 바꿨습니다.</li>
 </ul>
-<h3 id="ep080-스위스-알프스-긴-나무-나팔과-두부">EP080 · 스위스 알프스 · 긴 나무 나팔과 두부</h3>
+<h3 id="ep080-스위스-알프스-긴-나무-나팔과-두부"><span class="ep">EP080</span>스위스 알프스 · 긴 나무 나팔과 두부</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 커다란 것도 일단 불어 본다</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "저 긴 나무 관은 뭐지?"</li>
 <li><strong>길이와 구성</strong> — 15초, 6샷, K 미스터리 리빌 · 오프닝 ⓑ 미스터리 클로즈업 · 엔딩 ④ 정지 · 해 질 녘 · 개그</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
 <th>역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>눈 위에 놓인 커다란 나무 나팔 입구의 클로즈업. 그 안에서 귀 두 개가 나오고 두부 얼굴이 쏙</td>
 <td>질문 걸기</td>
 </tr>
 <tr>
-<td>2–4.5</td>
+<td class="nw">2–4.5</td>
 <td>나팔 속에서 낑 소리를 내자 울려서 커짐. 깜짝 놀라 눈을 깜빡</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>4.5–7</td>
+<td class="nw">4.5–7</td>
 <td>밖으로 나와 긴 관을 따라 끝까지 총총 걸어감. 반대쪽의 작은 구멍을 발견</td>
 <td>시도 1</td>
 </tr>
 <tr>
-<td>7–9.5</td>
+<td class="nw">7–9.5</td>
 <td>작은 구멍에 코를 대고 후 불어 봄. 아무 일도 없음</td>
 <td>시도 2 실패</td>
 </tr>
 <tr>
-<td>9.5–12</td>
+<td class="nw">9.5–12</td>
 <td>관 속을 들여다보다 재채기. 관을 타고 간 바람에 나팔 입구에서 눈가루가 펑 터짐</td>
 <td>예상 밖의 일, 작은 반응</td>
 </tr>
 <tr>
-<td>12–15</td>
+<td class="nw">12–15</td>
 <td>달려가 나팔 입구를 들여다보는 순간 남은 눈가루가 폭삭. 눈을 뒤집어쓴 얼굴로 혀를 내밀고 웃음. 그대로 끝</td>
 <td>결과</td>
 </tr>
@@ -3460,48 +3574,48 @@ a.card.main{border-color:var(--acc);background:#211d10}a.card.main b{color:var(-
 <li><strong>바뀐 점</strong> — 처음 안은 초콜릿 가게 진열장 앞에서 기다리는 이야기였습니다. 초콜릿은 강아지에게 해로워 바꿨습니다.</li>
 <li><strong>위험</strong> — 관을 부는 동작이 어색하게 나오면 재채기만 남깁니다.</li>
 </ul>
-<h3 id="ep081-스위스-알프스-눈-위에-무늬를-그리는-두부">EP081 · 스위스 알프스 · 눈 위에 무늬를 그리는 두부</h3>
+<h3 id="ep081-스위스-알프스-눈-위에-무늬를-그리는-두부"><span class="ep">EP081</span>스위스 알프스 · 눈 위에 무늬를 그리는 두부</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 서툴러도 자기 모양을 남긴다</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "눈 위에 무늬를 만들 수 있을까?"</li>
 <li><strong>길이와 구성</strong> — 15초, 컷 없는 1샷, G 고정 카메라(위에서 내려다봄) · 오프닝 ⓓ 이미 행동 중 · 엔딩 ③ 루프 · 아침 · 도전</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
 <th>역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>위에서 본 새하얀 눈밭. 한가운데 누운 두부가 네 다리를 휘젓고 있음. 눈이 조금씩 밀려남</td>
 <td>질문 걸기</td>
 </tr>
 <tr>
-<td>2–4.5</td>
+<td class="nw">2–4.5</td>
 <td>멈추고 고개만 들어 자기 발을 봄. 혀가 나옴</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>4.5–7</td>
+<td class="nw">4.5–7</td>
 <td>일어나 무늬를 내려다봄. 삐뚤빼뚤. 고개를 갸웃</td>
 <td>시도 1 실패</td>
 </tr>
 <tr>
-<td>7–9.5</td>
+<td class="nw">7–9.5</td>
 <td>옆의 깨끗한 눈으로 데굴데굴 굴러감. 구른 자리에 긴 줄무늬가 남음. 귀가 쫑긋</td>
 <td>예상 밖의 일, 작은 반응</td>
 </tr>
 <tr>
-<td>9.5–12</td>
+<td class="nw">9.5–12</td>
 <td>신나서 빙글빙글 굴러 동그라미를 그림. 마지막에 미끄러져 한 귀퉁이가 뭉개짐</td>
 <td>시도 2, 거의 됨</td>
 </tr>
 <tr>
-<td>12–15</td>
+<td class="nw">12–15</td>
 <td>동그라미 한가운데에 벌렁 누워 네 다리를 다시 휘저음. 날개 무늬가 생기고, 첫 장면과 같은 자세로 이어짐</td>
 <td>결과, 루프</td>
 </tr>
@@ -3510,105 +3624,105 @@ a.card.main{border-color:var(--acc);background:#211d10}a.card.main b{color:var(-
 <ul>
 <li><strong>바뀐 점</strong> — 치즈 냄비 회차와 벽난로 회차를 하나로 합쳐 생긴 빈자리에 새로 넣은 이야기입니다.</li>
 </ul>
-<h3 id="ep082-스위스-알프스-고드름에-닿고-싶은-두부">EP082 · 스위스 알프스 · 고드름에 닿고 싶은 두부</h3>
+<h3 id="ep082-스위스-알프스-고드름에-닿고-싶은-두부"><span class="ep">EP082</span>스위스 알프스 · 고드름에 닿고 싶은 두부</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 차가운 것도 궁금해한다</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "저 고드름에 닿을 수 있을까?"</li>
 <li><strong>길이와 구성</strong> — 15초, 6샷, I 슬로모션 절정 · 오프닝 ⓔ 소리 먼저 · 엔딩 ④ 정지 · 낮 · 도전</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
 <th>역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>똑, 똑. 산장 처마의 고드름에서 물방울이 떨어지고, 그 아래서 두부가 햇빛에 반짝이는 고드름을 올려다보며 혀를 날름</td>
 <td>질문 걸기</td>
 </tr>
 <tr>
-<td>2–4</td>
+<td class="nw">2–4</td>
 <td>뒷발로 서서 혀를 쭉 내밂. 한 뼘 모자람. 휘청 엉덩방아</td>
 <td>시도 1 실패</td>
 </tr>
 <tr>
-<td>4–6.5</td>
+<td class="nw">4–6.5</td>
 <td>떨어진 물방울이 이마에 톡. 화들짝 고개를 부르르 턺</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>6.5–9</td>
+<td class="nw">6.5–9</td>
 <td>옆의 장작더미를 발견하고 한 칸씩 올라감. 장작이 삐걱</td>
 <td>방법 발견</td>
 </tr>
 <tr>
-<td>9–11.5</td>
+<td class="nw">9–11.5</td>
 <td>꼭대기에서 발끝으로 서서 혀를 내밂. 혀끝과 고드름 사이가 손가락 한 마디</td>
 <td>시도 2, 거의 됨, 작은 반응</td>
 </tr>
 <tr>
-<td>11.5–15</td>
+<td class="nw">11.5–15</td>
 <td>슬로모션: 혀끝이 고드름에 닿는 순간 눈이 동그래지고 온몸이 부르르. 물방울이 코에 톡 떨어져 반짝임</td>
 <td>결과</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="ep083-스위스-알프스-문-앞-눈길을-내-주는-두부">EP083 · 스위스 알프스 · 문 앞 눈길을 내 주는 두부</h3>
+<h3 id="ep083-스위스-알프스-문-앞-눈길을-내-주는-두부"><span class="ep">EP083</span>스위스 알프스 · 문 앞 눈길을 내 주는 두부</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 작은 발로도 길을 낸다</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "문 앞까지 길을 낼 수 있을까?"</li>
 <li><strong>길이와 구성</strong> — 20초, 8샷, A 기본형 · 오프닝 ⓓ 이미 행동 중 · 엔딩 ⑥ 다음 도시 예고 소품 · 아침 · 착한 마음+도전</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
 <th>역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>밤새 눈이 쌓인 아침. 산장 문 앞에서 두부가 앞발로 눈을 파헤치며 길을 내는 중. 눈이 가슴까지 참</td>
 <td>질문 걸기</td>
 </tr>
 <tr>
-<td>2–4.5</td>
+<td class="nw">2–4.5</td>
 <td>눈가루가 얼굴에 튀어 재채기. 코에 눈이 소복</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>4.5–7</td>
+<td class="nw">4.5–7</td>
 <td>머리로 눈을 밀며 전진. 등 뒤로 좁은 길이 생김</td>
 <td>시도 1</td>
 </tr>
 <tr>
-<td>7–9.5</td>
+<td class="nw">7–9.5</td>
 <td>지붕에서 눈이 스르르 떨어져 낸 길이 도로 덮임. 멈칫</td>
 <td>방해</td>
 </tr>
 <tr>
-<td>9.5–12</td>
+<td class="nw">9.5–12</td>
 <td>덮인 길을 보고 한숨. 입김이 하얗게. 몸을 부르르 턺</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>12–14.5</td>
+<td class="nw">12–14.5</td>
 <td>이번엔 뒤로 돌아 뒷발로 눈을 차 내며 뒷걸음. 눈이 양옆으로 날림</td>
 <td>방법 발견, 다시</td>
 </tr>
 <tr>
-<td>14.5–17</td>
+<td class="nw">14.5–17</td>
 <td>울타리 기둥까지 닿음. 마지막 눈 더미를 온몸으로 밀어냄</td>
 <td>거의 됨</td>
 </tr>
 <tr>
-<td>17–20</td>
+<td class="nw">17–20</td>
 <td>문이 열리고 손이 두부를 쓰다듬은 뒤, 울타리에 꽂혀 있던 알록달록한 바람개비를 건넴. 두부가 물자 바람개비가 빙글 돎</td>
 <td>결과, 다음 도시 예고</td>
 </tr>
@@ -3619,116 +3733,116 @@ a.card.main{border-color:var(--acc);background:#211d10}a.card.main b{color:var(-
 </ul>
 <h2 id="암스테르담">암스테르담</h2>
 <p>자전거와 운하의 도시입니다. 좁고 가파른 집과 꽃 시장이 재료입니다. 알프스에서 얻은 바람개비를 들고 다닙니다. 2월의 첫 도시가 정해지면 마지막 회차에 예고 소품을 넣습니다.</p>
-<h3 id="ep084-스위스-알프스-암스테르담-이동편">EP084 · 스위스 알프스 → 암스테르담 · 이동편</h3>
+<h3 id="ep084-스위스-알프스-암스테르담-이동편"><span class="ep">EP084</span>스위스 알프스 → 암스테르담 · 이동편</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 어떤 탈것이든 스스로 탄다</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "마지막엔 뭘 타게 될까?"</li>
 <li><strong>길이와 구성</strong> — 25초, 10샷, F 몽타주 · 오프닝 ⓕ 장소 와이드 · 엔딩 ④ 정지 · 낮 · 약한 순간+도전</li>
 <li><strong>한 장소 규칙의 예외</strong> — 이동편만 여러 장소를 씁니다.</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
-<th>역할</th>
+<th class="nw">역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>눈 덮인 산골 역의 넓은 화면(1초): 빨간 기차와 승강장의 작은 두부 → 바람개비를 물고 캐리어 위에 앉아 발을 구르는 두부 얼굴</td>
-<td>질문 걸기</td>
+<td class="nw">질문 걸기</td>
 </tr>
 <tr>
-<td>2–4.5</td>
+<td class="nw">2–4.5</td>
 <td>경적에 벌떡 일어나다 캐리어에서 미끄러짐. 바람개비는 놓치지 않음</td>
-<td>작은 반응</td>
+<td class="nw">작은 반응</td>
 </tr>
 <tr>
-<td>4.5–7</td>
+<td class="nw">4.5–7</td>
 <td>기차 창가. 설산이 멀어지는 걸 보며 창에 앞발을 댐</td>
-<td>이음</td>
+<td class="nw">이음</td>
 </tr>
 <tr>
-<td>7–9.5</td>
+<td class="nw">7–9.5</td>
 <td>창밖이 눈에서 초록 들판으로, 다시 풍차가 선 평야로 바뀜. 눈이 커짐</td>
-<td>예상 밖의 일</td>
+<td class="nw">예상 밖의 일</td>
 </tr>
 <tr>
-<td>9.5–12</td>
+<td class="nw">9.5–12</td>
 <td>풍차 날개를 따라 고개가 빙글빙글. 입에 문 바람개비도 함께 돎</td>
-<td>작은 반응</td>
+<td class="nw">작은 반응</td>
 </tr>
 <tr>
-<td>12–14.5</td>
+<td class="nw">12–14.5</td>
 <td>벽돌 역 앞. 캐리어를 끌고 나옴</td>
-<td>이음</td>
+<td class="nw">이음</td>
 </tr>
 <tr>
-<td>14.5–17</td>
+<td class="nw">14.5–17</td>
 <td>자전거 수십 대가 따르릉 지나감. 놀라 캐리어 뒤로 숨어 얼굴만 빼꼼</td>
-<td>약한 순간, 방해</td>
+<td class="nw">약한 순간, 방해</td>
 </tr>
 <tr>
-<td>17–19.5</td>
+<td class="nw">17–19.5</td>
 <td>길이 비자 좌우를 살피고 총총 건넘. 다 건너고 가슴을 폄</td>
-<td>시도</td>
+<td class="nw">시도</td>
 </tr>
 <tr>
-<td>19.5–22</td>
+<td class="nw">19.5–22</td>
 <td>짐 자전거가 앞에 멈추고 손이 앞 상자를 톡톡 두드림. 귀가 쫑긋</td>
-<td>예상 밖의 일</td>
+<td class="nw">예상 밖의 일</td>
 </tr>
 <tr>
-<td>22–25</td>
+<td class="nw">22–25</td>
 <td>운하 다리 위. 짐 자전거 앞 상자에 캐리어와 함께 올라탄 두부. 바람개비가 빙글빙글 돌고 입이 활짝. 그대로 끝</td>
-<td>결과</td>
+<td class="nw">결과</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="ep085-암스테르담-떨어진-튤립을-바구니에-꽂아-주는-두부">EP085 · 암스테르담 · 떨어진 튤립을 바구니에 꽂아 주는 두부</h3>
+<h3 id="ep085-암스테르담-떨어진-튤립을-바구니에-꽂아-주는-두부"><span class="ep">EP085</span>암스테르담 · 떨어진 튤립을 바구니에 꽂아 주는 두부</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 떨어진 것은 제자리에 돌려놓는다</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "저 높은 바구니에 꽃을 넣어 줄 수 있을까?"</li>
 <li><strong>길이와 구성</strong> — 15초, 6샷, L 세 번 시도 · 오프닝 ⓓ 이미 행동 중 · 엔딩 ① 카메라 응시 · 아침 · 착한 마음+도전</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
 <th>역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>운하 옆에 세워진 자전거. 꽃이 가득한 앞 바구니에서 튤립 한 송이가 떨어져 있고, 두부가 그걸 물고 바구니를 올려다봄</td>
 <td>질문 걸기</td>
 </tr>
 <tr>
-<td>2–4.5</td>
+<td class="nw">2–4.5</td>
 <td>폴짝 뛰어 보지만 바구니 테두리에 코만 닿음. 튤립이 입에서 떨어짐</td>
 <td>시도 1 실패</td>
 </tr>
 <tr>
-<td>4.5–7</td>
+<td class="nw">4.5–7</td>
 <td>떨어진 튤립을 다시 조심스레 묾. 꽃가루에 재채기</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>7–9.5</td>
+<td class="nw">7–9.5</td>
 <td>뒷바퀴 옆 상자를 딛고 짐받이로 올라섬. 자전거가 기우뚱, 네 발로 버팀</td>
 <td>시도 2, 거의 됨</td>
 </tr>
 <tr>
-<td>9.5–12</td>
+<td class="nw">9.5–12</td>
 <td>안장 위로 건너가다 따르릉, 벨을 밟음. 깜짝 놀라 귀가 쫑긋</td>
 <td>예상 밖의 일, 작은 반응</td>
 </tr>
 <tr>
-<td>12–15</td>
+<td class="nw">12–15</td>
 <td>핸들 위로 목을 쭉 빼 튤립을 바구니에 쏙 꽂음. 꽃 사이에서 고개를 들어 카메라를 보고 웃음</td>
 <td>시도 3, 결과</td>
 </tr>
@@ -3738,105 +3852,105 @@ a.card.main{border-color:var(--acc);background:#211d10}a.card.main b{color:var(-
 <li><strong>바뀐 점</strong> — 처음 안은 꽃바구니에 올라타 달리는 이야기였습니다. 로마의 스쿠터 바구니와 겹쳐서 바꿨습니다.</li>
 <li><strong>위험</strong> — 세워 둔 자전거 위를 건너는 동작이 위태로워 보이면 낮은 꽃수레로 바꿉니다.</li>
 </ul>
-<h3 id="ep086-암스테르담-운하-보트의-선장-두부">EP086 · 암스테르담 · 운하 보트의 선장 두부</h3>
+<h3 id="ep086-암스테르담-운하-보트의-선장-두부"><span class="ep">EP086</span>암스테르담 · 운하 보트의 선장 두부</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 맡은 자리에서 진지하다</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "낮은 다리 밑을 무사히 지날까?"</li>
 <li><strong>길이와 구성</strong> — 20초, 8샷, A 기본형 · 오프닝 ⓖ 두부 시점 · 엔딩 ⑦ 풍경으로 빠짐 · 낮 · 도전</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
 <th>역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>두부 시점: 작은 보트의 뱃머리 너머로 다가오는 낮은 돌다리(1초) → 뱃머리에 반듯이 선 진지한 두부 얼굴</td>
 <td>질문 걸기</td>
 </tr>
 <tr>
-<td>2–4.5</td>
+<td class="nw">2–4.5</td>
 <td>물살에 보트가 흔들리자 엉덩이로 균형을 잡음. 표정은 그대로 진지</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>4.5–7</td>
+<td class="nw">4.5–7</td>
 <td>다리가 다가오자 고개를 숙임. 귀 끝이 다리 밑을 스침</td>
 <td>시도 1</td>
 </tr>
 <tr>
-<td>7–9.5</td>
+<td class="nw">7–9.5</td>
 <td>빠져나와 가슴을 펴고 꼬리를 한 번 흔듦</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>9.5–12</td>
+<td class="nw">9.5–12</td>
 <td>곧바로 더 낮은 두 번째 다리가 다가옴. 눈이 커짐</td>
 <td>예상 밖의 일</td>
 </tr>
 <tr>
-<td>12–14.5</td>
+<td class="nw">12–14.5</td>
 <td>납작 엎드려 귀까지 접음. 다리 밑 그림자가 등 바로 위를 지나감</td>
 <td>시도 2, 거의 놓침</td>
 </tr>
 <tr>
-<td>14.5–17</td>
+<td class="nw">14.5–17</td>
 <td>햇빛 속으로 나옴. 한쪽 눈부터 살며시 뜨고 일어섬</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>17–20</td>
+<td class="nw">17–20</td>
 <td>다시 뱃머리에 서서 가슴을 폄. 그 자세 그대로 화면이 넓어져 좁고 높은 집들 사이의 운하가 보임</td>
 <td>결과</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="ep087-암스테르담-올라가는-다리-앞의-두부">EP087 · 암스테르담 · 올라가는 다리 앞의 두부</h3>
+<h3 id="ep087-암스테르담-올라가는-다리-앞의-두부"><span class="ep">EP087</span>암스테르담 · 올라가는 다리 앞의 두부</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 낯선 것 앞에서는 기다릴 줄 안다</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "저 다리를 건널 수 있을까?"</li>
 <li><strong>길이와 구성</strong> — 15초, 6샷, E 두부 시점 · 오프닝 ⓔ 소리 먼저 · 엔딩 ② 퇴장 · 해 질 녘 · 약한 순간</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
 <th>역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>땡땡 종소리. 운하의 작은 다리가 눈앞에서 천천히 들려 올라가고, 건너려던 두부가 앞발을 든 채 멈춤</td>
 <td>질문 걸기</td>
 </tr>
 <tr>
-<td>2–4.5</td>
+<td class="nw">2–4.5</td>
 <td>두부 시점: 하늘로 솟은 다리 바닥이 벽처럼 앞을 막음</td>
 <td>약한 순간</td>
 </tr>
 <tr>
-<td>4.5–7</td>
+<td class="nw">4.5–7</td>
 <td>귀가 젖혀지고 한 발 물러나 앉음. 다리와 건너편을 번갈아 봄</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>7–9.5</td>
+<td class="nw">7–9.5</td>
 <td>돛을 단 배가 다리 사이로 미끄러지듯 지나감. 고개가 배를 따라 돌아감</td>
 <td>예상 밖의 일</td>
 </tr>
 <tr>
-<td>9.5–12</td>
+<td class="nw">9.5–12</td>
 <td>다리가 내려오기 시작. 엉덩이를 들썩이다 다시 앉아 끝까지 기다림</td>
 <td>거의 됨, 작은 반응</td>
 </tr>
 <tr>
-<td>12–15</td>
+<td class="nw">12–15</td>
 <td>다리가 쿵 내려앉자 앞발로 톡톡 두드려 보고, 꼬리를 세우고 총총 건너 화면 밖으로 나감</td>
 <td>결과</td>
 </tr>
@@ -3845,157 +3959,157 @@ a.card.main{border-color:var(--acc);background:#211d10}a.card.main b{color:var(-
 <ul>
 <li><strong>바뀐 점</strong> — 처음 안은 다리 난간 사이로 풍경을 보는 이야기였습니다. 12월의 에펠탑 회차와 겹쳐서 바꿨습니다.</li>
 </ul>
-<h3 id="ep088-암스테르담-나막신을-신은-두부">EP088 · 암스테르담 · 나막신을 신은 두부</h3>
+<h3 id="ep088-암스테르담-나막신을-신은-두부"><span class="ep">EP088</span>암스테르담 · 나막신을 신은 두부</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 안 맞아도 일단 신어 본다</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "저 신발을 신고 걸을 수 있을까?"</li>
 <li><strong>길이와 구성</strong> — 20초, 8샷, J 소리 중심 · 오프닝 ⓑ 미스터리 클로즈업 · 엔딩 ④ 정지 · 낮 · 개그</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
 <th>역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>딸각. 노란 나막신 한 짝이 저 혼자 흔들리더니 그 안에서 까만 코와 두부 얼굴이 쑥 나옴</td>
 <td>질문 걸기</td>
 </tr>
 <tr>
-<td>2–4.5</td>
+<td class="nw">2–4.5</td>
 <td>코에 톱밥이 묻어 재채기. 나막신이 딸각 울림</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>4.5–7</td>
+<td class="nw">4.5–7</td>
 <td>앞발 하나를 넣어 봄. 쑥 들어가 다리가 다 잠김</td>
 <td>시도 1</td>
 </tr>
 <tr>
-<td>7–9.5</td>
+<td class="nw">7–9.5</td>
 <td>걸으려 하자 딸각. 신발이 벗겨져 뒤에 남음</td>
 <td>실패</td>
 </tr>
 <tr>
-<td>9.5–12</td>
+<td class="nw">9.5–12</td>
 <td>뒤돌아 신발을 보고 다시 발을 보고 고개를 갸웃</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>12–14.5</td>
+<td class="nw">12–14.5</td>
 <td>이번엔 네 발 모두 한 짝씩. 다리를 쩍 벌리고 섬</td>
 <td>시도 2</td>
 </tr>
 <tr>
-<td>14.5–17</td>
+<td class="nw">14.5–17</td>
 <td>딸각, 딸각. 로봇처럼 두 걸음 걷다 네 짝이 사방으로 미끄러져 배로 철퍼덕</td>
 <td>예상 밖의 일, 거의 됨</td>
 </tr>
 <tr>
-<td>17–20</td>
+<td class="nw">17–20</td>
 <td>가장 큰 나막신 한 짝 안에 몸을 통째로 넣고 얼굴만 내밂. 딸각딸각 흔들며 혀를 내밀고 웃음. 그대로 끝</td>
 <td>결과</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="ep089-암스테르담-풍차-그림자를-쫓는-두부">EP089 · 암스테르담 · 풍차 그림자를 쫓는 두부</h3>
+<h3 id="ep089-암스테르담-풍차-그림자를-쫓는-두부"><span class="ep">EP089</span>암스테르담 · 풍차 그림자를 쫓는 두부</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 잡히지 않는 것은 기다려서 만난다</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "저 그림자를 잡을 수 있을까?"</li>
 <li><strong>길이와 구성</strong> — 15초, 6샷, L 세 번 시도 · 오프닝 ⓓ 이미 행동 중 · 엔딩 ⑤ 쉬기 · 낮 · 도전</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
 <th>역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>풀밭. 풍차 날개의 긴 그림자가 바닥을 쓸고 지나가고, 두부가 그걸 덮치려 폴짝 뛰는 중. 그림자는 이미 지나감</td>
 <td>질문 걸기</td>
 </tr>
 <tr>
-<td>2–4.5</td>
+<td class="nw">2–4.5</td>
 <td>자기 앞발 밑을 들춰 보고 고개를 갸웃</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>4.5–7</td>
+<td class="nw">4.5–7</td>
 <td>다음 그림자를 향해 엉덩이를 씰룩이다 돌진. 또 놓치고 풀밭에 데굴</td>
 <td>시도 2 실패</td>
 </tr>
 <tr>
-<td>7–9.5</td>
+<td class="nw">7–9.5</td>
 <td>누운 채로 보니 그림자가 저절로 자기 쪽으로 다가옴. 귀에 풀잎을 붙인 채 눈이 커짐</td>
 <td>예상 밖의 일, 작은 반응</td>
 </tr>
 <tr>
-<td>9.5–12</td>
+<td class="nw">9.5–12</td>
 <td>일어나지 않고 그 자리에 엎드려 기다림. 그림자가 코앞까지 옴</td>
 <td>시도 3, 거의 됨</td>
 </tr>
 <tr>
-<td>12–15</td>
+<td class="nw">12–15</td>
 <td>그림자가 두부 위를 덮고 지나감. 앞발로 풀을 꾹 누르고는, 차례로 지나가는 그림자 아래서 눈을 감고 납작하게 녹아내림. 그대로 끝</td>
 <td>결과</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="ep090-암스테르담-굴러가는-치즈-바퀴를-막는-두부">EP090 · 암스테르담 · 굴러가는 치즈 바퀴를 막는 두부</h3>
+<h3 id="ep090-암스테르담-굴러가는-치즈-바퀴를-막는-두부"><span class="ep">EP090</span>암스테르담 · 굴러가는 치즈 바퀴를 막는 두부</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 굴러간 것은 굴려서 돌려준다</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "달아나는 치즈를 멈출 수 있을까?"</li>
 <li><strong>길이와 구성</strong> — 15초, 7샷, F 몽타주 · 오프닝 ⓔ 소리 먼저 · 엔딩 ④ 정지 · 아침 · 착한 마음+도전</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
 <th>역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>쿵, 데구르르. 수레에서 떨어진 둥근 노란 치즈 바퀴가 돌길을 굴러가고, 두부가 고개를 번쩍 들고 튀어 나감</td>
 <td>질문 걸기</td>
 </tr>
 <tr>
-<td>2–4</td>
+<td class="nw">2–4</td>
 <td>귀를 펄럭이며 옆에서 나란히 달림. 치즈와 눈높이가 같음</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>4–6</td>
+<td class="nw">4–6</td>
 <td>앞질러 가 몸으로 막아섬. 치즈에 밀려 뒤로 주르륵</td>
 <td>시도 1 실패</td>
 </tr>
 <tr>
-<td>6–8</td>
+<td class="nw">6–8</td>
 <td>내리막. 치즈가 빨라지고 저 앞에 운하 가장자리가 보임. 눈이 커짐</td>
 <td>예상 밖의 일</td>
 </tr>
 <tr>
-<td>8–10</td>
+<td class="nw">8–10</td>
 <td>전력 질주로 다시 앞질러 온몸으로 버팀. 운하 한 뼘 앞에서 멈춤</td>
 <td>시도 2, 거의 놓침</td>
 </tr>
 <tr>
-<td>10–12</td>
+<td class="nw">10–12</td>
 <td>치즈에 볼이 눌린 채 숨을 몰아쉼. 혀가 나옴</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>12–15</td>
+<td class="nw">12–15</td>
 <td>코로 살살 굴려 수레 앞까지 되돌아옴. 손이 쓰다듬자 치즈 바퀴에 기대어 앉아 꼬리를 흔듦. 그대로 끝</td>
 <td>결과</td>
 </tr>
@@ -4004,105 +4118,105 @@ a.card.main{border-color:var(--acc);background:#211d10}a.card.main b{color:var(-
 <ul>
 <li><strong>바뀐 점</strong> — 치즈 조각을 받아먹는 결말을 뺐습니다.</li>
 </ul>
-<h3 id="ep091-암스테르담-가파른-계단을-오르는-두부">EP091 · 암스테르담 · 가파른 계단을 오르는 두부</h3>
+<h3 id="ep091-암스테르담-가파른-계단을-오르는-두부"><span class="ep">EP091</span>암스테르담 · 가파른 계단을 오르는 두부</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 높은 계단도 자기 속도로 오른다</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "꼭대기 방까지 갈 수 있을까?"</li>
 <li><strong>길이와 구성</strong> — 20초, 8샷, A 기본형 · 오프닝 ⓖ 두부 시점 · 엔딩 ⑦ 풍경으로 빠짐 · 낮 · 약한 순간+도전</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
 <th>역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>두부 시점: 사다리처럼 가파른 나무 계단 꼭대기의 밝은 다락 문(1초) → 아래에서 올려다보는 두부 얼굴</td>
 <td>질문 걸기</td>
 </tr>
 <tr>
-<td>2–4.5</td>
+<td class="nw">2–4.5</td>
 <td>앞발을 두 칸 위에 걸치고 뒷발로 버둥. 한 칸 성공</td>
 <td>시도 1</td>
 </tr>
 <tr>
-<td>4.5–7</td>
+<td class="nw">4.5–7</td>
 <td>한 칸 위에서 뿌듯하게 꼬리를 흔듦</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>7–9.5</td>
+<td class="nw">7–9.5</td>
 <td>다음 칸에서 미끄러져 한 칸 도로 내려옴</td>
 <td>시도 2 실패</td>
 </tr>
 <tr>
-<td>9.5–12</td>
+<td class="nw">9.5–12</td>
 <td>아래를 내려다보고 귀가 젖혀짐. 계단에 턱을 걸치고 납작 엎드림</td>
 <td>약한 순간, 작은 반응</td>
 </tr>
 <tr>
-<td>12–14.5</td>
+<td class="nw">12–14.5</td>
 <td>몸을 옆으로 돌려 한 칸씩. 엉덩이가 먼저 올라감</td>
 <td>방법 발견</td>
 </tr>
 <tr>
-<td>14.5–17</td>
+<td class="nw">14.5–17</td>
 <td>마지막 칸. 앞발이 다락 바닥에 닿고 뒷발이 허공에서 버둥</td>
 <td>거의 됨</td>
 </tr>
 <tr>
-<td>17–20</td>
+<td class="nw">17–20</td>
 <td>다락 창가 방석에 올라앉아 가슴을 폄. 그 자세 그대로 화면이 넓어져 창밖의 운하와 지붕들이 보임</td>
 <td>결과</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="ep092-암스테르담-꽃밭에서-바람개비를-찾는-두부">EP092 · 암스테르담 · 꽃밭에서 바람개비를 찾는 두부</h3>
+<h3 id="ep092-암스테르담-꽃밭에서-바람개비를-찾는-두부"><span class="ep">EP092</span>암스테르담 · 꽃밭에서 바람개비를 찾는 두부</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 잃어버린 것은 끝까지 찾는다</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "꽃밭에서 바람개비를 찾을 수 있을까?"</li>
 <li><strong>길이와 구성</strong> — 15초, 6샷, K 미스터리 리빌 · 오프닝 ⓑ 미스터리 클로즈업 · 엔딩 ② 퇴장 · 아침 · 도전</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
 <th>역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>빽빽한 빨간 튤립 줄이 저 혼자 흔들흔들. 꽃 사이로 귀 두 개가 올라오고, 무언가를 찾아 두리번거리는 두부 얼굴이 쑥 나옴</td>
 <td>질문 걸기</td>
 </tr>
 <tr>
-<td>2–4.5</td>
+<td class="nw">2–4.5</td>
 <td>꽃가루가 코에 묻어 재채기. 귀에 꽃잎이 얹힘</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>4.5–7</td>
+<td class="nw">4.5–7</td>
 <td>바람이 불자 꽃밭 저편에서 알록달록한 바람개비가 파르르 돌다 꽃에 가려짐. 귀가 쫑긋</td>
 <td>예상 밖의 일</td>
 </tr>
 <tr>
-<td>7–9.5</td>
+<td class="nw">7–9.5</td>
 <td>그쪽으로 달려감. 알록달록한 것은 줄무늬 튤립이었음. 귀가 처짐</td>
 <td>시도 1 실패</td>
 </tr>
 <tr>
-<td>9.5–12</td>
+<td class="nw">9.5–12</td>
 <td>다시 바람. 도는 소리를 따라 꽃 줄 사이를 낮은 자세로 살금살금. 꽃 위로 꼬리만 지나감</td>
 <td>시도 2, 거의 됨, 작은 반응</td>
 </tr>
 <tr>
-<td>12–15</td>
+<td class="nw">12–15</td>
 <td>꽃 사이에 꽂혀 도는 바람개비를 발견해 덥석 묾. 바람개비를 돌리며 꽃밭 사이 길로 뛰어 화면 밖으로 나감</td>
 <td>결과</td>
 </tr>
@@ -4111,48 +4225,48 @@ a.card.main{border-color:var(--acc);background:#211d10}a.card.main b{color:var(-
 <ul>
 <li><strong>바뀐 점</strong> — 처음 안의 와플 회차(컵 위의 와플을 참고 기다리는 이야기)를 바꿨습니다. 시럽 와플은 사람 음식이고, 기다리는 간식 회차가 다른 도시와 겹쳤습니다.</li>
 </ul>
-<h3 id="ep093-암스테르담-빈-꽃병에-튤립을-꽂는-두부">EP093 · 암스테르담 · 빈 꽃병에 튤립을 꽂는 두부</h3>
+<h3 id="ep093-암스테르담-빈-꽃병에-튤립을-꽂는-두부"><span class="ep">EP093</span>암스테르담 · 빈 꽃병에 튤립을 꽂는 두부</h3>
 <ul>
 <li><strong>전하려는 것</strong> — 받은 것으로 방을 밝힌다</li>
 <li><strong>끝까지 보게 하는 질문</strong> — "튤립을 꽃병에 꽂을 수 있을까?"</li>
 <li><strong>길이와 구성</strong> — 15초, 컷 없는 1샷, G 고정 카메라(창가 정면) · 오프닝 ⓓ 이미 행동 중 · 엔딩 ⑥ 다음 도시 예고 소품 · 해 질 녘 · 착한 마음</li>
 </ul>
-<div class="tw"><table>
+<div class="tw"><table class="shots">
 <thead>
 <tr>
-<th>시간</th>
+<th class="nw">시간</th>
 <th>화면과 두부의 행동</th>
 <th>역할</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0–2</td>
+<td class="nw">0–2</td>
 <td>노을빛 창가의 낮은 탁자. 빈 꽃병 앞에서 두부가 튤립 한 송이를 물고 발끝으로 서 있음. 꽃이 무거워 고개가 기욺</td>
 <td>질문 걸기</td>
 </tr>
 <tr>
-<td>2–4.5</td>
+<td class="nw">2–4.5</td>
 <td>꽃병에 넣으려는데 줄기가 병 입구를 빗나가 탁자에 툭</td>
 <td>시도 1 실패</td>
 </tr>
 <tr>
-<td>4.5–7</td>
+<td class="nw">4.5–7</td>
 <td>떨어진 튤립과 꽃병을 번갈아 보고 고개를 갸웃</td>
 <td>작은 반응</td>
 </tr>
 <tr>
-<td>7–9.5</td>
+<td class="nw">7–9.5</td>
 <td>다시 물어 올림. 줄기 끝이 병 입구에 걸쳤다가 꽃병이 기우뚱</td>
 <td>시도 2, 거의 놓침</td>
 </tr>
 <tr>
-<td>9.5–12</td>
+<td class="nw">9.5–12</td>
 <td>앞발로 꽃병을 꾹 붙잡자 꽃병이 멈춤. 스스로도 놀라 눈이 동그래짐</td>
 <td>예상 밖의 일, 작은 반응</td>
 </tr>
 <tr>
-<td>12–15</td>
+<td class="nw">12–15</td>
 <td>줄기가 쏙 들어감. 꽃병 옆에 놓인 다음 도시의 기념품에 앞발을 얹고 꼬리를 흔듦</td>
 <td>결과, 다음 도시 예고</td>
 </tr>
@@ -4169,10 +4283,26 @@ a.card.main{border-color:var(--acc);background:#211d10}a.card.main b{color:var(-
 <li><strong>생성 순서</strong> — 한꺼번에 생성하지 않고, 12월 영상의 시청 지속 수치를 본 뒤 도시 하나씩 생성하는 것을 권합니다. 한 도시 열 편은 2,100~2,220크레딧입니다.</li>
 <li><strong>이동편</strong> — 12월의 뉴욕 → 파리 이동편 반응이 좋으면 그대로 두고, 나쁘면 이동편을 15초로 줄입니다.</li>
 <li><strong>그림</strong> — 12월 콘티와 달리 샷별 그림은 없습니다. 필요하면 생성할 도시부터 그려 넣겠습니다.</li>
-</ol><p class="src">원본 <code>tofu-world/conti/2027-01.md</code> · 페이지 생성 2026-12-08 21:18. 내용은 원본 마크다운을 고친 뒤 <code>tools/build_site.py</code>로 다시 만듭니다.</p></div><script>
+</ol><p class="src">원본 <code>tofu-world/conti/2027-01.md</code> · 페이지 생성 2026-12-08 23:22. 내용은 원본 마크다운을 고친 뒤 <code>tools/build_site.py</code>로 다시 만듭니다.</p></article></main><script>
 document.addEventListener('click',function(e){var b=e.target.closest('.copy');if(!b)return;
 var t=b.parentNode.querySelector('pre').innerText.replace(/\n$/,'');
 function ok(){b.textContent='복사됨';b.classList.add('done');setTimeout(function(){b.textContent='복사';b.classList.remove('done')},1400)}
 if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok)}
 else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();ok()}});
+(function(){var box=document.querySelector('.toc details');if(!box)return;
+var wide=matchMedia('(min-width:1120px)'),map={},heads=[],cur=null,wait=false;
+[].forEach.call(box.querySelectorAll('a'),function(a){map[decodeURIComponent(a.getAttribute('href').slice(1))]=a});
+[].forEach.call(document.querySelectorAll('.doc h2[id],.doc h3[id]'),function(h){if(map[h.id])heads.push(h)});
+if(!heads.length)return;
+function spy(){wait=false;var pick=heads[0],i;
+for(i=0;i<heads.length;i++){if(heads[i].getBoundingClientRect().top<=96)pick=heads[i];else break}
+if(pick===cur)return;cur=pick;
+[].forEach.call(box.querySelectorAll('.on,.open'),function(n){n.classList.remove('on','open')});
+var a=map[pick.id],li=a.parentNode;a.classList.add('on');
+while(li&&li.parentNode.parentNode!==box)li=li.parentNode.parentNode;
+if(li)li.classList.add('open');
+if(wide.matches){var y=a.offsetTop;if(y<box.scrollTop+8||y>box.scrollTop+box.clientHeight-48)box.scrollTop=Math.max(0,y-box.clientHeight/2)}}
+addEventListener('scroll',function(){if(!wait){wait=true;requestAnimationFrame(spy)}},{passive:true});
+box.addEventListener('click',function(e){if(e.target.closest('a')&&!wide.matches)box.open=false});
+spy()})();
 </script></body></html>
