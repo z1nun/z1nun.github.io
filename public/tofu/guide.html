@@ -45,10 +45,10 @@ a.card.main{border-color:var(--acc);background:#211d10}a.card.main b{color:var(-
 <header class="top"><nav class="in"><a class="brand" href="/tofu/">TOFU WORLD</a><a href="/tofu/captions-12.html">12월 제목·캡션</a><a href="/tofu/upload.html">업로드 가이드</a><a href="/tofu/overview.html">채널 개요</a><a href="/tofu/guide.html" class=on>제작 지침</a><a href="/tofu/conti.html">콘티 (EP009~)</a><a href="/tofu/conti-2027-01.html">2027년 1월 콘티</a><a href="/tofu/plan.html">구성 기록·계획</a><a href="/tofu/longform.html">롱폼 계획</a><a href="/tofu/research.html">AI 동물 채널 조사</a><a href="/tofu/log-2026-12.html">2026년 12월 로그</a></nav></header>
 <div class="wrap"><p class="crumb"><a href="/tofu/">TOFU WORLD</a> › 제작 지침</p><h1 id="tofu-world-영상-구성프롬프트-지침">TOFU WORLD 영상 구성·프롬프트 지침</h1><nav class="toc"><a href="#왜-구성을-바꿔야-하나">왜 구성을 바꿔야 하나</a><a href="#바꾸지-않는-것">바꾸지 않는 것</a><a href="#모든-회차에-이야기가-있어야-합니다">모든 회차에 이야기가 있어야 합니다</a><a href="#두부를-좋아하고-응원하게-만듭니다">두부를 좋아하고 응원하게 만듭니다</a><a href="#끝까지-보게-만듭니다">끝까지 보게 만듭니다</a><a href="#바꾸는-것-여섯-가지-축">바꾸는 것: 여섯 가지 축</a><a href="#로테이션-규칙">로테이션 규칙</a><a href="#반복-판정을-피하는-그-밖의-방법">반복 판정을 피하는 그 밖의 방법</a><a href="#프롬프트-쓰는-법">프롬프트 쓰는 법</a><a href="#배경음악">배경음악</a><a href="#잡음-빼기">잡음 빼기</a><a href="#영상-파일-이름과-보관">영상 파일 이름과 보관</a><a href="#생성과-검수-순서">생성과 검수 순서</a></nav>
 <p>TOFU WORLD 쇼츠를 만들 때 매 회차의 구성이 겹치지 않도록 정한 규칙입니다. 새 회차의 프롬프트를 쓰기 전에 이 문서와 <a href="plan.html"><code>EPISODE_PLAN.md</code></a>의 구성 기록을 함께 봅니다. 이 문서는 규칙이고, 회차별로 무엇을 골랐는지는 <code>EPISODE_PLAN.md</code>에 적습니다.</p>
-<p>2026-12-06 제작자 결정으로 만들었습니다. 2026-12-08에 속도와 몰입 기준을 고쳤습니다(「끝까지 보게 만듭니다」). EP012부터 새 기준으로 만듭니다.</p>
+<p>2026-12-06 제작자 결정으로 만들었습니다. 2026-12-08에 속도와 몰입 기준을 고쳤습니다(「끝까지 보게 만듭니다」). EP009 v2부터 새 기준으로 만듭니다(12/8에 EP009 v2, EP010 이동편, EP011 에펠탑을 생성). 같은 날 점검에서 바뀐 회차 번호에 맞춰 예시를 고치고, 새 영상 세 편에서 배운 것과 이동편 규칙, 콘티 검사 도구(<code>tools/conti_check.py</code>)를 넣었습니다.</p>
 <h2 id="왜-구성을-바꿔야-하나">왜 구성을 바꿔야 하나</h2>
 <p>YouTube는 같은 틀로 찍어 낸 영상이 반복되는 채널을 수익 창출에서 거절할 수 있습니다. 이 정책의 이름은 원래 '반복적인 콘텐츠'였고, 2025년 7월부터 '진정성 없는 콘텐츠(inauthentic content)'로 바뀌었습니다. 판단은 채널 전체를 보고 사람이 합니다. 따라서 영상 한 편이 아니라 채널 화면에 쌓인 영상들이 서로 달라 보여야 합니다.</p>
-<p>EP001~EP009와 EP024 열 편은 거의 같은 틀입니다.</p>
+<p>EP001~EP009(v1)와 옛 EP024 열 편은 거의 같은 틀입니다.</p>
 <ul>
 <li><strong>촬영 순서</strong> — 걸어 들어와 멈추고, 행동하고, 10~15초에 귀여운 장면이 나오고, 카메라를 보며 끝납니다.</li>
 <li><strong>샷 수</strong> — 모두 3~4샷이고, 귀여운 장면이 매번 같은 시점(10~15초)에 나옵니다.</li>
@@ -83,7 +83,7 @@ a.card.main{border-color:var(--acc);background:#211d10}a.card.main b{color:var(-
 </thead>
 <tbody>
 <tr>
-<td>EP010</td>
+<td>EP011 에펠탑 (처음 번호는 EP010)</td>
 <td>에펠탑을 보다가 반짝임에 갸웃</td>
 <td>난간이 높아 탑이 안 보임 → 서기, 점프 → 벤치에 올라 보는 순간 반짝임</td>
 </tr>
@@ -128,17 +128,17 @@ a.card.main{border-color:var(--acc);background:#211d10}a.card.main b{color:var(-
 <tr>
 <td>실패 → 다시 → 해냄</td>
 <td>첫 시도는 미끄러지거나 놓칩니다. 몸을 털고 다시 해서 마지막에 해냅니다. 시청자가 "한 번만 더!" 하게 만듭니다</td>
-<td>EP013 의자, EP015 계단, EP016 웅덩이</td>
+<td>EP011 에펠탑, EP015 계단, EP016 웅덩이</td>
 </tr>
 <tr>
 <td>착한 마음</td>
 <td>두부가 먼저 베풉니다. 떨어진 물건을 주워 돌려주기, 가진 것을 나누기. 사람은 손이나 흐릿한 모습으로만 나옵니다</td>
-<td>EP012 베레모, EP017 비스킷, EP019 스노글로브, EP022 베이글, EP025 장갑</td>
+<td>EP013 베레모, EP017 비스킷, EP019 스노글로브, EP022 베이글, EP025 장갑</td>
 </tr>
 <tr>
 <td>약한 순간</td>
 <td>춥거나 무섭거나 낯선 순간을 보여 주고, 스스로 이겨 내거나 따뜻한 손길을 받게 합니다</td>
-<td>EP014 회전목마, EP021 지하철, EP028 추운 밤</td>
+<td>EP014 회전목마, EP018 목도리, EP021 지하철, EP028 추운 밤</td>
 </tr>
 <tr>
 <td>해낸 순간</td>
@@ -250,11 +250,15 @@ a.card.main{border-color:var(--acc);background:#211d10}a.card.main b{color:var(-
 </tr>
 </tbody>
 </table></div>
-<h3 id="아직-확인하지-못한-것">아직 확인하지 못한 것</h3>
+<h3 id="확인한-것과-아직-확인하지-못한-것">확인한 것과 아직 확인하지 못한 것</h3>
+<p>2026-12-08에 새 기준으로 세 편을 생성했습니다(EP009 v2, EP010 이동편, EP011 에펠탑). 기록은 <code>logs/2026-12.md</code>에 있습니다.</p>
 <ul>
-<li><strong>MAGI-2가 15초 6샷을 그대로 만드는지</strong> 확인하지 못했습니다. 지금까지 생성한 영상은 모두 3~4샷입니다. EP012 첫 생성에서 컷 수와 샷 길이를 재서 로그에 적고, 샷이 뭉개지면 5샷으로 줄입니다.</li>
-<li><strong>컷이 늘면 컷 직후의 "보글보글" 잡음도 늘 수 있습니다.</strong> 첫 생성에서 <code>mix_bgm.py --clean</code> 결과를 들어 봅니다.</li>
-<li><strong>효과는 숫자로 확인합니다.</strong> EP012~EP014의 평균 시청 비율과 "시청함 vs 스와이프"를 EP001~EP008과 비교해 <code>EPISODE_PLAN.md</code> 「성과」에 적습니다.</li>
+<li><strong>컷 수는 지시대로 나옵니다.</strong> 20초 7샷(EP009 v2, EP011)과 25초 10샷(EP010)이 지시한 수대로 나왔습니다. EP010은 컷 위치도 지시한 초와 거의 같았습니다.</li>
+<li><strong>샷 하나가 5초로 늘어난 회차가 있습니다.</strong> EP009 v2의 12~17초, EP011의 15~20초입니다. 둘 다 결과 직전이나 결과 샷이었습니다. 다음 생성부터 컷 위치를 재서 3.5초를 넘는 샷이 있는지 봅니다.</li>
+<li><strong>15초 6샷은 아직 생성해 보지 않았습니다.</strong> 샷이 뭉개지면 5샷으로 줄입니다.</li>
+<li><strong>슬로모션 절정(I), 원테이크(B), 소리 중심(J)은 새 기준에서 아직 생성해 보지 않았습니다.</strong> 12월 콘티에서는 EP014(I), EP019(B), EP026(J)이 처음입니다. 지시한 대로 나오지 않으면 그 유형을 쓰는 뒤 회차를 컷이 있는 구성으로 바꿉니다.</li>
+<li><strong>컷이 늘면 컷 직후의 "보글보글" 잡음도 늘 수 있습니다.</strong> 새 영상 세 편은 <code>mix_bgm.py --clean</code>(최대)으로 처리했습니다. EP010과 EP011은 원본 끝 구간에 음정이 있는 소리가 들어 있습니다(EP010 17~21초, EP011 17~19초). 잡음 빼기는 이런 소리를 지우지 못하므로 업로드 전에 귀로 확인합니다.</li>
+<li><strong>효과는 숫자로 확인합니다.</strong> EP009 v2~EP011의 평균 시청 비율과 "시청함 vs 스와이프"를 EP001~EP008과 비교해 <code>EPISODE_PLAN.md</code> 「성과」에 적습니다.</li>
 </ul>
 <h2 id="바꾸는-것-여섯-가지-축">바꾸는 것: 여섯 가지 축</h2>
 <p>회차마다 아래 여섯 축에서 하나씩 고릅니다. 고른 값은 <code>EPISODE_PLAN.md</code>의 표에 적습니다.</p>
@@ -295,7 +299,7 @@ a.card.main{border-color:var(--acc);background:#211d10}a.card.main b{color:var(-
 <td>E</td>
 <td>두부 시점 (POV)</td>
 <td>5~6</td>
-<td>두부 눈높이의 1인칭 화면과 두부 얼굴 반응을 번갈아 보여 줍니다. <strong>POV 화면은 두부가 노리는 것(굴러가는 모자, 계단 꼭대기)을 보여 줘야 합니다. 풍경만 보여 주지 않습니다</strong></td>
+<td>두부 눈높이의 1인칭 화면과 두부 얼굴 반응을 번갈아 보여 줍니다. <strong>POV 화면은 두부가 노리는 것(굴러가는 모자, 계단 꼭대기)을 보여 줘야 합니다. 풍경만 보여 주지 않습니다.</strong> POV 화면에는 두부 얼굴이 없으므로 2초 안쪽으로 짧게 씁니다</td>
 <td>탈것, 추격, 높은 곳 오르기</td>
 </tr>
 <tr>
@@ -342,6 +346,14 @@ a.card.main{border-color:var(--acc);background:#211d10}a.card.main b{color:var(-
 </tr>
 </tbody>
 </table></div>
+<p><strong>이동편 (도시를 옮기는 회차)</strong> — 2026-12-08 제작자 제안으로 만들었습니다("여권을 챙겨 공항에 가서 비행기를 타고 가는 영상"). 첫 영상은 EP010(뉴욕 → 파리)입니다.</p>
+<ul>
+<li><strong>한 장소 규칙의 예외입니다.</strong> 이동편만 한 편에 장소를 여러 개 씁니다(집이나 공항, 탈것 안, 도착한 도시). 구성 유형은 F 몽타주, 길이는 25초 10컷입니다.</li>
+<li><strong>도시가 바뀔 때 한 편만 둡니다.</strong> 앞 도시의 예고 소품을 들고 떠나고, 마지막 3초에 새 도시에 도착합니다. 도착이 결과입니다.</li>
+<li><strong>이동만 보여 주지 않습니다.</strong> 두부가 스스로 해내야 하는 일(걸린 캐리어 빼기, 잃어버린 여권 찾기, 높은 발판 오르기)을 넣고, 25초이므로 예상 밖의 일을 두 번 이상 넣습니다.</li>
+<li><strong>프롬프트</strong> — 공통 문단의 <code>Set every shot [한 장소 …]</code> 문장을 빼고 <code>The places are, in order: …</code>로 장소를 차례로 적습니다. 장소가 바뀌는 샷은 장소 이름으로 시작합니다. 여러 샷에 나오는 소품(캐리어, 여권)은 첫 문단에서 한 번 정해 둡니다. 본은 EP010 노드(<code>v-jsrMaRLKLQ</code>)의 프롬프트입니다.</li>
+<li><strong>조심할 것</strong> — 공항 안내판과 화면, 창문 샷, 계절과 맞지 않는 나무입니다(「MAGI-2 생성 교훈」).</li>
+</ul>
 <h3 id="2-오프닝-첫-2초">2. 오프닝 (첫 2초)</h3>
 <p>첫 2초가 스와이프를 막습니다. 어떤 오프닝을 고르든 2초 안에 두부의 얼굴과 두부가 원하는 것이 보여야 합니다(「끝까지 보게 만듭니다」 1번). "걸어 들어와 멈춤"(ⓐ)은 쓰지 않습니다.</p>
 <div class="tw"><table>
@@ -385,7 +397,7 @@ a.card.main{border-color:var(--acc);background:#211d10}a.card.main b{color:var(-
 </tr>
 <tr>
 <td>ⓖ</td>
-<td>두부 시점 (두부가 노리는 것을 보여 줌)</td>
+<td>두부 시점 (두부가 노리는 것을 1초 안쪽으로 보여 주고, 바로 두부 얼굴로)</td>
 <td>계단 아래에서 올려다본 계단 꼭대기</td>
 </tr>
 </tbody>
@@ -513,7 +525,7 @@ a.card.main{border-color:var(--acc);background:#211d10}a.card.main b{color:var(-
 <td>25초</td>
 <td>300</td>
 <td>9~10</td>
-<td>장소 안에서 이동이 길거나(추격, 계단) 사건이 네 개 이상인 회차</td>
+<td>이동편. 장소 안에서 이동이 길거나(추격, 계단) 사건이 네 개 이상인 회차</td>
 </tr>
 <tr>
 <td>30초</td>
@@ -584,12 +596,12 @@ No dialogue, no narration, no subtitles, no captions, no title cards, no logos a
 <tr>
 <td>E 두부 시점</td>
 <td><code>in six quick shots alternating between Tofu's low point-of-view shots and close-ups of his reactions</code></td>
-<td>POV 샷은 <code>Tofu's point of view at dog height: …</code>, 반응 샷은 얼굴 클로즈업. POV 샷은 2초 안쪽으로 짧게, 첫 샷은 두부 얼굴이 보이는 반응 샷으로 씁니다</td>
+<td>POV 샷은 <code>Tofu's point of view at dog height: …</code>, 반응 샷은 얼굴 클로즈업. POV 샷은 2초 안쪽으로 짧게 씁니다. 첫 2초 안에 두부 얼굴이 나와야 하므로 보통은 얼굴 반응 샷으로 열고, 시점 화면으로 열 때(오프닝 ⓖ)는 1초 안에 얼굴 반응으로 넘깁니다</td>
 </tr>
 <tr>
 <td>F 몽타주</td>
-<td><code>as a fast montage of [컷 수] short shots of about two seconds each, with direct cuts on movement</code> (15초는 7컷, 20초는 9컷)</td>
-<td>샷마다 한 줄씩. 같은 장소 안에서 각도와 행동만 바꿉니다</td>
+<td><code>as a fast montage of [컷 수] short shots of about two seconds each, with direct cuts on movement</code> (15초는 7컷, 20초는 9컷, 25초는 10컷)</td>
+<td>샷마다 한 줄씩. 같은 장소 안에서 각도와 행동만 바꿉니다. 이동편만 장소를 바꿉니다(「구성 유형」 아래 「이동편」)</td>
 </tr>
 <tr>
 <td>G 고정 카메라</td>
@@ -619,7 +631,7 @@ No dialogue, no narration, no subtitles, no captions, no title cards, no logos a
 </tbody>
 </table></div>
 <h3 id="magi-2-생성-교훈">MAGI-2 생성 교훈</h3>
-<p>기존 회차에서 확인한 내용입니다. 새 문제가 나오면 여기에 추가합니다.</p>
+<p>기존 회차에서 확인한 내용입니다. 새 문제가 나오면 여기에 추가합니다. EP009 v2, EP010, EP011 줄(2026-12-08에 추가)의 문제는 영상에서 확인한 것이고, 대처는 아직 생성으로 확인하지 못한 제안입니다. 확인되면 이 문장을 고칩니다.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -680,6 +692,61 @@ No dialogue, no narration, no subtitles, no captions, no title cards, no logos a
 <td>생성 단계에서는 고칠 수 없습니다. 업로드 전에 소리 크기를 맞춥니다(「생성과 검수 순서」 6번)</td>
 </tr>
 <tr>
+<td>「결과 먼저」(C)에서 두부가 두 마리로 나오고 소품이 물체를 뚫고 지나감</td>
+<td>바게트 회차 (옛 EP011, 빼 둠)</td>
+<td>결과 장면을 처음과 끝에 두 번 쓰면 두부가 복제됩니다. C 유형과 오프닝 ⓒ는 쓰지 않습니다(<code>conti_check.py</code>가 경고). 써야 하면 <code>There is only ever one Tofu on screen.</code>을 넣고 한 편만 시험합니다</td>
+</tr>
+<tr>
+<td><code>softly blurred</code>로 써도 랜드마크와 광고판이 나옴 (스카이라인의 높은 탑, 링크 펜스의 광고판)</td>
+<td>EP009 v2</td>
+<td>흐리게 써도 막지 못합니다. 하늘과 건물이 보이지 않는 낮은 앵글, 벽이나 나무가 배경인 구도로 씁니다. 광고판이 생기기 쉬운 펜스와 벽면은 <code>plain, with no boards or panels</code>처럼 적습니다</td>
+</tr>
+<tr>
+<td>첫 샷이 얼굴 초근접으로 나와 코가 커 보임</td>
+<td>EP009 v2</td>
+<td>첫 샷에 <code>Medium close shot from a short distance with a natural lens, showing Tofu's whole head and chest</code>를 씁니다. EP011은 이 문장을 넣어 머리와 가슴이 보이는 거리로 나왔습니다(확인됨)</td>
+</tr>
+<tr>
+<td>눈에 비친 불빛이 눈동자 전체가 금색으로 빛나는 모양으로 나옴</td>
+<td>EP011</td>
+<td>"눈에 불빛이 비친다"를 쓰지 않습니다. 불빛은 털과 얼굴에 닿는 빛으로 씁니다(<code>warm golden light falls across his face and fur</code>)</td>
+</tr>
+<tr>
+<td>점프가 "뛰었다 떨어짐"이 아니라 벽에 붙어 기어오르는 것처럼 보임</td>
+<td>EP011</td>
+<td>높이가 모자란 점프는 <code>jumps, his front paws only brush the top edge, and he drops straight back down onto all four paws</code>처럼 닿는 곳과 떨어지는 것을 함께 씁니다</td>
+</tr>
+<tr>
+<td>같은 소품(벤치)이 샷마다 각도와 생김새가 달라 보임</td>
+<td>EP011</td>
+<td>여러 샷에 나오는 소품은 첫 문단에서 생김새와 위치를 한 번 정해 둡니다(EP010은 캐리어와 여권을 첫 문단에 정해 두었습니다)</td>
+</tr>
+<tr>
+<td><code>No signs, no screens</code>를 써도 공항에 안내판과 화면이 나옴</td>
+<td>EP010</td>
+<td>금지 문장만으로는 막지 못합니다. 공항 샷은 바닥과 캐리어가 보이는 낮은 앵글, 큰 창과 빈 벽이 배경인 구도로 씁니다</td>
+</tr>
+<tr>
+<td>창문 샷에서 두부 얼굴과 창밖 풍경이 한 화면에 겹쳐, 안에서 보는지 밖에서 보는지 어색함</td>
+<td>EP010</td>
+<td>한 샷에 얼굴과 창밖을 함께 요구하지 않습니다. 얼굴 샷(창은 밝은 배경으로만)과 창밖 샷(두부 시점)으로 나누거나, 뒤에서 어깨 너머로 봅니다</td>
+</tr>
+<tr>
+<td>겨울인데 거리의 나무가 여름처럼 푸름. 배경에 사람 형체가 작게 보임</td>
+<td>EP010</td>
+<td>계절을 장소 문장에 씁니다(<code>bare winter trees</code>). 사람은 <code>People appear only as legs or a single hand, never faces</code>를 넣어도 먼 배경에 형체가 생길 수 있어, 넓은 거리는 짧게 씁니다</td>
+</tr>
+<tr>
+<td>소품이 얼굴만큼 크게 나옴 (여권)</td>
+<td>EP010</td>
+<td>크기를 두부 몸과 견주어 씁니다(<code>a small booklet, no bigger than his paw</code>)</td>
+</tr>
+<tr>
+<td>샷 하나가 5초로 늘어남</td>
+<td>EP009 v2, EP011</td>
+<td>결과 직전 구간의 지시가 길면 그 샷이 늘어납니다. 구간마다 동작을 하나만 쓰고, 생성 뒤 컷 위치를 잽니다</td>
+</tr>
+<tr>
 <td>영상 심의 실패(视频审核未通过)</td>
 <td>EP005 첫 시도</td>
 <td>이불 아래로 기어들어 불룩해지는 동작, "drifts off to sleep" 같은 잠 묘사를 쓰지 않습니다. <code>pokes his head under it and slips in out of sight</code>, <code>slowly closes his eyes with a content little smile</code>로 바꿨더니 통과했습니다</td>
@@ -713,13 +780,13 @@ No dialogue, no narration, no subtitles, no captions, no title cards, no logos a
 <td>① 장난스러운 산책 (Playful)</td>
 <td><code>a-flzbN5OFRD</code></td>
 <td>우쿨렐레, 피치카토, 100 BPM</td>
-<td>몸개그, 간식, 추격 회차. EP007, EP008</td>
+<td>몸개그, 간식, 추격, 이동편 회차. EP007, EP008, EP010</td>
 </tr>
 <tr>
 <td>② 반짝이는 감탄 (Wonder)</td>
 <td><code>a-aHYs4duitu</code></td>
 <td>첼레스타, 피아노, 80 BPM</td>
-<td>풍경, 감탄, 감동 회차. EP009</td>
+<td>풍경, 감탄, 감동 회차. EP009, EP011</td>
 </tr>
 <tr>
 <td>③ 크리스마스 (Christmas)</td>
@@ -734,8 +801,9 @@ No dialogue, no narration, no subtitles, no captions, no title cards, no logos a
 </ul>
 <p><code>bash
   python3 tools/mix_bgm.py "영상/&lt;회차&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean</code></p>
-<div class="copybox"><pre>- 순서: (`--clean`이면) 낮은 "보글보글" 잡음 빼기(`tools/debubble.py`) → 음악 −22dB(아주 작게), 처음과 끝 페이드 → 현장음과 섞기 → 전체를 같은 양만큼 키워 −14 LUFS 안팎 → 리미터(최대 −1.5dB 안팎). 화면은 다시 인코딩하지 않습니다.
-- 원본 옆에 「(업로드용·음악)」 파일이 생깁니다. 같은 이름이 있으면 덮어씁니다.
+<div class="copybox"><pre>- 순서: (`--clean`이면) 낮은 "보글보글" 잡음 빼기(`tools/debubble.py`) → 음악 −22dB(아주 작게), 처음과 끝 페이드 → 현장음과 섞기 → 전체를 같은 양만큼 키워 −14 LUFS 안팎 → 리미터(4배 오버샘플) → 인코딩한 뒤 실제 최대치(트루 피크)를 재서 −1 dBTP를 넘으면 그만큼 낮춰 다시 인코딩. 화면은 다시 인코딩하지 않습니다.
+- 원본 옆에 「(업로드용·음악)」 파일이 생깁니다. 같은 이름이 있으면 바꿔치기합니다(임시 파일에 다 만든 뒤 이름을 바꾸므로, 만들다 멈춰도 옛 파일이 깨지지 않습니다).
+- 끝나면 소리 크기와 실제 최대치를 출력합니다. −14 LUFS 안팎, −1 dBTP 아래인지 봅니다.
 - 잡음 빼기 세기는 기본 `최대`입니다(2026-12-07 제작자 결정). 아래 「잡음 빼기」 표를 봅니다.
 - **음악 크기는 −22dB(아주 작게)가 기본입니다(2026-12-07 제작자 결정).** 음악 없음, −10dB, −16dB, −22dB를 EP007 v2·EP009로 비교해 듣고 골랐습니다. 처음 기본이던 −10dB는 씹는 소리 같은 현장음을 덮었습니다. 비교 파일은 결정 뒤 지웠습니다.
 - 음악 없이 만들려면 음악 파일을 빼고 `python3 tools/mix_bgm.py "영상/&lt;회차&gt;.mp4" --clean`을 실행합니다. 「(업로드용)」 파일이 생깁니다.
@@ -852,7 +920,7 @@ No dialogue, no narration, no subtitles, no captions, no title cards, no logos a
 </ul>
 <h2 id="생성과-검수-순서">생성과 검수 순서</h2>
 <ol>
-<li><strong>이야기 한 줄과 콘티 쓰기</strong> — 샷별 콘티는 <a href="conti.html"><code>CONTI.md</code></a>에 쓰고, 제작자가 콘티를 보고 방향을 정한 뒤에 프롬프트를 씁니다(2026-12-08 제작자 지시). "두부가 [원하는 것]을 하려는데 [방해·시도] → [결과]"를 <code>EPISODE_PLAN.md</code>의 「이야기」 칸에 씁니다.</li>
+<li><strong>이야기 한 줄과 콘티 쓰기</strong> — 샷별 콘티는 <a href="conti.html"><code>CONTI.md</code></a>(12월)와 <code>conti/YYYY-MM.md</code>(다음 달부터)에 쓰고, 제작자가 콘티를 보고 방향을 정한 뒤에 프롬프트를 씁니다(2026-12-08 제작자 지시). 회차마다 「길이와 구성」 줄을 <code>CONTI.md</code> 머리말의 형식대로 적고 <code>python3 tools/conti_check.py</code>를 돌립니다. 샷 길이, 결과 위치, 작은 반응 횟수, 로테이션 규칙을 검사하며 오류가 0이어야 합니다. <code>--table</code>을 붙이면 회차별 구성 표가 나옵니다. "두부가 [원하는 것]을 하려는데 [방해·시도] → [결과]"를 <code>EPISODE_PLAN.md</code>의 「이야기」 칸에 씁니다.</li>
 <li><strong>구성 정하기</strong> — <code>EPISODE_PLAN.md</code>의 최근 회차를 보고 로테이션 규칙에 맞게 여섯 축을 고릅니다. 프롬프트를 쓰기 전에 「끝까지 보게 만듭니다」의 점검표를 채웁니다. 이야기에 맞는 구성 유형을 고르고, 구성 때문에 이야기를 버리지 않습니다.</li>
 <li><strong>노드 만들기</strong> — Newtake에서 <code>run:false</code>로 노드를 만들고 프롬프트를 넣습니다. 생성은 제작자가 회차마다 결과를 보고 진행합니다.</li>
 <li><strong>검수</strong> — 영상을 내려받아 사양(1080 × 1920, 요청한 길이)과 소리 크기를 확인하고, 표본 프레임 8장으로 이야기(원함 → 시도 → 결과가 보이는지), 얼굴 유지, 귀여운 장면, 글자 노출을 봅니다. 컷 위치를 재서 「끝까지 보게 만듭니다」의 점검표(첫 2초, 가장 긴 샷, 결과가 나오는 시점, 결과 뒤 길이)와 맞는지 확인하고, 어긋나면 올리지 않고 다시 뽑을지 제작자에게 묻습니다.</li>
@@ -866,9 +934,10 @@ No dialogue, no narration, no subtitles, no captions, no title cards, no logos a
  python3 tools/mix_bgm.py "영상/&lt;회차&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean</code></p>
 <div class="copybox"><pre>  - 전체를 같은 양만큼 키우고 큰 소리만 리미터로 누릅니다. **ffmpeg `loudnorm`을 한 번에 거는 방식은 쓰지 않습니다.** 조용한 구간을 더 키우는 자동 볼륨처럼 동작해서, 지운 "보글보글" 잡음까지 다시 키웁니다(2026-12-07 확인: 잡음을 15dB 뺀 파일이 loudnorm 뒤 1~4dB 차이로 줄었습니다).
   - 2026-12-07 이전에 loudnorm으로 만든 업로드 파일(EP007 v2, EP008, EP009)은 같은 날 잡음 빼기 `최대`로 다시 만들었습니다.
+  - 2026-12-08에 리미터를 고쳤습니다. 44.1kHz에서 그대로 리미터를 걸면 인코딩 뒤 실제 최대치가 상한을 2.7~4.2dB 넘었습니다(EP009 v2 −0.4, EP011 +0.6, EP010 +1.1 dBTP). 4배 오버샘플 리미터와 인코딩 뒤 확인으로 바꾸고 EP010, EP011 업로드 파일을 다시 만들었습니다.
 </pre><button type="button" class="copy">복사</button></div>
 </li>
-</ol><p class="src">원본 <code>tofu-world/PRODUCTION_GUIDE.md</code> · 페이지 생성 2026-12-08 17:42. 내용은 원본 마크다운을 고친 뒤 <code>tools/build_site.py</code>로 다시 만듭니다.</p></div><script>
+</ol><p class="src">원본 <code>tofu-world/PRODUCTION_GUIDE.md</code> · 페이지 생성 2026-12-08 21:18. 내용은 원본 마크다운을 고친 뒤 <code>tools/build_site.py</code>로 다시 만듭니다.</p></div><script>
 document.addEventListener('click',function(e){var b=e.target.closest('.copy');if(!b)return;
 var t=b.parentNode.querySelector('pre').innerText.replace(/\n$/,'');
 function ok(){b.textContent='복사됨';b.classList.add('done');setTimeout(function(){b.textContent='복사';b.classList.remove('done')},1400)}
