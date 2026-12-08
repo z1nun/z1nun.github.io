@@ -33,6 +33,14 @@ a.card{display:block;background:var(--panel);border:1px solid var(--line);border
 a.card:hover,a.card:focus-visible{border-color:var(--acc);outline:none}a.card b{font-size:17px}a.card span{display:block;color:var(--mute);font-size:14px;margin-top:4px}
 a.card.main{border-color:var(--acc);background:#211d10}a.card.main b{color:var(--acc)}
 .lead{color:var(--mute);margin:0 0 8px}
+.sb{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px 12px;margin:14px 0 18px}
+.shot{margin:0}.shot .fr{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#0b100d;line-height:0}
+.shot svg{display:block;width:100%;height:auto}
+.shot .no{position:absolute;top:6px;left:6px;font-size:12px;font-weight:700;line-height:1;color:#1a1405;background:var(--acc);border-radius:999px;min-width:20px;padding:4px 6px;text-align:center}
+.shot .tag{position:absolute;top:6px;right:6px;font-size:11px;font-weight:600;line-height:1;color:#fff;background:rgba(0,0,0,.62);border-radius:6px;padding:4px 6px}
+.shot figcaption{padding:7px 2px 0;font-size:13px;line-height:1.5}
+.shot figcaption b{color:var(--ink);margin-right:6px}.shot figcaption em{font-style:normal;color:var(--acc2);font-size:12px}
+.shot figcaption p{margin:3px 0 0;color:#cfd9d1}
 </style></head><body>
 <header class="top"><nav class="in"><a class="brand" href="/tofu/">TOFU WORLD</a><a href="/tofu/captions-12.html">12월 제목·캡션</a><a href="/tofu/upload.html" class=on>업로드 가이드</a><a href="/tofu/overview.html">채널 개요</a><a href="/tofu/guide.html">제작 지침</a><a href="/tofu/conti.html">콘티 (EP009~)</a><a href="/tofu/plan.html">구성 기록·계획</a><a href="/tofu/longform.html">롱폼 계획</a><a href="/tofu/research.html">AI 동물 채널 조사</a><a href="/tofu/log-2026-12.html">2026년 12월 로그</a></nav></header>
 <div class="wrap"><p class="crumb"><a href="/tofu/">TOFU WORLD</a> › 업로드 가이드</p><h1 id="tofu-world-업로드-readme">TOFU WORLD 업로드 README</h1>
@@ -147,7 +155,7 @@ Made with AI, inspired by a real dog named Tofu.
 #TofuWorld #DogTravel #Tokyo #CuteDog #Japan
 </pre><button type="button" class="copy">복사</button></div>
 <h3 id="업로드-기록">업로드 기록</h3>
-<p>업로드 상태와 링크는 월별 로그 <a href="log-2026-12.html"><code>logs/2026-12.md</code></a>의 「이달의 에피소드」 표에 기록합니다.</p><p class="src">원본 <code>tofu-world/UPLOAD_README.md</code> · 페이지 생성 2026-12-08 13:37. 내용은 원본 마크다운을 고친 뒤 <code>tools/build_site.py</code>로 다시 만듭니다.</p></div><script>
+<p>업로드 상태와 링크는 월별 로그 <a href="log-2026-12.html"><code>logs/2026-12.md</code></a>의 「이달의 에피소드」 표에 기록합니다.</p><p class="src">원본 <code>tofu-world/UPLOAD_README.md</code> · 페이지 생성 2026-12-08 13:48. 내용은 원본 마크다운을 고친 뒤 <code>tools/build_site.py</code>로 다시 만듭니다.</p></div><script>
 document.addEventListener('click',function(e){var b=e.target.closest('.copy');if(!b)return;
 var t=b.parentNode.querySelector('pre').innerText.replace(/\n$/,'');
 function ok(){b.textContent='복사됨';b.classList.add('done');setTimeout(function(){b.textContent='복사';b.classList.remove('done')},1400)}
