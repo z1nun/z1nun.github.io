@@ -926,7 +926,7 @@ No dialogue, no narration, no subtitles, no captions, no title cards, no logos a
 <ul>
 <li><strong>Newtake 내보내기로 붙이기 (보조)</strong> — MCP <code>export_video</code>로 영상 노드와 음악 노드를 합칠 수 있지만, 2026-12-07 시험에서는 막혔습니다.<ul>
 <li>Newtake가 영상·음악 노드 길이를 기록해 둬야 실행되는데, 이 길이는 웹 캔버스에서 노드를 열 때 기록되는 것으로 보입니다. MCP로 만든 노드는 길이가 없어 <code>EXPORT_SOURCE_DURATION_REQUIRED</code>로 막혔습니다.</li>
-<li>EP007 원본 생성 노드는 내보내기 대상에서 빠졌습니다(원본 경로 없음). 로컬 파일을 올린 노드 <code>v-8yGJFujZd8</code>(지금 이름은 <code>안 씀 · EP007 옛 판 (사본)</code>)가 캔버스에 남아 있습니다.</li>
+<li>EP007 원본 생성 노드는 내보내기 대상에서 빠졌습니다(원본 경로 없음). 그때 로컬 파일을 올려 만든 노드 <code>v-8yGJFujZd8</code>는 2026-12-08에 지웠습니다.</li>
 <li>내보내기는 화면을 다시 인코딩하고, 소리 조절이 단순 증폭이라 기준에 맞출 수 없습니다.</li>
 </ul>
 </li>
@@ -1024,8 +1024,8 @@ No dialogue, no narration, no subtitles, no captions, no title cards, no logos a
 </tr>
 <tr>
 <td>쓰지 않는 노드 (옛 판, 뺀 회차)</td>
-<td>앞에 <code>안 씀 ·</code>을 붙이고 회차 번호로 시작하지 않게 함. 원본이 들어 있으므로 노드는 지우지 않음</td>
-<td><code>안 씀 · EP009 옛 판 · 아이스링크 위의 두부</code></td>
+<td>지움(2026-12-08 제작자 지시). 지우면 그 영상은 다시 받을 수 없으므로, 쓸지 정해지지 않은 동안에는 앞에 <code>안 씀 ·</code>을 붙여 두고 제작자가 정하면 지움</td>
+<td>12/8에 EP007·EP009 옛 판, 에펠탑 12/7판, 바게트, 카페 의자 노드를 지움</td>
 </tr>
 <tr>
 <td>Newtake에 없는 원본</td>
@@ -1040,7 +1040,7 @@ No dialogue, no narration, no subtitles, no captions, no title cards, no logos a
 </tbody>
 </table></div>
 <ul>
-<li><strong>다시 생성한 판에 <code>v2</code>·<code>v3</code>를 붙이지 않습니다.</strong> 새 판을 쓰기로 하면 그 노드가 회차 이름을 갖고, 옛 판의 노드는 <code>안 씀 · EP### 옛 판 · …</code>으로 바꿉니다. 회차 번호가 바뀌면 노드 이름과 파일 이름을 함께 바꿉니다. 2026-12-08까지 에펠탑 노드가 <code>EP010 v3 …</code>이라는 옛 이름으로 남아 번호가 엇갈렸습니다.</li>
+<li><strong>다시 생성한 판에 <code>v2</code>·<code>v3</code>를 붙이지 않습니다.</strong> 새 판을 쓰기로 하면 그 노드가 회차 이름을 갖고, 옛 판의 노드는 지우거나, 정해질 때까지 <code>안 씀 · EP### 옛 판 · …</code>으로 바꿔 둡니다. 회차 번호가 바뀌면 노드 이름과 파일 이름을 함께 바꿉니다. 2026-12-08까지 에펠탑 노드가 <code>EP010 v3 …</code>이라는 옛 이름으로 남아 번호가 엇갈렸습니다.</li>
 <li><strong>업로드 파일을 만드는 순서</strong> — 노드에서 원본을 <code>영상/작업/</code>에 내려받고, <code>mix_bgm.py --out "영상/EP### · 제목.mp4"</code>로 업로드 파일을 만든 뒤, 내려받은 원본을 지웁니다. 원본을 지우기 전에 노드에 영상이 남아 있는지 확인합니다.</li>
 <li>EP001~EP006은 Newtake 영상을 그대로 올렸으므로 로컬 파일이 노드의 영상과 같습니다. EP007부터는 소리를 손본 업로드 파일입니다.</li>
 <li><strong>노드 이름에 <code>(소리 시험)</code>·<code>(시험)</code> 같은 꼬리표를 붙이지 않습니다.</strong> 시험 목적으로 생성했더라도 그 영상은 그 회차의 원본입니다. 2026-12-07 EP007 원본이 <code>(소리 시험)</code> 꼬리표 때문에 시험 파일로 보여 휴지통으로 옮겨진 적이 있습니다.</li>
@@ -1065,7 +1065,7 @@ No dialogue, no narration, no subtitles, no captions, no title cards, no logos a
   - 2026-12-08에 리미터를 고쳤습니다. 44.1kHz에서 그대로 리미터를 걸면 인코딩 뒤 실제 최대치가 상한을 2.7~4.2dB 넘었습니다(EP009 v2 −0.4, EP011 +0.6, EP010 +1.1 dBTP). 4배 오버샘플 리미터와 인코딩 뒤 확인으로 바꾸고 EP010, EP011 업로드 파일을 다시 만들었습니다.
 </pre><button type="button" class="copy">복사</button></div>
 </li>
-</ol><p class="src">원본 <code>tofu-world/PRODUCTION_GUIDE.md</code> · 페이지 생성 2026-12-08 23:29. 내용은 원본 마크다운을 고친 뒤 <code>tools/build_site.py</code>로 다시 만듭니다.</p></article></main><script>
+</ol><p class="src">원본 <code>tofu-world/PRODUCTION_GUIDE.md</code> · 페이지 생성 2026-12-08 23:51. 내용은 원본 마크다운을 고친 뒤 <code>tools/build_site.py</code>로 다시 만듭니다.</p></article></main><script>
 document.addEventListener('click',function(e){var b=e.target.closest('.copy');if(!b)return;
 var t=b.parentNode.querySelector('pre').innerText.replace(/\n$/,'');
 function ok(){b.textContent='복사됨';b.classList.add('done');setTimeout(function(){b.textContent='복사';b.classList.remove('done')},1400)}
