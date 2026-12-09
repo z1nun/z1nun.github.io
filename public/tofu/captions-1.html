@@ -1,0 +1,2597 @@
+<!doctype html><html lang="ko" class="locked"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="/drama/gate.css?v=3"><script src="/drama/gate.js?v=3"></script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@900&amp;text=TOFUWRLD%20&amp;display=swap">
+<title>1월 제목·캡션 · TOFU WORLD</title><style>
+:root{
+  /* 배치: 위쪽 메뉴 두 줄(묶음 → 그 묶음의 문서), 본문 한 단, 넓은 화면에서는 오른쪽에 이 페이지 목차.
+     색은 채널 배너에서 가져왔다: 바다의 청록, 두부의 노란 캐리어. */
+  --paper:#fff;--bg:#f4f8f8;--soft:#eaf1f1;--line:#dbe5e6;
+  --ink:#14262b;--body:#2c4046;--mute:#5d7176;
+  --sea:#0d6f7b;--sea-soft:#e1f0f1;--sun:#f5b921;--sun-soft:#fff5d6;
+  --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+  --brand:"Nunito",var(--font);
+  --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+  --bar:56px;--page:1128px;--rail:240px;--gap:48px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--bar) + 20px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--body);font:16px/1.75 var(--font);word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+a{color:var(--sea);text-underline-offset:3px;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--sea);outline-offset:2px;border-radius:6px}
+
+/* 위쪽 메뉴 1단: 이름과 묶음 */
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.93);-webkit-backdrop-filter:saturate(1.5) blur(10px);backdrop-filter:saturate(1.5) blur(10px);border-bottom:1px solid var(--line)}
+.bar{max-width:var(--page);margin:0 auto;padding:0 20px;height:var(--bar);display:flex;align-items:stretch;gap:28px}
+.brand{display:flex;align-items:center;gap:9px;flex:none;font:900 19px/1 var(--brand);letter-spacing:.01em;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand svg{display:block;flex:none}
+.groups{display:flex;gap:2px;min-width:0;overflow-x:auto;scrollbar-width:none}
+.groups::-webkit-scrollbar{display:none}
+.g{position:relative;display:flex;flex:none}
+.g>a{display:flex;align-items:center;gap:6px;padding:3px 14px 0;font-size:15px;font-weight:600;color:var(--mute);text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent}
+.g>a:hover{color:var(--ink)}
+.g>a:focus-visible{outline-offset:-4px}
+.g.on>a{color:var(--ink);font-weight:700;border-bottom-color:var(--sun)}
+.g>a i{font-style:normal;font-size:12px;font-weight:600;color:var(--mute);background:var(--soft);border-radius:999px;min-width:20px;padding:1px 6px;text-align:center;line-height:1.5}
+.drop{display:none;position:absolute;top:100%;left:0;min-width:210px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 18px 40px -18px rgba(20,38,43,.35)}
+.drop a{display:block;padding:8px 12px;border-radius:9px;font-size:14.5px;line-height:1.5;color:var(--body);text-decoration:none;white-space:nowrap}
+.drop a:hover{background:var(--bg);color:var(--ink)}
+.drop a.on{color:var(--sea);font-weight:700}
+@media (hover:hover) and (min-width:760px){.groups{overflow:visible}.g:hover .drop,.g:focus-within .drop{display:block}}
+
+/* 위쪽 메뉴 2단: 지금 묶음의 문서 */
+.sub{background:var(--bg);border-bottom:1px solid var(--line)}
+.sub .in{max-width:var(--page);margin:0 auto;padding:9px 20px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.sub .in::-webkit-scrollbar{display:none}
+.sub a{flex:none;padding:4px 13px;border-radius:999px;font-size:14px;font-weight:500;color:var(--mute);text-decoration:none;white-space:nowrap;border:1px solid transparent}
+.sub a:hover{color:var(--ink);background:var(--soft)}
+.sub a.on{color:var(--sea);font-weight:700;background:var(--paper);border-color:#bcd9dc}
+
+/* 본문 */
+.wrap{max-width:var(--page);margin:0 auto;padding:36px 20px 120px}
+.doc{position:relative;max-width:820px}
+.crumb{display:flex;gap:8px;align-items:center;font-size:13.5px;font-weight:600;color:var(--mute);margin:0 0 10px}
+.crumb a{color:var(--mute);text-decoration:none}.crumb a:hover{color:var(--sea)}
+.crumb span{color:#b3c2c5}
+h1,h2,h3,h4{color:var(--ink);text-wrap:balance}
+h1{font-size:33px;line-height:1.3;font-weight:800;letter-spacing:-.02em;margin:0 0 20px}
+h2{font-size:23px;line-height:1.4;font-weight:800;letter-spacing:-.015em;margin:60px 0 16px;padding-top:30px;border-top:1px solid var(--line)}
+h3{font-size:18px;line-height:1.5;font-weight:700;margin:38px 0 10px}
+h4{font-size:16px;font-weight:700;margin:24px 0 6px}
+h2+h3{margin-top:18px}
+p{margin:12px 0}
+strong{font-weight:700;color:var(--ink)}
+ul,ol{padding-left:22px;margin:12px 0}li{margin:5px 0}li::marker{color:#9db0b4}
+li>ul,li>ol{margin:4px 0}
+code{font:.86em var(--mono);color:#0a515a;background:var(--soft);border-radius:5px;padding:2px 6px}
+hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+blockquote{margin:18px 0;padding:10px 18px;background:var(--sun-soft);border-left:4px solid var(--sun);border-radius:0 12px 12px 0;color:var(--ink)}
+blockquote p{margin:4px 0}
+.ep{display:inline-block;font-size:.62em;font-weight:800;line-height:1;letter-spacing:.03em;font-variant-numeric:tabular-nums;color:var(--sea);background:var(--sea-soft);border-radius:6px;padding:.45em .6em;margin-right:.65em;vertical-align:.2em}
+.when{font-size:.62em;font-weight:600;letter-spacing:0;color:var(--mute);margin-left:.7em;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* 표 */
+.tw{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.6}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;font-weight:700;color:var(--mute);background:var(--bg);white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#f9fbfb}
+td code,.nw{white-space:nowrap}
+table.shots td:first-child{width:1%;white-space:nowrap;font-weight:700;color:var(--sea);font-variant-numeric:tabular-nums}
+table.shots td:last-child{width:9.5em;font-size:13.5px;color:var(--mute)}
+
+/* 복사 상자 */
+.copybox{position:relative;margin:10px 0 18px}
+.copybox pre{margin:0;font:14.5px/1.7 var(--font);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 92px 14px 16px;white-space:pre-wrap;word-break:break-word}
+.copy{position:absolute;top:9px;right:9px;font:700 13px/1.4 var(--font);color:var(--sea);background:var(--paper);border:1px solid #bcd9dc;border-radius:8px;padding:6px 14px;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.copy:hover,.copy.done{background:var(--sea);border-color:var(--sea);color:#fff}
+
+/* 이 페이지 목차: 좁은 화면에서는 제목 아래 접힌 상자, 넓은 화면에서는 오른쪽에 붙어 따라온다 */
+.toc{margin:0 0 30px}
+.toc summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none;font-size:14px;font-weight:700;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 16px}
+.toc summary::-webkit-details-marker{display:none}
+.toc summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:translateY(-2px) rotate(45deg)}
+.toc details[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.toc ol{list-style:none;margin:10px 0 0;padding:0;font-size:14px}
+.toc li{margin:0}
+.toc a{display:block;padding:5px 14px;line-height:1.45;color:var(--mute);text-decoration:none;border-left:2px solid var(--line)}
+.toc a:hover{color:var(--ink)}
+.toc a.on{color:var(--ink);font-weight:700;border-left-color:var(--sun)}
+.toc ol ol{display:none;margin:0;font-size:13px}
+.toc ol ol a{padding-left:26px}
+.toc li.open>ol{display:block}
+.toc li.open>a{color:var(--ink);font-weight:700}
+@media (min-width:1120px){
+  .doc{margin-right:calc(var(--rail) + var(--gap))}
+  .doc.wide{margin-right:0;max-width:none}
+  .toc{position:absolute;top:0;bottom:0;left:calc(100% + var(--gap));width:var(--rail);margin:0}
+  .toc details{position:sticky;top:calc(var(--bar) + 28px);max-height:calc(100vh - var(--bar) - 56px);overflow-y:auto;scrollbar-width:thin;padding-bottom:8px}
+  .toc summary{pointer-events:none;background:none;border:0;border-radius:0;padding:0 0 10px 16px;font-size:12.5px;color:var(--mute);letter-spacing:.04em}
+  .toc summary::after{display:none}
+  .toc ol{margin-top:0}
+}
+
+/* 콘티 그림 카드 */
+.sb{display:grid;grid-template-columns:repeat(auto-fill,minmax(146px,1fr));gap:20px 12px;margin:20px 0 26px}
+.shot{margin:0}
+.shot .fr{position:relative;border-radius:12px;overflow:hidden;line-height:0;box-shadow:0 0 0 1px rgba(20,38,43,.12),0 8px 18px -10px rgba(20,38,43,.4)}
+.shot svg{display:block;width:100%;height:auto}
+.shot .no{position:absolute;top:7px;left:7px;font-size:12px;font-weight:800;line-height:1;color:var(--ink);background:var(--sun);border-radius:999px;min-width:22px;padding:5px 6px;text-align:center}
+.shot .tag{position:absolute;top:7px;right:7px;font-size:11px;font-weight:600;line-height:1;color:#fff;background:rgba(20,38,43,.72);border-radius:6px;padding:4px 6px}
+.shot figcaption{padding:9px 2px 0;font-size:13px;line-height:1.55}
+.shot figcaption b{color:var(--ink);margin-right:6px;font-variant-numeric:tabular-nums}
+.shot figcaption em{font-style:normal;font-size:12px;font-weight:600;color:var(--sea)}
+.shot figcaption p{margin:3px 0 0;color:var(--body)}
+
+/* 첫 화면 */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.hero{display:block;width:100%;height:auto;aspect-ratio:4/1;object-fit:cover;border-radius:18px;background:#3d8a94}
+.lead{font-size:17px;line-height:1.7;color:var(--mute);margin:20px 0 0;max-width:42em}
+.hub section{margin-top:40px}
+.hub h2{display:flex;align-items:center;gap:14px;border:0;padding:0;margin:0 0 14px;font-size:14px;font-weight:700;letter-spacing:.02em;color:var(--mute)}
+.hub h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(252px,1fr));gap:12px}
+a.card{display:flex;flex-direction:column;gap:4px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;color:var(--ink);text-decoration:none;transition:border-color .15s,box-shadow .15s,transform .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--sea);box-shadow:0 14px 26px -18px rgba(13,111,123,.6);transform:translateY(-1px)}
+a.card b{font-size:16.5px;font-weight:700;line-height:1.45}
+a.card span{font-size:14px;line-height:1.6;color:var(--mute)}
+a.card.main{background:var(--sun-soft);border-color:#efd27a}
+a.card.main:hover,a.card.main:focus-visible{border-color:#d9a514;box-shadow:0 14px 26px -18px rgba(180,130,0,.7)}
+.src{margin-top:72px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+
+/* 잠금 화면(/drama/gate.css)을 이 사이트의 색으로 */
+#gate{background:var(--bg);color:var(--ink);font-family:var(--font)}
+#gate input{background:var(--paper);border-color:var(--line);color:var(--ink)}
+#gate button{background:var(--sea)}
+#gate input:focus-visible,#gate button:focus-visible{outline-color:var(--sea)}
+
+@media (max-width:720px){
+  .bar{padding:0 14px;gap:14px}.brand{font-size:17px}.g>a{padding:3px 10px 0;font-size:14.5px}.g>a i{display:none}
+  .sub .in{padding:8px 14px}.wrap{padding:26px 16px 90px}
+  h1{font-size:27px}h2{font-size:20.5px;margin-top:48px;padding-top:24px}h3{font-size:17px}
+  .hero{aspect-ratio:auto;height:150px;border-radius:14px}
+  th,td{padding:9px 11px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header class="top"><div class="bar"><a class="brand" href="/tofu/"><svg viewBox="0 0 20 25" width="17" height="21" aria-hidden="true"><rect x="6.4" y="1" width="7.2" height="6" rx="1.6" fill="none" stroke="#14262b" stroke-width="1.6"/><rect x="2" y="6" width="16" height="15.5" rx="3.2" fill="#f5b921" stroke="#14262b" stroke-width="1.5"/><path d="M7.2 9.5v8.5M12.8 9.5v8.5" stroke="#14262b" stroke-width="1.2" stroke-linecap="round" opacity=".4"/><circle cx="6" cy="23" r="1.5" fill="#14262b"/><circle cx="14" cy="23" r="1.5" fill="#14262b"/></svg>TOFU WORLD</a><nav class="groups" aria-label="문서 묶음"><div class="g on"><a href="/tofu/captions-12.html">업로드<i>3</i></a><div class="drop"><a href="/tofu/captions-12.html">12월 제목·캡션</a><a href="/tofu/captions-1.html" class=on aria-current=page>1월 제목·캡션</a><a href="/tofu/upload.html">업로드 가이드</a></div></div><div class="g"><a href="/tofu/conti.html">콘티<i>2</i></a><div class="drop"><a href="/tofu/conti.html">2026년 12월 콘티</a><a href="/tofu/conti-2027-01.html">2027년 1월 콘티</a></div></div><div class="g"><a href="/tofu/overview.html">기획·지침<i>6</i></a><div class="drop"><a href="/tofu/overview.html">채널 개요</a><a href="/tofu/guide.html">제작 지침</a><a href="/tofu/daily.html">일상컷 지침</a><a href="/tofu/plan.html">구성 기록·계획</a><a href="/tofu/longform.html">롱폼 계획</a><a href="/tofu/research.html">AI 동물 채널 조사</a></div></div><div class="g"><a href="/tofu/log-2026-12.html">제작 로그<i>1</i></a><div class="drop"><a href="/tofu/log-2026-12.html">2026년 12월 로그</a></div></div></nav></div></header>
+<nav class="sub" aria-label="업로드 문서"><div class="in"><a href="/tofu/captions-12.html">12월 제목·캡션</a><a href="/tofu/captions-1.html" class=on aria-current=page>1월 제목·캡션</a><a href="/tofu/upload.html">업로드 가이드</a></div></nav>
+<main class="wrap"><article class="doc"><p class="crumb"><a href="/tofu/">TOFU WORLD</a><span>›</span>업로드</p><h1 id="tofu-world-1월-제목캡션">TOFU WORLD · 1월 제목·캡션</h1><nav class="toc" aria-label="이 페이지 목차"><details><summary>이 페이지 목차</summary><ol><li><a href="#댓글-고리-두부로-답하기-진짜-두부">댓글 고리 · 두부로 답하기 · 진짜 두부</a></li><li><a href="#ep032-first-sunrise-seoul">EP032 · First Sunrise (Seoul)</a></li><li><a href="#ep033-new-years-bow-seoul">EP033 · New Year's Bow (Seoul)</a></li><li><a href="#ep034-travel-day-seoul-sapporo-sapporo">EP034 · Travel Day: Seoul → Sapporo (Sapporo)</a></li><li><a href="#ep035-headless-snowman-sapporo">EP035 · Headless Snowman (Sapporo)</a></li><li><a href="#ep036-hat-in-the-deep-snow-sapporo">EP036 · Hat in the Deep Snow (Sapporo)</a></li><li><a href="#ep037-ramen-shop-line-sapporo">EP037 · Ramen Shop Line (Sapporo)</a></li><li><a href="#ep038-tram-dash-sapporo">EP038 · Tram Dash (Sapporo)</a></li><li><a href="#ep039-ice-slide-sapporo">EP039 · Ice Slide (Sapporo)</a></li><li><a href="#ep040-snow-lantern-sapporo">EP040 · Snow Lantern (Sapporo)</a></li><li><a href="#ep041-sled-hill-sapporo">EP041 · Sled Hill (Sapporo)</a></li><li><a href="#ep042-roof-snow-sapporo">EP042 · Roof Snow (Sapporo)</a></li><li><a href="#ep043-snow-house-sapporo">EP043 · Snow House (Sapporo)</a></li><li><a href="#ep044-travel-day-sapporo-sydney-sydney">EP044 · Travel Day: Sapporo → Sydney (Sydney)</a></li><li><a href="#ep045-shell-and-the-waves-sydney">EP045 · Shell and the Waves (Sydney)</a></li><li><a href="#ep046-sandcastle-guard-sydney">EP046 · Sandcastle Guard (Sydney)</a></li><li><a href="#ep047-surfboard-sydney">EP047 · Surfboard (Sydney)</a></li><li><a href="#ep048-ferry-wind-sydney">EP048 · Ferry Wind (Sydney)</a></li><li><a href="#ep049-melting-ice-cream-sydney">EP049 · Melting Ice Cream (Sydney)</a></li><li><a href="#ep050-beach-towel-sydney">EP050 · Beach Towel (Sydney)</a></li><li><a href="#ep051-boomerang-sydney">EP051 · Boomerang (Sydney)</a></li><li><a href="#ep052-stuck-wagon-sydney">EP052 · Stuck Wagon (Sydney)</a></li><li><a href="#ep053-buried-treasure-sydney">EP053 · Buried Treasure (Sydney)</a></li><li><a href="#ep054-travel-day-sydney-bangkok-bangkok">EP054 · Travel Day: Sydney → Bangkok (Bangkok)</a></li><li><a href="#ep055-floating-market-mango-bangkok">EP055 · Floating Market Mango (Bangkok)</a></li><li><a href="#ep056-temple-bell-bangkok">EP056 · Temple Bell (Bangkok)</a></li><li><a href="#ep057-temple-stairs-bangkok">EP057 · Temple Stairs (Bangkok)</a></li><li><a href="#ep058-big-coconut-bangkok">EP058 · Big Coconut (Bangkok)</a></li><li><a href="#ep059-sudden-rain-bangkok">EP059 · Sudden Rain (Bangkok)</a></li><li><a href="#ep060-fan-breeze-bangkok">EP060 · Fan Breeze (Bangkok)</a></li><li><a href="#ep061-spiky-fruit-bangkok">EP061 · Spiky Fruit (Bangkok)</a></li><li><a href="#ep062-stuck-lantern-bangkok">EP062 · Stuck Lantern (Bangkok)</a></li><li><a href="#ep063-ring-toss-bangkok">EP063 · Ring Toss (Bangkok)</a></li><li><a href="#ep064-passport-panic-bangkok-rome">EP064 · Passport Panic (Bangkok → Rome)</a></li><li><a href="#ep065-scooter-basket-rome">EP065 · Scooter Basket (Rome)</a></li><li><a href="#ep066-the-red-sock-rome">EP066 · The Red Sock (Rome)</a></li><li><a href="#ep067-wishing-coin-rome">EP067 · Wishing Coin (Rome)</a></li><li><a href="#ep068-flying-dough-rome">EP068 · Flying Dough (Rome)</a></li><li><a href="#ep069-the-stone-face-rome">EP069 · The Stone Face (Rome)</a></li><li><a href="#ep070-the-painters-model-rome">EP070 · The Painter's Model (Rome)</a></li><li><a href="#ep071-street-fountain-rome">EP071 · Street Fountain (Rome)</a></li><li><a href="#ep072-runaway-balloon-rome">EP072 · Runaway Balloon (Rome)</a></li><li><a href="#ep073-one-long-noodle-rome">EP073 · One Long Noodle (Rome)</a></li><li><a href="#ep074-train-to-the-mountains-rome-swiss-alps">EP074 · Train to the Mountains (Rome → Swiss Alps)</a></li><li><a href="#ep075-cable-car-swiss-alps">EP075 · Cable Car (Swiss Alps)</a></li><li><a href="#ep076-firewood-swiss-alps">EP076 · Firewood (Swiss Alps)</a></li><li><a href="#ep077-mystery-footprints-swiss-alps">EP077 · Mystery Footprints (Swiss Alps)</a></li><li><a href="#ep078-the-big-brass-bell-swiss-alps">EP078 · The Big Brass Bell (Swiss Alps)</a></li><li><a href="#ep079-the-telescope-swiss-alps">EP079 · The Telescope (Swiss Alps)</a></li><li><a href="#ep080-the-giant-horn-swiss-alps">EP080 · The Giant Horn (Swiss Alps)</a></li><li><a href="#ep081-snow-pattern-swiss-alps">EP081 · Snow Pattern (Swiss Alps)</a></li><li><a href="#ep082-the-icicle-swiss-alps">EP082 · The Icicle (Swiss Alps)</a></li><li><a href="#ep083-snow-path-swiss-alps">EP083 · Snow Path (Swiss Alps)</a></li><li><a href="#ep084-bikes-everywhere-swiss-alps-amsterdam">EP084 · Bikes Everywhere (Swiss Alps → Amsterdam)</a></li><li><a href="#ep085-the-fallen-tulip-amsterdam">EP085 · The Fallen Tulip (Amsterdam)</a></li><li><a href="#ep086-captain-tofu-amsterdam">EP086 · Captain Tofu (Amsterdam)</a></li><li><a href="#ep087-the-rising-bridge-amsterdam">EP087 · The Rising Bridge (Amsterdam)</a></li><li><a href="#ep088-wooden-clogs-amsterdam">EP088 · Wooden Clogs (Amsterdam)</a></li><li><a href="#ep089-windmill-shadows-amsterdam">EP089 · Windmill Shadows (Amsterdam)</a></li><li><a href="#ep090-runaway-cheese-amsterdam">EP090 · Runaway Cheese (Amsterdam)</a></li><li><a href="#ep091-steep-stairs-amsterdam">EP091 · Steep Stairs (Amsterdam)</a></li><li><a href="#ep092-the-lost-pinwheel-amsterdam">EP092 · The Lost Pinwheel (Amsterdam)</a></li><li><a href="#ep093-the-empty-vase-amsterdam">EP093 · The Empty Vase (Amsterdam)</a></li></ol></details></nav><script>(function(){var d=document.querySelector('.toc details'),m=matchMedia('(min-width:1120px)');function s(){d.open=m.matches}s();m.addEventListener&&m.addEventListener('change',s)})();</script>
+<p>2027년 1월 회차(EP032~EP093)의 YouTube 제목, YouTube 설명, 고정 댓글, TikTok·Instagram 캡션, 두부 말투 답글 예시입니다. 채널에 올리는 문구는 모두 영어입니다. 규칙은 <a href="upload.html"><code>UPLOAD_README.md</code></a> 「업로드 원칙」·「댓글」, 콘티는 <a href="conti-2027-01.html"><code>conti/2027-01.md</code></a>입니다.</p>
+<ul>
+<li><strong>2026-12-09에 처음 썼습니다.</strong> 「시청자와 관계 맺기」 방식(두부의 1인칭 여행 일기 <code>Day N.</code>, 질문 하나, 고정 댓글, <code>Tofu is my real dog 🐶</code> 줄)입니다.</li>
+<li><strong>콘티가 바뀌면 다시 봅니다.</strong> 1월 콘티는 아직 12/8 기준이라, 12/9 지침(결과 얼굴, 풀 죽는 순간)을 반영하거나 도시마다 한 편을 시청자 제안으로 바꾸면 그 회차의 문구를 다시 씁니다. 시청자 제안 회차는 일기에 <code>@name told me to try ___, so I did!</code>를 넣습니다.</li>
+<li><strong>업로드 파일 명령의 <code>&lt;원본&gt;</code>·<code>&lt;대표곡&gt;</code></strong> 은 생성한 뒤 채웁니다. 파일 이름의 한글 제목은 콘티 제목에서 가져왔고, Newtake 노드를 만들 때 같은 이름을 씁니다.</li>
+<li><strong>날짜는 없습니다.</strong> 1월에 올리는 속도가 정해지지 않았기 때문입니다. 올리는 시각은 매일 한국 시각 오전 10시입니다.</li>
+</ul>
+<h2 id="댓글-고리-두부로-답하기-진짜-두부">댓글 고리 · 두부로 답하기 · 진짜 두부</h2>
+<p>규칙의 원본은 <a href="upload.html"><code>UPLOAD_README.md</code></a> 「업로드 원칙」·「댓글」이고, 올릴 때 보기 쉽게 여기에도 둡니다.</p>
+<ul>
+<li><strong>올리는 시각</strong> — 매일 한국 시각 <strong>오전 10시</strong>(UTC 01시, 미국 동부 전날 저녁 8시).</li>
+<li><strong>댓글 고리</strong> — 회차마다 이 순서로 합니다.<ol>
+<li>설명 끝에 답하기 쉬운 질문 하나(회차마다 적어 둠).</li>
+<li>올리자마자 그 회차의 <strong>Pinned comment</strong>를 계정으로 달고 고정합니다.</li>
+<li>첫 한 시간 안에 달린 댓글에 두부 말투로 답합니다(회차마다 「Reply ideas」, 아래 공통 예시). 답을 못 하면 하트만 눌러도 됩니다.</li>
+<li>장소·먹을 것·해 볼 것 제안은 월별 로그 「시청자 제안」에 <code>회차 · 댓글 쓴 사람 · 제안</code>으로 적습니다.</li>
+<li>다음 달 콘티에서 도시마다 한 편 이상을 그 제안으로 만들고, 그 회차 일기에 <code>@name told me to try ___, so I did!</code>를 넣고, 그 댓글에 영상으로 답합니다(TikTok 「Reply with video」, YouTube 「댓글로 Shorts 만들기」 — 크레딧 0).</li>
+</ol>
+</li>
+<li><strong>두부로 답하기</strong> — 1인칭, 짧게, 예의 바르고 성실한 두부의 말투. 조르지 않습니다. 진짜 강아지냐는 질문에는 진짜 두부와 AI를 둘 다 솔직하게 말합니다.</li>
+<li><strong>진짜 두부</strong> — 진짜 두부 사진은 Instagram 스토리에 올립니다(제작자). 캡션 마지막 줄 <code>Tofu is my real dog 🐶 …</code>이 스토리로 안내합니다.</li>
+</ul>
+<h3 id="공통-답글-예시-두부-말투">공통 답글 예시 (두부 말투)</h3>
+<div class="copybox"><pre>Thank you!! I'll keep trying, I promise 🐾
+Hehe, I'm small but I'm brave 😤🐾
+Ooh, good idea! Adding it to my list 📝
+Can't tell you yet… but maybe pack a scarf 🧣
+Yes, I'm a real dog! 🐶 My trips are made with AI, but my naps are 100% real. Come say hi in our Stories!
+A little homesick sometimes… but I'm bringing souvenirs home 🏠🎁
+Hello, friend from far away! 🌍🐾
+See you tomorrow, same time? ☀️
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep032-first-sunrise-seoul"><span class="ep">EP032</span>First Sunrise (Seoul)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 32 --place Seoul --out "영상/EP032 · 새해 첫 해를 기다리는 두부.mp4"</code></p>
+<h3 id="title">Title</h3>
+<div class="copybox"><pre>I'm not cold. I'm just waiting. 🥶🌅 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Can Tofu stay until the sun comes up? 🥺 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 32. Seoul. 🌅
+
+Happy New Year! I'm home in Seoul, and I wanted to see the very first sunrise of the year. So I climbed the hill before dawn with my blanket.
+
+It was dark. It was windy. It was SO cold. Then the wind took my blanket too. 🥶
+My souvenirs from last year are safe at home. Today I just had to be brave.
+
+Did I last until the sun came up? Watch till the end.
+
+First sunrise of the year: did you see it, or sleep in? ☀️😴
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #Seoul #NewYear #CuteDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment">Pinned comment</h3>
+<div class="copybox"><pre>Day 32 ✅ First sunrise of the year: did you see it, or sleep in? ☀️😴
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 32 in Seoul. First sunrise of the year… but the wind took my blanket 🥶🌅 Did you see the sunrise, or sleep in?
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #Seoul #NewYear #DogTravel #Pomeranian
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>Happy New Year to you too!! 🌅🐾
+I really missed my blanket. Next time I'm bringing two 🧣
+Sleeping in is okay too. I won't tell anyone 🤫
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep033-new-years-bow-seoul"><span class="ep">EP033</span>New Year's Bow (Seoul)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 33 --place Seoul --out "영상/EP033 · 한복 입고 세배하는 두부.mp4"</code></p>
+<h3 id="title_1">Title</h3>
+<div class="copybox"><pre>I tried my first New Year's bow, then… 😳 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문_1">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Can Tofu do a proper New Year's bow? 🥺 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description_1">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 33. Seoul. 🙇
+
+On New Year's Day in Korea, you put on a hanbok and give your family a big, polite bow. I practiced all morning. I really wanted to get it right.
+
+First try: I rolled right over. Second try: only my bottom stayed up. 🐾
+
+One souvenir from every city. That's the plan. I wonder what Seoul has for me… 🎁
+
+Did I get my bow right? Watch till the end.
+
+New Year greeting: bow, hug, or high-five? 🙇🤗✋
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #Seoul #Hanbok #NewYear
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment_1">Pinned comment</h3>
+<div class="copybox"><pre>Day 33 ✅ New Year greeting: bow, hug, or high-five? 🙇🤗✋
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption_1">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 33 in Seoul. My first New Year's bow in a hanbok… it did not start well 😳🙇 Bow, hug, or high-five?
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #Seoul #Hanbok #NewYear #Pomeranian
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시_1">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>Happy New Year! I'm still practicing my bow 🙇🐾
+My hanbok is a little big. I will grow into it 😤
+Thank you for cheering! I tried my very best 🥹
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep034-travel-day-seoul-sapporo-sapporo"><span class="ep">EP034</span>Travel Day: Seoul → Sapporo (Sapporo)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 34 --place Sapporo --out "영상/EP034 · 이동편 (서울→삿포로).mp4"</code></p>
+<h3 id="title_2">Title</h3>
+<div class="copybox"><pre>My suitcase will NOT close 😤🧳 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문_2">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Can Tofu pack his own suitcase? 🥺 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description_2">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 34. Sapporo. ✈️
+
+Travel day! I'm leaving Seoul again, and this time I packed all by myself. My toys. More toys. And my very favorite toy.
+
+The suitcase did not want to close. 😤
+I'm wearing my souvenir from Seoul, the fluffy wool hat from New Year. It's a little big. It keeps sliding over my eyes.
+
+One souvenir from every city. That's the plan.
+
+Did the suitcase close? What did I see out the plane window? Watch till the end.
+
+What's the one thing you always pack? 🧳
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #Sapporo #DogTravel #Pomeranian
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment_2">Pinned comment</h3>
+<div class="copybox"><pre>Day 34 ✅ What's the one thing you always pack? 🧳
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption_2">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 34 in Sapporo. Well… almost. First I had to close my suitcase 😤🧳 What's the one thing you always pack?
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #Sapporo #DogTravel #Japan #Pomeranian
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시_2">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>Taking out ONE toy was the hardest part of the whole trip 🥺
+The hat is from New Year in Seoul! It's my favorite now 🧶
+Noted! Adding it to my packing list 📝
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep035-headless-snowman-sapporo"><span class="ep">EP035</span>Headless Snowman (Sapporo)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 35 --place Sapporo --out "영상/EP035 · 머리 없는 눈사람을 완성하는 두부.mp4"</code></p>
+<h3 id="title_3">Title</h3>
+<div class="copybox"><pre>Who leaves a snowman with no head? 😳⛄ #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문_3">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Can Tofu give the snowman a head? 🥺 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description_3">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 35. Sapporo. ⛄
+
+Someone in the park started a snowman and never finished the head. He looked a little lonely, so I decided to finish him.
+
+I rolled a tiny snowball with my nose. It got bigger. And bigger. Then it got bigger than me. 😳
+
+Can a small dog finish a big snowman? Watch till the end.
+
+Hat or scarf for my snowman? 🎩🧣
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #Sapporo #Snow #CuteDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment_3">Pinned comment</h3>
+<div class="copybox"><pre>Day 35 ✅ Hat or scarf for my snowman? 🎩🧣
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption_3">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 35 in Sapporo. This snowman had no head, so I'm making one… and it's getting very big 😳⛄ Hat or scarf for him?
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #Sapporo #Snow #DogTravel #Pomeranian
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시_3">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>He looked lonely without a head 🥺⛄
+My nose was SO cold after this ❄️👃
+Scarf! Good idea. Writing it down 📝
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep036-hat-in-the-deep-snow-sapporo"><span class="ep">EP036</span>Hat in the Deep Snow (Sapporo)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 36 --place Sapporo --out "영상/EP036 · 깊은 눈밭을 건너는 두부.mp4"</code></p>
+<h3 id="title_4">Title</h3>
+<div class="copybox"><pre>That's my hat. I'm going in. 😤❄️ #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문_4">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Can Tofu get his hat back? 🥺 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description_4">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 36. Sapporo. ❄️
+
+The wind stole my wool hat, my souvenir from Seoul, and dropped it right in the middle of a huge snow field. I had to get it back.
+
+So I jumped in. And the snow… swallowed me. Only my ears were showing. 🐾
+
+The snow is deeper than I am tall. Did I find a way across? Watch till the end.
+
+Have you ever lost a hat to the wind? 🌬️
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #Sapporo #Snow #Pomeranian
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment_4">Pinned comment</h3>
+<div class="copybox"><pre>Day 36 ✅ Have you ever lost a hat to the wind? 🌬️
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption_4">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 36 in Sapporo. The wind took my hat, and the snow is deeper than me 😤❄️ Have you ever lost a hat to the wind?
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #Sapporo #Snow #DogTravel #CuteDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시_4">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>That hat came all the way from Seoul. I could NOT leave it 🥺
+The snow was taller than me. Not fair ❄️😤
+Thank you for cheering me on! 🐾
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep037-ramen-shop-line-sapporo"><span class="ep">EP037</span>Ramen Shop Line (Sapporo)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 37 --place Sapporo --out "영상/EP037 · 라멘집 줄에 선 두부.mp4"</code></p>
+<h3 id="title_5">Title</h3>
+<div class="copybox"><pre>I waited in the snow, then the door shut 🥺 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문_5">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Will Tofu ever get inside? 🥺 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description_5">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 37. Sapporo. 🍜
+
+On a snowy night I found a little shop with warm steam puffing out the door. Everyone was in line, so I got in line too. At the very end. Like a good boy.
+
+It was so cold I almost turned into a snow pile. ❄️ Then the door closed right in front of my nose.
+
+Did I make it inside? Watch till the end. (Only dog-safe things for me, of course.)
+
+Snowy night: warm soup or warm blanket? 🍜🧣
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #Sapporo #Japan #CuteDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment_5">Pinned comment</h3>
+<div class="copybox"><pre>Day 37 ✅ Snowy night: warm soup or warm blanket? 🍜🧣
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption_5">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 37 in Sapporo. I waited in the snow like a good boy… then the door shut 🥺🍜 Warm soup or warm blanket?
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #Sapporo #Japan #DogTravel #Pomeranian
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시_5">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>Waiting is hard when you're cold. But I never skip the line 🐾
+Don't worry, only dog-safe food for me 🐶
+Blanket team! I understand you completely 🧣
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep038-tram-dash-sapporo"><span class="ep">EP038</span>Tram Dash (Sapporo)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 38 --place Sapporo --out "영상/EP038 · 노면전차를 놓칠 뻔한 두부.mp4"</code></p>
+<h3 id="title_6">Title</h3>
+<div class="copybox"><pre>Run, little legs, RUN 😭🚋 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문_6">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Can Tofu catch the tram? 🥺 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description_6">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 38. Sapporo. 🚋
+
+Ding-ding! The tram was coming, and I was on the wrong side of the street. So I ran as fast as my little legs could go.
+
+Snowy roads are slippery. My four legs went four different ways. Then my hat flew off. 😳
+
+Hat or tram? I had to choose fast. Did I make it? Watch till the end.
+
+Would you go back for the hat, or run for the tram? 🧢🚋
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #Sapporo #Japan #Pomeranian
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment_6">Pinned comment</h3>
+<div class="copybox"><pre>Day 38 ✅ Go back for the hat, or run for the tram? 🧢🚋
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption_6">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 38 in Sapporo. The tram is coming, my hat is flying, and my legs are very short 😭🚋 Hat or tram?
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #Sapporo #Japan #DogTravel #CuteDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시_6">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>I could never leave my Seoul hat behind 🥺
+My legs are short but VERY fast 💨🐾
+Ding-ding is my favorite sound in Sapporo 🚋
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep039-ice-slide-sapporo"><span class="ep">EP039</span>Ice Slide (Sapporo)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 39 --place Sapporo --out "영상/EP039 · 얼음 미끄럼틀 앞의 두부.mp4"</code></p>
+<h3 id="title_7">Title</h3>
+<div class="copybox"><pre>Would you go down this? 😳🧊 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문_7">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Will Tofu be brave enough to slide? 🥺 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description_7">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 39. Sapporo. 🧊
+
+There was a giant ice slide in the snow park, and I climbed all the way to the top. Then I looked down. It was very, very far down.
+
+I put one paw on the ice. I took it right back. My ears went flat. 🥺
+
+I'm small, but I didn't climb all those steps for nothing. Did I go? Watch till the end.
+
+Slides: love them or hate them? 🛝
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #Sapporo #Snow #CuteDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment_7">Pinned comment</h3>
+<div class="copybox"><pre>Day 39 ✅ Slides: love them or hate them? 🧊🛝
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption_7">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 39 in Sapporo. I climbed the ice slide… then I looked down 😳🧊 Slides: love them or hate them?
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #Sapporo #Snow #DogTravel #Pomeranian
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시_7">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>My legs were shaking. A LOT 🥺
+Being scared is okay. I just go one paw at a time 🐾
+Once more? Okay, once more! 🧊
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep040-snow-lantern-sapporo"><span class="ep">EP040</span>Snow Lantern (Sapporo)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 40 --place Sapporo --out "영상/EP040 · 눈 등불을 지키는 두부.mp4"</code></p>
+<h3 id="title_8">Title</h3>
+<div class="copybox"><pre>Please don't go out, little light 🥺🕯️ #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문_8">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Can Tofu keep the little flame alive? 🥺 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description_8">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 40. Sapporo. 🕯️
+
+Tonight I found a tiny lantern made of snow, with a little flame inside. It was so pretty that I just sat and watched it dance.
+
+Then the wind came. The flame lay down flat. I didn't think, I just curled up in front of it like a little wall. 🐾
+
+Did the light stay on? Watch till the end.
+
+Candles, stars, or snow lanterns: which light do you love most? ✨
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #Sapporo #SnowLantern #CuteDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment_8">Pinned comment</h3>
+<div class="copybox"><pre>Day 40 ✅ Candles, stars, or snow lanterns? ✨
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption_8">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 40 in Sapporo. A tiny flame in a snow lantern… and here comes the wind 🥺🕯️ Candles, stars, or snow lanterns?
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #Sapporo #SnowLantern #DogTravel #Pomeranian
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시_8">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>I was a little cold. It was worth it 🐾
+Small lights need small guards 🕯️😤
+I peeked with one eye the whole time 👀
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep041-sled-hill-sapporo"><span class="ep">EP041</span>Sled Hill (Sapporo)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 41 --place Sapporo --out "영상/EP041 · 썰매를 끌고 언덕을 오르는 두부.mp4"</code></p>
+<h3 id="title_9">Title</h3>
+<div class="copybox"><pre>I pulled my sled halfway up, then… 😭🛷 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문_9">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Can Tofu pull his sled to the top? 🥺 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description_9">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 41. Sapporo. 🛷
+
+A big snowy hill and a little red sled. Everybody knows the fun part is going down. But first, you have to go UP.
+
+I held the rope in my mouth and climbed. Halfway up, the sled had other plans. 😭
+
+Did I reach the top? Watch till the end.
+
+Sled, snowball fight, or snow angel? ❄️
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #Sapporo #Sledding #Pomeranian
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment_9">Pinned comment</h3>
+<div class="copybox"><pre>Day 41 ✅ Sled, snowball fight, or snow angel? ❄️🛷
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption_9">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 41 in Sapporo. The fun part is going down. First I have to get UP 😭🛷 Sled, snowball fight, or snow angel?
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #Sapporo #Sledding #DogTravel #CuteDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시_9">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>That sled was heavier than me. Probably 😤
+My tongue was out the whole way up 👅
+Snow angel next? Noted! 📝
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep042-roof-snow-sapporo"><span class="ep">EP042</span>Roof Snow (Sapporo)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 42 --place Sapporo --out "영상/EP042 · 처마 밑의 두부.mp4"</code></p>
+<h3 id="title_10">Title</h3>
+<div class="copybox"><pre>Me vs. the roof snow 😳❄️ #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문_10">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Can Tofu dodge the falling snow? 😳 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description_10">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 42. Sapporo. 🏠
+
+There was a big lump of snow on the edge of a roof, and it was leaning. Right above me. I kept my eyes on it the whole time.
+
+I'm small, but I'm smart. I stepped to the side. 😎
+
+Was that enough? Watch till the end.
+
+Who wins: Tofu or the snow? ❄️🐶
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #Sapporo #Snow #FunnyDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment_10">Pinned comment</h3>
+<div class="copybox"><pre>Day 42 ✅ Who wins: Tofu or the snow? ❄️🐶
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption_10">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 42 in Sapporo. A big lump of snow, a small dog, and one very careful plan 😳❄️ Who wins: me or the snow?
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #Sapporo #Snow #FunnyDog #Pomeranian
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시_10">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>I still think I won 😤❄️
+Next time I'm looking up. And UP 👀
+Thank you for laughing with me! 😆🐾
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep043-snow-house-sapporo"><span class="ep">EP043</span>Snow House (Sapporo)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 43 --place Sapporo --out "영상/EP043 · 눈집에 들어가고 싶은 두부.mp4"</code></p>
+<h3 id="title_11">Title</h3>
+<div class="copybox"><pre>What's glowing inside that snow house? 😳 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문_11">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Can Tofu get into the snow house? 🥺 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description_11">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 43. Sapporo. 🏠
+
+My last night in Sapporo. I found a little house made of snow, with warm light glowing from its tiny door. I really, really wanted to see inside.
+
+I put my head in. The doorway fell on me. I dug it out. It fell again. ❄️😤
+
+One souvenir from every city. That's the plan. And I had a feeling something in there was waiting for me…
+
+Did I get in? Watch till the end.
+
+Which city should I visit after Sapporo? 🌍
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #Sapporo #Japan #CuteDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment_11">Pinned comment</h3>
+<div class="copybox"><pre>Day 43 ✅ Which city should I visit after Sapporo? 🌍✈️
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption_11">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 43 in Sapporo. A tiny snow house with a warm light inside… and the door keeps falling down 😤❄️ Where should I go after Sapporo?
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #Sapporo #Japan #DogTravel #Pomeranian
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시_11">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>Thank you, Sapporo! I'll miss the snow ❄️🥺
+Digging is my secret talent 🐾
+Ooh, that city is on my list now 📝
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep044-travel-day-sapporo-sydney-sydney"><span class="ep">EP044</span>Travel Day: Sapporo → Sydney (Sydney)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 44 --place Sydney --out "영상/EP044 · 이동편 (삿포로→시드니).mp4"</code></p>
+<h3 id="title_12">Title</h3>
+<div class="copybox"><pre>Pretty sure I packed the right hat 🤔👒 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문_12">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Can Tofu handle a brand-new place? 🥺 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description_12">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 44. Sydney. ✈️
+
+Travel day again! I left snowy Sapporo all cozy in my wool hat and scarf. My Sapporo souvenir came too, a straw hat, riding on top of my suitcase. 👒
+
+One souvenir from every city. That's the plan.
+
+I curled up on the plane under a tiny blanket. When I opened my eyes… everything was very, very bright. 😳
+
+What was waiting outside? Watch till the end.
+
+Snow or beach: which one are you? ❄️🏖️
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #Sydney #DogTravel #Pomeranian
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment_12">Pinned comment</h3>
+<div class="copybox"><pre>Day 44 ✅ Snow or beach: which one are you? ❄️🏖️
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption_12">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 44 in Sydney. I left Sapporo in a wool hat and scarf… that may have been a mistake 😳 Snow or beach?
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #Sydney #DogTravel #Australia #Pomeranian
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시_12">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>Winter to summer in one flight! My tongue came out right away 👅☀️
+The straw hat is my Sapporo souvenir 👒
+Beach team! Noted 🏖️
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep045-shell-and-the-waves-sydney"><span class="ep">EP045</span>Shell and the Waves (Sydney)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 45 --place Sydney --out "영상/EP045 · 파도와 술래잡기하는 두부.mp4"</code></p>
+<h3 id="title_13">Title</h3>
+<div class="copybox"><pre>I went for the shell, then the wave came 😳🌊 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문_13">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Can Tofu grab the shell before the wave? 🥺 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description_13">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 45. Sydney. 🐚
+
+There was a shiny shell on the wet sand, and I wanted it so much. I tiptoed over to get it. The ocean had the same idea. 🌊
+
+I ran away. The wave erased my footprints. Then it pulled my shell a little farther out. 🥺
+
+I'm small, and the ocean is very big. Did I get the shell? Watch till the end.
+
+Shells or rocks: what do you collect at the beach? 🐚🪨
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #Sydney #Beach #CuteDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment_13">Pinned comment</h3>
+<div class="copybox"><pre>Day 45 ✅ Shells or rocks: what do you collect at the beach? 🐚🪨
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption_13">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 45 in Sydney. Me and the ocean both want this shell 😳🐚 Shells or rocks: what do you collect?
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #Sydney #Beach #DogTravel #Pomeranian
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시_13">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>The ocean is very fast for something so big 🌊😤
+Thank you for cheering! I ran my fastest 💨🐾
+Rocks! I never thought of rocks. Noted 📝
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep046-sandcastle-guard-sydney"><span class="ep">EP046</span>Sandcastle Guard (Sydney)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 46 --place Sydney --out "영상/EP046 · 모래성을 지켜 주는 두부.mp4"</code></p>
+<h3 id="title_14">Title</h3>
+<div class="copybox"><pre>Not this castle, ocean 😤🏰 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문_14">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Can Tofu save the little sandcastle? 🥺 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description_14">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 46. Sydney. 🏰
+
+A kid built a beautiful sandcastle and left their little shovel in it. Then the waves started creeping closer. The kid wasn't there, so I stood guard.
+
+I dug a wall with my front paws. Sand went everywhere. Mostly on my face. 😤
+
+Then a big wave came. Was my wall strong enough? Watch till the end.
+
+Have you ever built a sandcastle? 🏰
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #Sydney #Beach #GoodBoy
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment_14">Pinned comment</h3>
+<div class="copybox"><pre>Day 46 ✅ Have you ever built a sandcastle? 🏰
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption_14">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 46 in Sydney. A kid's sandcastle, a big wave, and one small guard dog 😤🏰 Have you ever built one?
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #Sydney #Beach #GoodBoy #Pomeranian
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시_14">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>It wasn't my castle, but it was a really good castle 🥹
+Sand in my nose. Worth it 🐾
+Next time let's build one together 🏰
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep047-surfboard-sydney"><span class="ep">EP047</span>Surfboard (Sydney)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 47 --place Sydney --out "영상/EP047 · 서핑보드에 올라탄 두부.mp4"</code></p>
+<h3 id="title_15">Title</h3>
+<div class="copybox"><pre>Ever tried standing on a surfboard? 😳🏄 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문_15">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Can Tofu stand up on the surfboard? 🥺 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description_15">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 47. Sydney. 🏄
+
+Sydney mornings are for surfing, so I found a little surfboard by the water. I wanted to stand on it, just like the real surfers do.
+
+I jumped on. The board tipped. I rolled off into the sand. 🐾
+So I tried again, belly first this time.
+
+Did I ever stand up? Watch till the end.
+
+What should I try next in Sydney? 🌊
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #Sydney #Surfing #Pomeranian
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment_15">Pinned comment</h3>
+<div class="copybox"><pre>Day 47 ✅ What should I try next in Sydney? 🌊🏄
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption_15">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 47 in Sydney. I want to stand on a surfboard. The surfboard has other ideas 😳🏄 What should I try next?
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #Sydney #Surfing #DogTravel #CuteDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시_15">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>Balance is hard with short legs. But I have lots of tries 😤
+There was sand EVERYWHERE after this 🏖️
+Ooh, adding that to my list 📝
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep048-ferry-wind-sydney"><span class="ep">EP048</span>Ferry Wind (Sydney)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 48 --place Sydney --out "영상/EP048 · 페리 뱃머리의 두부.mp4"</code></p>
+<h3 id="title_16">Title</h3>
+<div class="copybox"><pre>Hold on, hat. Hold on. 😬👒 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문_16">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Can Tofu keep his hat on? 🥺 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description_16">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 48. Sydney. ⛴️
+
+Today I rode a ferry across the harbor. I wanted to stand at the very front, where the wind is strongest and the view is best.
+
+The boat went faster. My fur went backward. My sunglasses went sideways. 😎💨
+Then my straw hat, my Sapporo souvenir, started to lift off my head.
+
+Could I keep it? Watch till the end.
+
+Front of the boat, or a cozy seat inside? ⛴️
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #Sydney #Ferry #CuteDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment_16">Pinned comment</h3>
+<div class="copybox"><pre>Day 48 ✅ Front of the boat, or a cozy seat inside? ⛴️
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption_16">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 48 in Sydney. Front of the ferry, full wind, and one straw hat that wants to fly 😬👒 Front of the boat or a cozy seat?
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #Sydney #Ferry #DogTravel #Pomeranian
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시_16">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>My cheeks were flapping like a flag 💨😆
+That hat came all the way from Sapporo. It stays with me 👒
+Front of the boat forever 🐾
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep049-melting-ice-cream-sydney"><span class="ep">EP049</span>Melting Ice Cream (Sydney)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 49 --place Sydney --out "영상/EP049 · 아이스크림이 녹기 전에.mp4"</code></p>
+<h3 id="title_17">Title</h3>
+<div class="copybox"><pre>I smelled it first, then it started melting 😭🍦 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문_17">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Will Tofu get a taste before it melts? 🥺 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description_17">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 49. Sydney. 🍦
+
+I got a little cup of ice cream made just for dogs. (Dog-safe, of course. No human ice cream for me.) I wanted to enjoy it slowly, so first I smelled it. From every side.
+
+That took a while. The sun was very hot. It started to melt. 😭
+
+I tried to save it. Did I get a taste? Watch till the end.
+
+Ice cream: fast eater or slow eater? 🍦
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #Sydney #DogIceCream #FunnyDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment_17">Pinned comment</h3>
+<div class="copybox"><pre>Day 49 ✅ Ice cream: fast eater or slow eater? 🍦
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption_17">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 49 in Sydney. I was smelling my dog ice cream very politely… then the sun got involved 😭🍦 Fast or slow eater?
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #Sydney #DogIceCream #FunnyDog #Pomeranian
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시_17">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>Dog-safe ice cream only! I promise 🐶🍦
+Lesson learned: smell faster 😤
+Slow team, high five 🐾
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep050-beach-towel-sydney"><span class="ep">EP050</span>Beach Towel (Sydney)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 50 --place Sydney --out "영상/EP050 · 비치타월 자리를 잡는 두부.mp4"</code></p>
+<h3 id="title_18">Title</h3>
+<div class="copybox"><pre>Why won't this towel stay down 😤🏖️ #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문_18">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Can Tofu set up his beach towel? 🥺 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description_18">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 50. Sydney. 🏖️
+
+Day 50! To celebrate, I wanted a perfect beach day: my own striped towel, my sunglasses, and a lazy spot in the sun.
+
+But the wind kept flipping my towel. Once it flipped right on top of me. 😤
+
+I'm small, but I don't give up on towels. Did I get my spot? Watch till the end.
+
+Beach day: swim first or rest first? 🌊😎
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #Sydney #Beach #Pomeranian
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment_18">Pinned comment</h3>
+<div class="copybox"><pre>Day 50 ✅ Beach day: swim first or rest first? 🌊😎
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption_18">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 50 in Sydney. All I want is to lie on my towel. The wind says no 😤🏖️ Swim first or rest first?
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #Sydney #Beach #DogTravel #CuteDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시_18">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>Day 50! Thank you for coming along every day 🥹🐾
+That towel had a mind of its own 😤
+Rest first. Always rest first 😎
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep051-boomerang-sydney"><span class="ep">EP051</span>Boomerang (Sydney)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 51 --place Sydney --out "영상/EP051 · 돌아오는 부메랑을 잡는 두부.mp4"</code></p>
+<h3 id="title_19">Title</h3>
+<div class="copybox"><pre>Have you ever caught a boomerang? 😳🪃 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문_19">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Can Tofu catch the boomerang? 🥺 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description_19">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 51. Sydney. 🪃
+
+Someone threw a soft toy boomerang across the sunset sky, and I chased it like any good dog would.
+
+But a boomerang doesn't go away. It comes BACK. Right over my head. I ducked so fast. 😳
+
+So I tried something new: no chasing, just waiting. Did I catch it? Watch till the end.
+
+Ball, frisbee, or boomerang? 🎾🥏🪃
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #Sydney #Boomerang #CuteDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment_19">Pinned comment</h3>
+<div class="copybox"><pre>Day 51 ✅ Ball, frisbee, or boomerang? 🎾🥏🪃
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption_19">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 51 in Sydney. I chased the boomerang… then it came back for me 😳🪃 Ball, frisbee, or boomerang?
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #Sydney #Boomerang #DogTravel #Pomeranian
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시_19">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>Don't worry, it was a soft toy one 🪃🐾
+Waiting is harder than running 😤
+Frisbee next? Writing it down 📝
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep052-stuck-wagon-sydney"><span class="ep">EP052</span>Stuck Wagon (Sydney)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 52 --place Sydney --out "영상/EP052 · 모래에 박힌 수레를 밀어 주는 두부.mp4"</code></p>
+<h3 id="title_20">Title</h3>
+<div class="copybox"><pre>I'm small, but I can push this 😤 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문_20">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Can Tofu get the wagon unstuck? 🥺 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description_20">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 52. Sydney. 🐾
+
+A kid's little toy wagon got stuck in the sand, and the wheels wouldn't move at all. I'm not very strong, but I wanted to help.
+
+I pushed with my head as hard as I could. My back legs just dug holes. The wagon didn't move. Not even a little. 😤
+
+Then I had an idea. Did it work? Watch till the end.
+
+Strong push or smart idea: what would you try? 💪💡
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #Sydney #GoodBoy #CuteDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment_20">Pinned comment</h3>
+<div class="copybox"><pre>Day 52 ✅ Strong push or smart idea: what would you try? 💪💡
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption_20">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 52 in Sydney. A kid's wagon is stuck in the sand, and I'm pushing with everything I've got 😤 Strong push or smart idea?
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #Sydney #GoodBoy #DogTravel #Pomeranian
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시_20">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>Thank you! Small paws can help too 🐾
+Sand is very heavy. I learned that today 😅
+Smart idea team! 💡
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep053-buried-treasure-sydney"><span class="ep">EP053</span>Buried Treasure (Sydney)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 53 --place Sydney --out "영상/EP053 · 모래 속 보물을 찾는 두부.mp4"</code></p>
+<h3 id="title_21">Title</h3>
+<div class="copybox"><pre>I found something in the sand, then… 😳 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문_21">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Can Tofu dig up the buried treasure? 🥺 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description_21">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 53. Sydney. 🏖️
+
+My last day in Sydney. At sunset I saw a little colorful corner poking out of the sand. Something was buried there, and I HAD to know what.
+
+I dug and dug. Sand in my nose, sand on my ears. The first thing I found was… not it. 😆
+
+One souvenir from every city. That's the plan. Was this one Sydney's? Watch till the end.
+
+Which city should I visit after Sydney? 🌏
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #Sydney #Beach #Pomeranian
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment_21">Pinned comment</h3>
+<div class="copybox"><pre>Day 53 ✅ Which city should I visit after Sydney? 🌏✈️
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption_21">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 53 in Sydney. Something colorful is buried in the sand and I need to know what 😳🏖️ Where should I go after Sydney?
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #Sydney #Beach #DogTravel #CuteDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시_21">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>Goodbye, Sydney! Thank you for all the sunshine ☀️🥺
+Digging is still my secret talent 🐾
+Ooh, good one. It's on my list 📝
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep054-travel-day-sydney-bangkok-bangkok"><span class="ep">EP054</span>Travel Day: Sydney → Bangkok (Bangkok)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 54 --place Bangkok --out "영상/EP054 · 이동편 (시드니→방콕).mp4"</code></p>
+<h3 id="title_22">Title</h3>
+<div class="copybox"><pre>The belt took my suitcase again 😭🧳 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문_22">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Can Tofu make it out of the airport? 🥺 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description_22">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 54. Bangkok. ✈️
+
+Travel day! I flew in from Sydney with my Sydney souvenir in my mouth: the little three-wheeled toy car I dug out of the sand. 🛺
+
+One souvenir from every city. That's the plan.
+
+But first I had to get my suitcase off the moving belt. It kept going around. And around. With me hanging on. 😭
+
+Then a little car that looked JUST like my toy pulled up. What happened next? Watch till the end.
+
+Tuk-tuk, bus, or boat: how should I get around Bangkok? 🛺🚌⛵
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #Bangkok #Thailand #DogTravel
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment_22">Pinned comment</h3>
+<div class="copybox"><pre>Day 54 ✅ Tuk-tuk, bus, or boat: how should I get around Bangkok? 🛺🚌⛵
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption_22">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 54 in Bangkok. My suitcase is going around the belt and I'm going with it 😭🧳 Tuk-tuk, bus, or boat?
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #Bangkok #Thailand #DogTravel #Pomeranian
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시_22">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>That toy car is my Sydney souvenir! 🛺
+The night air was SO warm. My sunglasses fogged right up 😎💦
+Boat! Writing it down 📝
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep055-floating-market-mango-bangkok"><span class="ep">EP055</span>Floating Market Mango (Bangkok)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 55 --place Bangkok --out "영상/EP055 · 수상시장에서 망고를 받아 낸 두부.mp4"</code></p>
+<h3 id="title_23">Title</h3>
+<div class="copybox"><pre>Who's going to catch that mango? 😳🥭 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문_23">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Can Tofu catch the falling mango? 🥺 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description_23">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 55. Bangkok. 🥭
+
+This morning I rode a tiny wooden boat through the floating market. Boats full of fruit everywhere! Mine was very wobbly, so I held on with all four paws.
+
+Then I saw it: a mango at the top of the next boat's pile, wobbling too. It was about to fall into the water. 😳
+
+It wasn't my mango, but I didn't want it to fall. Did I catch it? Watch till the end. (I don't eat mangoes. I just help, of course.)
+
+What should I try next in Bangkok? 🛶
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #Bangkok #FloatingMarket #CuteDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment_23">Pinned comment</h3>
+<div class="copybox"><pre>Day 55 ✅ What should I try next in Bangkok? 🛶🥭
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption_23">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 55 in Bangkok. Wobbly boat, wobbly mango, one small dog in the middle 😳🥭 What should I try next?
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #Bangkok #FloatingMarket #DogTravel #Pomeranian
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시_23">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>I only help with mangoes. No eating 🥭🐶
+That boat was even wobblier than my legs on the ice slide 😆
+Ooh, adding it to my list 📝
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep056-temple-bell-bangkok"><span class="ep">EP056</span>Temple Bell (Bangkok)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 56 --place Bangkok --out "영상/EP056 · 사원의 작은 종을 울리는 두부.mp4"</code></p>
+<h3 id="title_24">Title</h3>
+<div class="copybox"><pre>Just one ring. That's all I want 🥺🔔 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문_24">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Can Tofu ring the little bell? 🥺 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description_24">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 56. Bangkok. 🔔
+
+Ding. Ding-a-ling. Under the temple roof hung a row of tiny bells, singing in the wind. My ears went up one at a time. I wanted to ring one myself.
+
+Just one. But even the lowest bell was a paw too high. 🥺
+Then the wind stopped, and all the bells went quiet.
+
+Did I get my ring? Watch till the end. (Sound on for this one.)
+
+Tiny bells or big gongs: which sound do you like? 🔔
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #Bangkok #Thailand #Pomeranian
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment_24">Pinned comment</h3>
+<div class="copybox"><pre>Day 56 ✅ Tiny bells or big gongs: which sound do you like? 🔔
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption_24">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 56 in Bangkok. All I want is one ring from one tiny bell… and it's a paw too high 🥺🔔 Tiny bells or big gongs?
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #Bangkok #Thailand #DogTravel #CuteDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시_24">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>My ears love bells. They go up all by themselves 👂🔔
+A paw too high is still too high 😤
+Thank you for cheering! 🥹🐾
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep057-temple-stairs-bangkok"><span class="ep">EP057</span>Temple Stairs (Bangkok)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 57 --place Bangkok --out "영상/EP057 · 긴 사원 계단을 오르는 두부.mp4"</code></p>
+<h3 id="title_25">Title</h3>
+<div class="copybox"><pre>I climbed ten steps, then I looked down 😳 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문_25">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Can Tofu make it to the very top? 🥺 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description_25">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 57. Bangkok. 🛕
+
+Golden temple stairs went up, up, up into the sunset. I wanted to see the whole city from the top.
+
+The first steps were fun. Then my tongue came out. Then I looked back down… and my legs went wobbly. 🥺
+
+I'm small, and those stairs were very long. Did I make it? Watch till the end.
+
+Stairs or elevator? Be honest 😆
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #Bangkok #Temple #CuteDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment_25">Pinned comment</h3>
+<div class="copybox"><pre>Day 57 ✅ Stairs or elevator? Be honest 😆🛕
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption_25">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 57 in Bangkok. I climbed ten steps… then I looked down 😳🛕 Stairs or elevator? Be honest.
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #Bangkok #Temple #DogTravel #Pomeranian
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시_25">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>One step at a time. That's my secret 🐾
+Looking down was a big mistake 😳
+Elevator team, I see you 😆
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep058-big-coconut-bangkok"><span class="ep">EP058</span>Big Coconut (Bangkok)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 58 --place Bangkok --out "영상/EP058 · 코코넛을 옮기는 두부.mp4"</code></p>
+<h3 id="title_26">Title</h3>
+<div class="copybox"><pre>This coconut is the size of my head 😤🥥 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문_26">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Can Tofu move the giant coconut? 🥺 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description_26">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 58. Bangkok. 🥥
+
+It's SO hot in Bangkok. Under a palm tree I found a big green coconut, almost as big as my head, and I wanted to take it somewhere shady.
+
+I tried to carry it in my mouth. My mouth slipped. I tried to hug it. I fell over. 😤
+Then the coconut started rolling away on its own.
+
+Did I catch up? Watch till the end. (Only dog-safe sips for me, of course.)
+
+Hot day: coconut or watermelon? 🥥🍉
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #Bangkok #Coconut #FunnyDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment_26">Pinned comment</h3>
+<div class="copybox"><pre>Day 58 ✅ Hot day: coconut or watermelon? 🥥🍉
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption_26">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 58 in Bangkok. This coconut is the size of my head, and it does NOT want to be carried 😤🥥 Coconut or watermelon?
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #Bangkok #Coconut #FunnyDog #Pomeranian
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시_26">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>Don't worry, only dog-safe things for me 🐶
+Rolling was the answer the whole time 🥥😆
+Watermelon team! 🍉
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep059-sudden-rain-bangkok"><span class="ep">EP059</span>Sudden Rain (Bangkok)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 59 --place Bangkok --out "영상/EP059 · 소나기를 피하는 두부.mp4"</code></p>
+<h3 id="title_27">Title</h3>
+<div class="copybox"><pre>Anyone else get caught in the rain? 😭🌧️ #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문_27">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Can Tofu stay dry? 🥺 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description_27">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 59. Bangkok. 🌧️
+
+It was sunny. Then one drop landed on my nose. Then one on my head. Then… the whole sky fell down. All I wanted was to stay dry. 😭
+
+I ran under a little roof, but it was too small for all of me. My bottom was still out in the rain.
+
+I needed a better plan, fast. Did I find one? Watch till the end.
+
+Rainy days: love them or hate them? ☔
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #Bangkok #Rain #Pomeranian
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment_27">Pinned comment</h3>
+<div class="copybox"><pre>Day 59 ✅ Rainy days: love them or hate them? ☔
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption_27">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 59 in Bangkok. Sunny… then the whole sky fell down 😭🌧️ Rainy days: love them or hate them?
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #Bangkok #Rain #DogTravel #CuteDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시_27">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>My bottom got SO wet 😭
+Bangkok rain is very fast. I'm faster. Almost 💨
+Thank you for cheering! ☔🐾
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep060-fan-breeze-bangkok"><span class="ep">EP060</span>Fan Breeze (Bangkok)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 60 --place Bangkok --out "영상/EP060 · 선풍기 바람을 붙잡는 두부.mp4"</code></p>
+<h3 id="title_28">Title</h3>
+<div class="copybox"><pre>Come back, nice breeze 🥺💨 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문_28">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Can Tofu catch the breeze? 🥺 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description_28">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 60. Bangkok. 🌀
+
+So hot today. In front of a little shop, a fan was turning left and right. When the breeze hit me, it felt SO good. Then it left.
+
+So I followed it. Left. Right. Left. My feet got tangled and I sat down hard. 😵
+
+Then I noticed something on the back of the fan. Was I clever enough? Watch till the end.
+
+Hot day: fan or ice water? 🌀🧊
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #Bangkok #HotDay #FunnyDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment_28">Pinned comment</h3>
+<div class="copybox"><pre>Day 60 ✅ Hot day: fan or ice water? 🌀🧊
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption_28">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 60 in Bangkok. The fan gives me a breeze… then takes it away 🥺💨 Fan or ice water?
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #Bangkok #HotDay #FunnyDog #Pomeranian
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시_28">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>I wasn't trying to dance. My feet just did that 😵
+Small dog, big ideas 💡🐾
+Ice water! Good idea 🧊
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep061-spiky-fruit-bangkok"><span class="ep">EP061</span>Spiky Fruit (Bangkok)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 61 --place Bangkok --out "영상/EP061 · 뾰족한 과일 앞의 두부.mp4"</code></p>
+<h3 id="title_29">Title</h3>
+<div class="copybox"><pre>I found a spiky fruit, then… 😳 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문_29">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Can Tofu figure out this spiky thing? 🥺 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description_29">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 61. Bangkok. 🤔
+
+At the morning market I found a big green fruit covered in spikes. I had never seen anything like it, and I needed to know what it was.
+
+I touched one spike with my paw. Very quickly. Then I leaned in for one brave little sniff… 😳
+
+What happened? Watch till the end. (I don't eat fruit from the market, of course. I just investigate.)
+
+Have you ever tried durian? Yes or no? 😋🤢
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #Bangkok #Durian #FunnyDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment_29">Pinned comment</h3>
+<div class="copybox"><pre>Day 61 ✅ Have you ever tried durian? Yes or no? 😋🤢
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption_29">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 61 in Bangkok. A big spiky fruit. One brave little sniff 😳 Have you ever tried durian?
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #Bangkok #Durian #FunnyDog #Pomeranian
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시_29">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>My nose is still thinking about it 😵
+Durian is VERY famous in Bangkok. Now I know why 😆
+Brave people who said yes, I salute you 🫡🐾
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep062-stuck-lantern-bangkok"><span class="ep">EP062</span>Stuck Lantern (Bangkok)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 62 --place Bangkok --out "영상/EP062 · 걸린 꽃등을 띄워 주는 두부.mp4"</code></p>
+<h3 id="title_30">Title</h3>
+<div class="copybox"><pre>This little lantern is stuck 🥺🪷 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문_30">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Can Tofu help the lantern float away? 🥺 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description_30">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 62. Bangkok. 🪷
+
+Tonight by the river, people sent little lotus lanterns floating on the water, each with a candle and a wish. But one got stuck in the grass by the shore, spinning in place.
+
+Someone's wish was stuck. I wanted to help it go. 🥺
+My paws couldn't reach, and the water was cold.
+
+Did I find a way? Watch till the end.
+
+Make a wish: more travels or more snacks? ✨
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #Bangkok #Lantern #GoodBoy
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment_30">Pinned comment</h3>
+<div class="copybox"><pre>Day 62 ✅ Make a wish: more travels or more snacks? ✨🪷
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption_30">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 62 in Bangkok. Someone's wish lantern is stuck by the shore, so I'm trying to help 🥺🪷 More travels or more snacks?
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #Bangkok #Lantern #GoodBoy #Pomeranian
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시_30">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>Every wish should get to float 🥹🪷
+My wish? More days with all of you ✨🐾
+Snacks. It's always snacks 😆
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep063-ring-toss-bangkok"><span class="ep">EP063</span>Ring Toss (Bangkok)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 63 --place Bangkok --out "영상/EP063 · 야시장 고리 던지기.mp4"</code></p>
+<h3 id="title_31">Title</h3>
+<div class="copybox"><pre>Three tries at the ring toss, then… 😳🎯 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문_31">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Can Tofu win the prize on the very back peg? 🥺 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description_31">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 63. Bangkok. 🎯
+
+Last night in Bangkok, so I went to the night market. The prize on the very back peg was a tiny mint scooter, and I wanted it so much.
+
+I don't have hands, so I threw the ring with my mouth. It landed… right by my paws. 🐾 I tried again anyway.
+
+One souvenir from every city, to take home to Seoul. That's the plan. Is this one Bangkok's? Watch till the end.
+
+What prize would you aim for? 🎯
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #Bangkok #DogTravel #CuteDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment_31">Pinned comment</h3>
+<div class="copybox"><pre>Day 63 ✅ What prize would you aim for? 🎯
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption_31">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 63 in Bangkok. No hands, one ring, one tiny scooter on the back peg 🥺🎯 What prize would you aim for?
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #Bangkok #DogTravel #CuteDog #Pomeranian
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시_31">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>I practiced my throw the whole way home 🎯🐾
+Mouths are harder than hands, but I don't give up! 😤
+The scooter is in my suitcase now. Seoul, here it comes 🏠
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep064-passport-panic-bangkok-rome"><span class="ep">EP064</span>Passport Panic (Bangkok → Rome)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 64 --place Rome --out "영상/EP064 · 이동편 (방콕→로마).mp4"</code></p>
+<h3 id="title_32">Title</h3>
+<div class="copybox"><pre>My passport is GONE 😰🛂 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문_32">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Can Tofu find his passport before the gate closes? 😰 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description_32">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 64. Bangkok → Rome. ✈️
+
+Travel day! Suitcase, sunglasses, my mint scooter from Bangkok… and my passport. I was SURE I had my passport.
+
+I got to the gate and my mouth was empty. 😰 I looked under the chairs. Behind the plant. Behind my suitcase. The line kept getting shorter.
+
+Did I make my flight? Watch till the end.
+
+Still collecting: one souvenir from every city, all the way home to Seoul. 🏠
+
+Window seat or aisle seat? ✈️
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #Rome #DogTravel #CuteDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment_32">Pinned comment</h3>
+<div class="copybox"><pre>Day 64 ✅ Window seat or aisle seat? ✈️
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption_32">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 64 in Rome… almost. I got to the gate and my passport was gone 😰🛂 Window seat or aisle seat?
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #Rome #DogTravel #CuteDog #Pomeranian
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시_32">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>I always pick the window. I like to say hi to the clouds ☁️🐾
+Lesson learned: check the side pocket FIRST 😅🛂
+Don't worry, the mint scooter was safe the whole time 🛵
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep065-scooter-basket-rome"><span class="ep">EP065</span>Scooter Basket (Rome)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 65 --place Rome --out "영상/EP065 · 스쿠터 바구니에 탄 두부.mp4"</code></p>
+<h3 id="title_33">Title</h3>
+<div class="copybox"><pre>Would you jump into a scooter basket? 😳🛵 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문_33">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Can Tofu make it into the basket? 🥺 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description_33">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 65. Rome. 🛵
+
+Guess what was parked in the alley today: a real mint scooter, just like my little toy from Bangkok!
+
+It has a basket in front. A perfect, dog-sized basket. A little high, though. I jumped, and only my front paws made it. 🐾
+
+Did I find another way up? Watch till the end.
+
+If you rode through Rome, where would you go first? 🛵
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #Rome #DogTravel #CuteDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment_33">Pinned comment</h3>
+<div class="copybox"><pre>Day 65 ✅ If you rode through Rome, where would you go first? 🛵
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption_33">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 65 in Rome. A real scooter, just like my toy! But that basket is SO high 🥺🛵 Where would you ride first?
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #Rome #DogTravel #CuteDog #Pomeranian
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시_33">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>The flower pots helped. Thank you, flower pots 🌼🐾
+My toy scooter and the big one are best friends now 🛵🛵
+Sunglasses on, ears flying. Best day 😎
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep066-the-red-sock-rome"><span class="ep">EP066</span>The Red Sock (Rome)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 66 --place Rome --out "영상/EP066 · 떨어진 양말을 돌려주는 두부.mp4"</code></p>
+<h3 id="title_34">Title</h3>
+<div class="copybox"><pre>Not my sock. I have to return it 🥺🧦 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문_34">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Can Tofu get the sock back to its owner? 🥺 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description_34">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 66. Rome. 🧦
+
+This morning a red sock fell off a clothesline. Right onto my head.
+
+It isn't mine. Somebody up there is missing it. The window is very, very high, and I am very, very small. But a sock should go home. 🥺
+
+Did it get back up there? Watch till the end.
+
+Where do all the lost socks go? 🧦
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #Rome #DogTravel #CuteDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment_34">Pinned comment</h3>
+<div class="copybox"><pre>Day 66 ✅ Where do all the lost socks go? 🧦
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption_34">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 66 in Rome. A sock fell on my head. It's not mine, so it has to go back up there 🥺🧦 Where do lost socks go?
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #Rome #DogTravel #CuteDog #Pomeranian
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시_34">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>I wore it as a hat for a second. Just one second 🧦😳
+If you find one of my socks, please send it to Seoul 🏠
+Being kind is the best souvenir 🌼🐾
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep067-wishing-coin-rome"><span class="ep">EP067</span>Wishing Coin (Rome)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 67 --place Rome --out "영상/EP067 · 분수에 동전을 넣는 두부.mp4"</code></p>
+<h3 id="title_35">Title</h3>
+<div class="copybox"><pre>I found one coin, then… 🥺🪙 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문_35">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Can Tofu get his coin into the fountain? 🥺 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description_35">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 67. Rome. 🪙
+
+People toss coins into the big fountain and make a wish. I found one coin by my paws, so I wanted to make a wish too.
+
+Problem: I'm too small to throw. I batted it with my paw, and it bounced right back to me. 😳
+
+Did my coin make it in? Watch till the end. (I'm not telling you my wish.)
+
+What would you wish for? 🤫
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #Rome #DogTravel #CuteDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment_35">Pinned comment</h3>
+<div class="copybox"><pre>Day 67 ✅ What would you wish for? 🤫🪙
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption_35">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 67 in Rome. One coin, one wish, one very small dog who can't throw 🥺🪙 What would you wish for?
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #Rome #DogTravel #CuteDog #Pomeranian
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시_35">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>It's a secret… but it has something to do with Seoul 🏠🤫
+The fountain splashed my whole face. Worth it 💦
+I hope your wish comes true too 🪙✨
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep068-flying-dough-rome"><span class="ep">EP068</span>Flying Dough (Rome)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 68 --place Rome --out "영상/EP068 · 피자 가게 창 앞의 두부.mp4"</code></p>
+<h3 id="title_36">Title</h3>
+<div class="copybox"><pre>The dough is FLYING 😳🍕 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문_36">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Can Tofu keep up with the spinning dough? 😵‍💫 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description_36">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 68. Rome. 🍕
+
+Tonight I found a window where the dough flies. Up. Down. Spinning. I could not look away.
+
+I followed it with my head until the whole world was spinning too. 😵‍💫 Then someone opened the window… and something tickled my nose.
+
+What happened next? Watch till the end. (No pizza for me, of course. It's not dog food. I was only there for the show.)
+
+What's your favorite pizza topping? 🍕
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #Rome #DogTravel #CuteDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment_36">Pinned comment</h3>
+<div class="copybox"><pre>Day 68 ✅ What's your favorite pizza topping? 🍕
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption_36">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 68 in Rome. I watched the dough fly until I got dizzy 😵‍💫 Then something tickled my nose… What's your favorite topping?
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #Rome #DogTravel #CuteDog #Pomeranian
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시_36">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>I'm still a little dizzy 😵‍💫🐾
+No pizza for me! I just like watching it fly 🍕👀
+My paw print is the best souvenir I didn't get to keep 🐾
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep069-the-stone-face-rome"><span class="ep">EP069</span>The Stone Face (Rome)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 69 --place Rome --out "영상/EP069 · 돌 얼굴 앞의 두부.mp4"</code></p>
+<h3 id="title_37">Title</h3>
+<div class="copybox"><pre>Would you put your paw in there? 😨 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문_37">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Can Tofu be brave just this once? 🥺 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description_37">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 69. Rome. 😨
+
+Today I met a giant stone face with a big, dark mouth. People say you put your hand inside. I don't have hands. I have a paw.
+
+I lifted it. I put it back down. I checked that it was still there. My ears did not like this at all. 🙈
+
+Was I brave enough? Watch till the end.
+
+Would you put your hand in? Yes or no? 😬
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #Rome #DogTravel #CuteDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment_37">Pinned comment</h3>
+<div class="copybox"><pre>Day 69 ✅ Would you put your hand in? Yes or no? 😬
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption_37">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 69 in Rome. A giant stone face with a dark, dark mouth. I'm supposed to put my paw in?? 😨 Would you?
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #Rome #DogTravel #CuteDog #Pomeranian
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시_37">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>My paw is fine! I checked it three times 🐾😅
+Being scared and doing it anyway counts as brave, right? 🥺
+That leaf scared me more than the face 🍂😳
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep070-the-painters-model-rome"><span class="ep">EP070</span>The Painter's Model (Rome)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 70 --place Rome --out "영상/EP070 · 거리 화가의 모델이 된 두부.mp4"</code></p>
+<h3 id="title_38">Title</h3>
+<div class="copybox"><pre>Don't move. Don't sneeze. Don't move. 😣🎨 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문_38">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Can Tofu sit still until the painting is done? 🎨 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description_38">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 70. Rome. 🎨
+
+A painter in the square asked me to sit very still. I'm very good at sitting. Usually.
+
+Then my nose got itchy. Then a petal landed right on it. 🌸 I tried SO hard not to move.
+
+Did I make it to the end? Watch and see the painting.
+
+Could you sit still with a petal on your nose? 😣
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #Rome #DogTravel #CuteDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment_38">Pinned comment</h3>
+<div class="copybox"><pre>Day 70 ✅ Could you sit still with a petal on your nose? 🌸
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption_38">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 70 in Rome. I'm a painter's model today. Just sit still. Easy… until a petal landed on my nose 😣🌸 Could you?
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #Rome #DogTravel #CuteDog #Pomeranian
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시_38">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>My tail didn't listen. Tails never listen 😅🐾
+I'm hanging that painting in Seoul one day 🖼️🏠
+Being a model is harder than climbing stairs 😮‍💨
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep071-street-fountain-rome"><span class="ep">EP071</span>Street Fountain (Rome)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 71 --place Rome --out "영상/EP071 · 골목 식수대의 두부.mp4"</code></p>
+<h3 id="title_39">Title</h3>
+<div class="copybox"><pre>I just wanted a sip, then… 😳💦 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문_39">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Can Tofu figure out the Roman fountain? 💦 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description_39">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 71. Rome. 💦
+
+Rome has little water fountains on the street corners. It was a warm morning, and I was thirsty.
+
+I went for a sip. The water hit my nose instead. 😤 I gave that fountain a very serious look.
+
+Did I figure it out? Watch till the end.
+
+Have you ever drunk from one of these fountains? 💧
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #Rome #DogTravel #CuteDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment_39">Pinned comment</h3>
+<div class="copybox"><pre>Day 71 ✅ Have you ever drunk from one of these fountains? 💧
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption_39">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 71 in Rome. I just wanted a sip. The fountain had other plans 😤💦 Have you tried one of these?
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #Rome #DogTravel #CuteDog #Pomeranian
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시_39">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>My nose is very clean now 💦😅
+Half for my mouth, half for my chin. Fair 🐾
+Thank you for the tip! Adding it to my list 📝
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep072-runaway-balloon-rome"><span class="ep">EP072</span>Runaway Balloon (Rome)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 72 --place Rome --out "영상/EP072 · 날아가는 풍선을 붙잡는 두부.mp4"</code></p>
+<h3 id="title_40">Title</h3>
+<div class="copybox"><pre>The balloon is getting away!! 😱🎈 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문_40">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Can Tofu catch the string before it flies away? 🎈 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description_40">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 72. Rome. 🎈
+
+A little kid let go of a red balloon. The string slid across the stones and ran away. So I ran too.
+
+I pounced on the string, but the wind was faster. 😱 And up ahead, there was a fountain…
+
+Did I catch it in time? Watch till the end.
+
+What color balloon did you love as a kid? 🎈
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #Rome #DogTravel #CuteDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment_40">Pinned comment</h3>
+<div class="copybox"><pre>Day 72 ✅ What color balloon did you love as a kid? 🎈
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption_40">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 72 in Rome. A kid's red balloon got away, so I ran after it 😱🎈 What color was your favorite balloon?
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #Rome #DogTravel #CuteDog #Pomeranian
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시_40">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>I ran faster than I've ever run 🏃💨🐾
+Red is the best balloon color. I've decided 🎈
+Helping is my favorite thing to do on a trip 🥺
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep073-one-long-noodle-rome"><span class="ep">EP073</span>One Long Noodle (Rome)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 73 --place Rome --out "영상/EP073 · 긴 면 한 가닥과 두부.mp4"</code></p>
+<h3 id="title_41">Title</h3>
+<div class="copybox"><pre>What would you do with this noodle? 🤔🍝 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문_41">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Can Tofu win against one very long noodle? 😳 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description_41">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 73. Rome. 🍝
+
+My last night in Rome. I got one plain noodle on my own little plate. (No sauce, just a tiny dog-safe bit, of course.)
+
+I picked up one end. It kept coming. And coming. Then it landed on my face like a mustache. 😳 And then I heard a tiny ring… 🔔
+
+One souvenir from every city, to take home to Seoul. What will Rome give me? Watch till the end.
+
+What should I call my noodle mustache? 🥸
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #Rome #DogTravel #CuteDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment_41">Pinned comment</h3>
+<div class="copybox"><pre>Day 73 ✅ What should I call my noodle mustache? 🥸🍝
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption_41">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 73 in Rome. One noodle. It just kept coming… then it became a mustache 🥸🍝 What should I call it?
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #Rome #DogTravel #CuteDog #Pomeranian
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시_41">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>Signor Tofu. I like it 🥸🐾
+It was plain, no sauce! Sauce is not for dogs 🙅
+Goodbye Rome, thank you for everything 🥺🔔
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep074-train-to-the-mountains-rome-swiss-alps"><span class="ep">EP074</span>Train to the Mountains (Rome → Swiss Alps)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 74 --place "Swiss Alps" --out "영상/EP074 · 이동편 (로마→스위스 알프스).mp4"</code></p>
+<h3 id="title_42">Title</h3>
+<div class="copybox"><pre>Okay. Big gap. I can do this 😰🚆 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문_42">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Can Tofu make it onto the train? 🥺 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description_42">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 74. Rome → Swiss Alps. 🚆
+
+Travel day again. Suitcase, wool hat, and my new little bell from Rome, ringing on my neck. 🔔
+
+The red train doors opened. Between the platform and the train, there was a gap. A big one. (For me, anyway.) My ears went flat.
+
+Did I make it on? And what's at the end of the tunnel? Watch till the end.
+
+Still collecting: one souvenir from every city, all the way home to Seoul. 🏠
+
+Train or plane: which do you like better? 🚆✈️
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #SwissAlps #DogTravel #CuteDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment_42">Pinned comment</h3>
+<div class="copybox"><pre>Day 74 ✅ Train or plane: which do you like better? 🚆✈️
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption_42">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 74 in the Swiss Alps… almost. First I have to get over that gap 😰🚆 Train or plane?
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #SwissAlps #Switzerland #DogTravel #CuteDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시_42">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>I closed my eyes and jumped. It works sometimes 🙈🐾
+My bell from Rome gave me courage 🔔
+Train! You can put your nose on the window the whole time 🚆
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep075-cable-car-swiss-alps"><span class="ep">EP075</span>Cable Car (Swiss Alps)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 75 --place "Swiss Alps" --out "영상/EP075 · 케이블카를 탄 두부.mp4"</code></p>
+<h3 id="title_43">Title</h3>
+<div class="copybox"><pre>I wanted to look out the window, then… 😳🚡 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문_43">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Can Tofu be brave enough to look outside? 🥺 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description_43">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 75. Swiss Alps. 🚡
+
+Today I rode a cable car up the mountain. It swings. It creaks. It's very, very high.
+
+I lay flat in the middle of the floor. Everyone says the view is amazing, and I really wanted to see it. My paws just needed a minute. 🥺
+
+Did I look? Watch till the end.
+
+Are you scared of heights too? 🙈
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #SwissAlps #DogTravel #CuteDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment_43">Pinned comment</h3>
+<div class="copybox"><pre>Day 75 ✅ Are you scared of heights too? 🙈
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption_43">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 75 in the Swiss Alps. The cable car swings SO much. Everyone says look outside… 🥺🚡 Scared of heights too?
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #SwissAlps #Switzerland #DogTravel #CuteDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시_43">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>One eye first. Then the other one. That's my method 🙈🐾
+We can be scared together 🥺🤝
+My bell rang every time it swung. Very dramatic 🔔
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep076-firewood-swiss-alps"><span class="ep">EP076</span>Firewood (Swiss Alps)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 76 --place "Swiss Alps" --out "영상/EP076 · 장작을 나르는 두부.mp4"</code></p>
+<h3 id="title_44">Title</h3>
+<div class="copybox"><pre>This log does NOT fit 😤🪵 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문_44">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Can Tofu get the firewood inside? 🔥 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description_44">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 76. Swiss Alps. 🪵
+
+It was a cold night, and the fire inside the cabin was getting small. So I went to get a log. A big one.
+
+I carried it sideways. The door was not sideways. Bonk. 😵 I tried again, harder. Bonk again.
+
+Did I get it inside? Watch till the end.
+
+What's your favorite thing to do on a cold night? 🔥
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #SwissAlps #DogTravel #CuteDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment_44">Pinned comment</h3>
+<div class="copybox"><pre>Day 76 ✅ What's your favorite thing to do on a cold night? 🔥
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption_44">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 76 in the Swiss Alps. The fire needs a log. I have a log. The door says no 😤🪵 Your favorite cold-night thing?
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #SwissAlps #Switzerland #DogTravel #CuteDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시_44">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>Sideways was a mistake. I learned 😅🪵
+Mine is lying in front of the fire. Very flat 🔥🐾
+Small paws can still help! 💪
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep077-mystery-footprints-swiss-alps"><span class="ep">EP077</span>Mystery Footprints (Swiss Alps)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 77 --place "Swiss Alps" --out "영상/EP077 · 발자국을 따라가는 두부.mp4"</code></p>
+<h3 id="title_45">Title</h3>
+<div class="copybox"><pre>Whose tiny footprints are these? 🤔🐾 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문_45">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Can Tofu find who made these footprints? 🕵️ #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description_45">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 77. Swiss Alps. 🐾
+
+Fresh snow by the cabin, and a line of tiny footprints. Somebody small was here!
+
+I put my paw in one. Same size. Suspicious. 🤔 I followed them around the tree… and then there were two lines.
+
+Who is it? Watch till the end.
+
+Who do you think made them? 🐾
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #SwissAlps #DogTravel #CuteDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment_45">Pinned comment</h3>
+<div class="copybox"><pre>Day 77 ✅ Who do you think made them? 🐾
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption_45">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 77 in the Swiss Alps. Tiny footprints in the snow. Exactly my size. Very suspicious 🤔🐾 Who made them?
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #SwissAlps #Switzerland #DogTravel #CuteDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시_45">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>I'm still on the case 🕵️🐾
+You guessed it, didn't you? Shhh 🤫
+Detective Tofu, at your service 🫡
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep078-the-big-brass-bell-swiss-alps"><span class="ep">EP078</span>The Big Brass Bell (Swiss Alps)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 78 --place "Swiss Alps" --out "영상/EP078 · 큰 놋쇠 방울을 건 두부.mp4"</code></p>
+<h3 id="title_46">Title</h3>
+<div class="copybox"><pre>Bigger than me? I'll wear it anyway 😤🔔 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문_46">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Can Tofu walk with a bell this big? 🥺 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description_46">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 78. Swiss Alps. 🔔
+
+I have a little bell from Rome. Today I met its big cousin, hanging on a cabin wall. It went DONG.
+
+Someone kindly put the big bell on me. It's as big as my whole body. I took one step, and my chin went into the snow. 😣
+
+Can I walk in it? Watch till the end.
+
+Little bell or big bell? 🔔
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #SwissAlps #DogTravel #CuteDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment_46">Pinned comment</h3>
+<div class="copybox"><pre>Day 78 ✅ Little bell or big bell? 🔔
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption_46">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 78 in the Swiss Alps. My little bell met its big cousin. Now I'm wearing it?? 😳🔔 Little bell or big bell?
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #SwissAlps #Switzerland #DogTravel #CuteDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시_46">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>Little bell for every day. Big bell for special days 🔔🔔
+My chin is fine! Just a little cold ❄️😅
+DONG. Ding. DONG. Ding. We made music 🎶🐾
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep079-the-telescope-swiss-alps"><span class="ep">EP079</span>The Telescope (Swiss Alps)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 79 --place "Swiss Alps" --out "영상/EP079 · 망원경을 들여다보는 두부.mp4"</code></p>
+<h3 id="title_47">Title</h3>
+<div class="copybox"><pre>I climbed up to the telescope, then… 😳🔭 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문_47">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Can Tofu reach the telescope? 🥺 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description_47">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 79. Swiss Alps. 🔭
+
+There's a telescope at the lookout. Everyone peeks into it and says &quot;wow.&quot; I wanted to say wow too.
+
+But I couldn't even reach the stand. And past the railing was a very, very long way down. 😰
+
+Did I get to see? Watch till the end.
+
+What would you want to see through it? 🏔️
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #SwissAlps #DogTravel #CuteDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment_47">Pinned comment</h3>
+<div class="copybox"><pre>Day 79 ✅ What would you want to see through it? 🏔️
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption_47">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 79 in the Swiss Alps. Everyone looks in the telescope and says &quot;wow.&quot; I can't even reach it 🥺🔭 What would you look at?
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #SwissAlps #Switzerland #DogTravel #CuteDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시_47">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>I pushed a little step over with my nose. Teamwork with a step 🐾
+I tried to find Seoul. Too far 🥺🏠
+WOW. That's all I can say 🏔️✨
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep080-the-giant-horn-swiss-alps"><span class="ep">EP080</span>The Giant Horn (Swiss Alps)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 80 --place "Swiss Alps" --out "영상/EP080 · 긴 나무 나팔과 두부.mp4"</code></p>
+<h3 id="title_48">Title</h3>
+<div class="copybox"><pre>This wooden tube is SO loud 😳📯 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문_48">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Can Tofu figure out the giant horn? 🤔 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description_48">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 80. Swiss Alps. 📯
+
+I found a giant wooden tube lying in the snow. It's longer than ten of me.
+
+I crawled inside and made a tiny sound. It came out SO loud. 😳 Then I walked all the way to the other end and found a little hole…
+
+What does it do? Watch till the end.
+
+Do you know what this is called? 📯
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #SwissAlps #DogTravel #CuteDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment_48">Pinned comment</h3>
+<div class="copybox"><pre>Day 80 ✅ Do you know what this is called? 📯
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption_48">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 80 in the Swiss Alps. A giant wooden tube in the snow. I made a tiny sound and it got HUGE 😳📯 What's it called?
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #SwissAlps #Switzerland #DogTravel #CuteDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시_48">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>An alphorn! Thank you for teaching me 📝📯
+I think it needs bigger lungs than mine 😅
+Snow face is my new look ❄️🐾
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep081-snow-pattern-swiss-alps"><span class="ep">EP081</span>Snow Pattern (Swiss Alps)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 81 --place "Swiss Alps" --out "영상/EP081 · 눈 위에 무늬를 그리는 두부.mp4"</code></p>
+<h3 id="title_49">Title</h3>
+<div class="copybox"><pre>Can you guess what I'm drawing? ❄️🤔 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문_49">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Can Tofu make a pattern in the snow? ❄️ #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description_49">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 81. Swiss Alps. ❄️
+
+Fresh snow this morning, smooth and white. I wanted to make something beautiful on it.
+
+I lay down and kicked my legs. Then I stood up to look. It was… wiggly. 😅 So I had another idea.
+
+Did I make my pattern? Watch till the end.
+
+What should I draw in the snow next? ❄️
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #SwissAlps #DogTravel #CuteDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment_49">Pinned comment</h3>
+<div class="copybox"><pre>Day 81 ✅ What should I draw in the snow next? ❄️
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption_49">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 81 in the Swiss Alps. I tried to draw in the snow. It came out… wiggly 😅❄️ What should I draw next?
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #SwissAlps #Switzerland #DogTravel #CuteDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시_49">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>A heart is a great idea. I'll practice 🤍🐾
+Wiggly is my style 😌
+Rolling is the secret. Don't tell anyone ❄️🤫
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep082-the-icicle-swiss-alps"><span class="ep">EP082</span>The Icicle (Swiss Alps)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 82 --place "Swiss Alps" --out "영상/EP082 · 고드름에 닿고 싶은 두부.mp4"</code></p>
+<h3 id="title_50">Title</h3>
+<div class="copybox"><pre>I just want to touch that icicle 🥺🧊 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문_50">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Can Tofu reach the sparkly icicle? 🧊 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description_50">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 82. Swiss Alps. 🧊
+
+Drip, drip. The icicles on the cabin roof sparkle in the sun. I really, really wanted to touch one. With my tongue.
+
+I stood on my back legs. Not even close. I fell on my bottom. 😣 But there was a woodpile right next to me…
+
+Did I reach it? Watch till the end.
+
+What's the coldest thing you've ever touched? 🥶
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #SwissAlps #DogTravel #CuteDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment_50">Pinned comment</h3>
+<div class="copybox"><pre>Day 82 ✅ What's the coldest thing you've ever touched? 🥶
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption_50">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 82 in the Swiss Alps. That icicle is sparkling at me. I need to touch it 🥺🧊 Coldest thing you've ever touched?
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #SwissAlps #Switzerland #DogTravel #CuteDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시_50">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>Brrrrr. That's all I have to say 🥶🐾
+The woodpile was a good friend today 🪵
+Snow on the nose counts too, right? ❄️
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep083-snow-path-swiss-alps"><span class="ep">EP083</span>Snow Path (Swiss Alps)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 83 --place "Swiss Alps" --out "영상/EP083 · 문 앞 눈길을 내 주는 두부.mp4"</code></p>
+<h3 id="title_51">Title</h3>
+<div class="copybox"><pre>I started digging, then the roof… 😱❄️ #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문_51">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Can Tofu dig a path all the way to the gate? 🥺 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description_51">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 83. Swiss Alps. ❄️
+
+It snowed all night. This morning the cabin door was buried, so I started digging a path. The snow came up to my chest.
+
+I pushed with my head and made a little road. Then the roof dropped its snow right on top of it. 😩
+
+Did I make it through? Watch till the end.
+
+It's my last day in the Alps. One souvenir from every city, to take home to Seoul. 🏠
+
+Shovel or paws: which would you use? 😆
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #SwissAlps #DogTravel #CuteDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment_51">Pinned comment</h3>
+<div class="copybox"><pre>Day 83 ✅ Shovel or paws: which would you use? 😆❄️
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption_51">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 83 in the Swiss Alps. I dug a path through the snow… then the roof dropped its snow on it 😩❄️ Shovel or paws?
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #SwissAlps #Switzerland #DogTravel #CuteDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시_51">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>Back paws are the secret. Kick, kick, kick ❄️🐾
+I'll miss the Alps. My bell will too 🥺🔔
+Thank you for cheering! I felt it all the way up the mountain 🏔️
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep084-bikes-everywhere-swiss-alps-amsterdam"><span class="ep">EP084</span>Bikes Everywhere (Swiss Alps → Amsterdam)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 84 --place Amsterdam --out "영상/EP084 · 이동편 (스위스 알프스→암스테르담).mp4"</code></p>
+<h3 id="title_52">Title</h3>
+<div class="copybox"><pre>SO many bikes 😳🚲 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문_52">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Can Tofu find a ride in Amsterdam? 🥺 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description_52">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 84. Swiss Alps → Amsterdam. 🚲
+
+Travel day! Suitcase, bell, and my new pinwheel from the Alps. I held it in my mouth the whole way.
+
+Out the train window, the snow turned green. Then came the windmills! My pinwheel spun right along with them. 🌬️ Then a whole crowd of bikes went ring-ring-ring past me, and I hid behind my suitcase. 😳
+
+How did I get to my new home? Watch till the end.
+
+Still collecting: one souvenir from every city, all the way home to Seoul. 🏠
+
+Have you ever been to Amsterdam? 🌷
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #Amsterdam #DogTravel #CuteDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment_52">Pinned comment</h3>
+<div class="copybox"><pre>Day 84 ✅ Have you ever been to Amsterdam? 🌷
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption_52">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 84 in Amsterdam. Windmills, my pinwheel spinning… and SO many bikes 😳🚲 Have you been here?
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #Amsterdam #DogTravel #CuteDog #Pomeranian
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시_52">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>I looked left AND right. Twice 🚲👀
+My pinwheel and the windmills are friends now 🌬️
+Tell me your favorite spot here! I'm adding it to my list 📝
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep085-the-fallen-tulip-amsterdam"><span class="ep">EP085</span>The Fallen Tulip (Amsterdam)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 85 --place Amsterdam --out "영상/EP085 · 떨어진 튤립을 바구니에 꽂아 주는 두부.mp4"</code></p>
+<h3 id="title_53">Title</h3>
+<div class="copybox"><pre>How would you reach that basket? 🤔🌷 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문_53">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Can Tofu put the tulip back where it belongs? 🥺 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description_53">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 85. Amsterdam. 🌷
+
+A tulip fell out of a bike basket by the canal. It belongs up there with its friends.
+
+I picked it up very gently and jumped. Only my nose touched the basket. And the tulip fell again. 🥺
+
+Did it get home? Watch till the end.
+
+What's your favorite flower? 🌷
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #Amsterdam #DogTravel #CuteDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment_53">Pinned comment</h3>
+<div class="copybox"><pre>Day 85 ✅ What's your favorite flower? 🌷
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption_53">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 85 in Amsterdam. A tulip fell out of a bike basket. It has to go back up there with its friends 🥺🌷 Favorite flower?
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #Amsterdam #DogTravel #CuteDog #Pomeranian
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시_53">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>I rang the bell by accident. Sorry, bike 🔔😅
+Tulips make me sneeze, but I still love them 🌷🤧
+Every flower should be with its friends 🥺
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep086-captain-tofu-amsterdam"><span class="ep">EP086</span>Captain Tofu (Amsterdam)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 86 --place Amsterdam --out "영상/EP086 · 운하 보트의 선장 두부.mp4"</code></p>
+<h3 id="title_54">Title</h3>
+<div class="copybox"><pre>I'm the captain now. Stay calm 😤⛵ #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문_54">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Can Captain Tofu make it under the bridges? ⛵ #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description_54">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 86. Amsterdam. ⛵
+
+Today I'm the captain of a little canal boat. I stood at the very front and kept a serious face.
+
+Then a low bridge came. A very low bridge. And right after it… an even lower one. 😳
+
+Did we make it under? Watch till the end.
+
+What should my captain name be? 🫡
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #Amsterdam #DogTravel #CuteDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment_54">Pinned comment</h3>
+<div class="copybox"><pre>Day 86 ✅ What should my captain name be? 🫡
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption_54">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 86 in Amsterdam. I'm the captain today. Very serious. Then the bridges got LOW 😳⛵ What's my captain name?
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #Amsterdam #DogTravel #CuteDog #Pomeranian
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시_54">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>Captain Fluff reporting for duty 🫡⛵
+My ears almost touched the bridge. ALMOST 😳
+A good captain never loses his serious face 😤
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep087-the-rising-bridge-amsterdam"><span class="ep">EP087</span>The Rising Bridge (Amsterdam)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 87 --place Amsterdam --out "영상/EP087 · 올라가는 다리 앞의 두부.mp4"</code></p>
+<h3 id="title_55">Title</h3>
+<div class="copybox"><pre>I was about to cross, then the bridge… 😳🌉 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문_55">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Can Tofu still make it across? 🥺 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description_55">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 87. Amsterdam. 🌉
+
+Ding ding. I was about to cross a little bridge, and it started going UP. Right in front of my paws.
+
+It became a wall. My ears went back and I sat down. 😟 I didn't know bridges could do that.
+
+Can I still get across? Watch till the end.
+
+Would you wait, or look for another way? 🤔
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #Amsterdam #DogTravel #CuteDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment_55">Pinned comment</h3>
+<div class="copybox"><pre>Day 87 ✅ Would you wait, or look for another way? 🤔
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption_55">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 87 in Amsterdam. I was about to cross… and the bridge went UP 😳🌉 Would you wait?
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #Amsterdam #DogTravel #CuteDog #Pomeranian
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시_55">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>Waiting is hard. My bottom kept wiggling 😅🐾
+A boat with sails went right through! So cool ⛵
+I tapped it first to make sure. Safety first 🫡
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep088-wooden-clogs-amsterdam"><span class="ep">EP088</span>Wooden Clogs (Amsterdam)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 88 --place Amsterdam --out "영상/EP088 · 나막신을 신은 두부.mp4"</code></p>
+<h3 id="title_56">Title</h3>
+<div class="copybox"><pre>These shoes are way too big 😂👞 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문_56">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Can Tofu walk in wooden clogs? 👞 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description_56">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 88. Amsterdam. 👞
+
+I found a yellow wooden shoe. Here they call it a clog. Clop, clop!
+
+I put one paw in, and my whole leg disappeared. I took a step, and the shoe stayed behind. 😂 Maybe I need more shoes?
+
+Can I walk in them? Watch till the end.
+
+Have you ever worn shoes way too big for you? 👞
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #Amsterdam #DogTravel #CuteDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment_56">Pinned comment</h3>
+<div class="copybox"><pre>Day 88 ✅ Have you ever worn shoes way too big for you? 👞
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption_56">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 88 in Amsterdam. Wooden shoes! One paw in and my whole leg vanished 😂👞 Ever worn shoes too big?
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #Amsterdam #DogTravel #CuteDog #Pomeranian
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시_56">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>Four shoes, four paws. The math was right. The walking was not 😂
+Clop clop is my favorite sound now 👞🎶
+I think shoes are better as beds 😌
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep089-windmill-shadows-amsterdam"><span class="ep">EP089</span>Windmill Shadows (Amsterdam)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 89 --place Amsterdam --out "영상/EP089 · 풍차 그림자를 쫓는 두부.mp4"</code></p>
+<h3 id="title_57">Title</h3>
+<div class="copybox"><pre>Have you ever tried to catch a shadow? 🥺 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문_57">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Can Tofu catch the windmill's shadow? 🌬️ #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description_57">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 89. Amsterdam. 🌬️
+
+The windmill's long shadows sweep across the grass. I wanted to catch one. I pounced… and it was already gone.
+
+I looked under my paw. Nothing. 🤔 I tried again and rolled right into the grass.
+
+Did I catch one? Watch till the end.
+
+What's the silliest thing you ever tried to catch? 😆
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #Amsterdam #DogTravel #CuteDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment_57">Pinned comment</h3>
+<div class="copybox"><pre>Day 89 ✅ What's the silliest thing you ever tried to catch? 😆
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption_57">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 89 in Amsterdam. The windmill shadows keep running away from me 🥺🌬️ Silliest thing you ever tried to catch?
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #Amsterdam #DogTravel #CuteDog #Pomeranian
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시_57">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>Sometimes you just wait, and it comes to you 😌
+I still have grass in my ears 🌿😅
+My own tail. Every single day 🐾
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep090-runaway-cheese-amsterdam"><span class="ep">EP090</span>Runaway Cheese (Amsterdam)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 90 --place Amsterdam --out "영상/EP090 · 굴러가는 치즈 바퀴를 막는 두부.mp4"</code></p>
+<h3 id="title_58">Title</h3>
+<div class="copybox"><pre>Not my cheese… but I must stop it! 😱🧀 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문_58">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Can Tofu stop the cheese before the canal? 😱 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description_58">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 90. Amsterdam. 🧀
+
+Thump. A big round cheese fell off a cart and rolled away down the street. It isn't mine, but I couldn't just watch!
+
+I ran beside it. I stood in front of it. It pushed me right backwards. And up ahead… the canal. 😱
+
+Did I stop it in time? Watch till the end. (And no bites, of course. It wasn't mine!)
+
+Would you have chased it too? 🏃
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #Amsterdam #DogTravel #CuteDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment_58">Pinned comment</h3>
+<div class="copybox"><pre>Day 90 ✅ Would you have chased it too? 🏃🧀
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption_58">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 90 in Amsterdam. A giant cheese is rolling toward the canal, and I'm the only one chasing it 😱🧀 Would you?
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #Amsterdam #DogTravel #CuteDog #Pomeranian
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시_58">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>No bites! It wasn't mine 🙅🧀
+That cheese was heavier than ten of me 😮‍💨
+I'd chase it again. Every time 💪🐾
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep091-steep-stairs-amsterdam"><span class="ep">EP091</span>Steep Stairs (Amsterdam)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 91 --place Amsterdam --out "영상/EP091 · 가파른 계단을 오르는 두부.mp4"</code></p>
+<h3 id="title_59">Title</h3>
+<div class="copybox"><pre>I made it one step up, then… 😰🪜 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문_59">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Can Tofu reach the attic at the top? 🥺 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description_59">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 91. Amsterdam. 🪜
+
+Houses here have the steepest stairs. Like ladders. And the cozy attic room is all the way at the top.
+
+I made it up one step and I was very proud. Then I slid back down one. 😰
+
+Did I get to the top? Watch till the end.
+
+Have you ever seen stairs this steep? 😳
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #Amsterdam #DogTravel #CuteDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment_59">Pinned comment</h3>
+<div class="copybox"><pre>Day 91 ✅ Have you ever seen stairs this steep? 😳
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption_59">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 91 in Amsterdam. These stairs are basically a ladder. One step up, one step back down 😰🪜 Ever seen stairs this steep?
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #Amsterdam #DogTravel #CuteDog #Pomeranian
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시_59">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>Sideways works better. Bottom first 🍑🐾
+One step at a time. That's how I travel too 🥺
+Thank you for cheering! I could hear it from the attic 🏠
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep092-the-lost-pinwheel-amsterdam"><span class="ep">EP092</span>The Lost Pinwheel (Amsterdam)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 92 --place Amsterdam --out "영상/EP092 · 꽃밭에서 바람개비를 찾는 두부.mp4"</code></p>
+<h3 id="title_60">Title</h3>
+<div class="copybox"><pre>My pinwheel is gone 🥺🌷 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문_60">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Can Tofu find his pinwheel in the tulips? 🥺 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description_60">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 92. Amsterdam. 🌷
+
+The wind took my pinwheel this morning. My souvenir from the Alps! It flew into a tulip field. 😟
+
+The tulips are taller than me. I could hear it spinning somewhere. I ran over… and it was just a stripy tulip.
+
+Did I find it? Watch till the end.
+
+Have you ever lost something special on a trip? 🥺
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #Amsterdam #DogTravel #CuteDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment_60">Pinned comment</h3>
+<div class="copybox"><pre>Day 92 ✅ Have you ever lost something special on a trip? 🥺
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption_60">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 92 in Amsterdam. The wind took my pinwheel into the tulips, and they're all taller than me 🥺🌷 Ever lost something on a trip?
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #Amsterdam #DogTravel #CuteDog #Pomeranian
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시_60">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>I listened for the spinning sound. Ears are the best tool 👂🐾
+That stripy tulip fooled me. Respect 🌷😤
+I'm holding it extra tight now 🥺
+</pre><button type="button" class="copy">복사</button></div>
+<hr />
+<h2 id="ep093-the-empty-vase-amsterdam"><span class="ep">EP093</span>The Empty Vase (Amsterdam)</h2>
+<p>업로드 파일: <code>python3 tools/mix_bgm.py "영상/작업/&lt;원본&gt;.mp4" "음악/&lt;대표곡&gt;.mp3" --clean --day 93 --place Amsterdam --out "영상/EP093 · 빈 꽃병에 튤립을 꽂는 두부.mp4"</code></p>
+<h3 id="title_61">Title</h3>
+<div class="copybox"><pre>Will this tulip ever stay in the vase? 😣🌷 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="title-대체안-응원을-부르는-질문_61">Title (대체안: 응원을 부르는 질문)</h3>
+<div class="copybox"><pre>Can Tofu brighten up the empty vase? 🥺 #tofuworld
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="caption-youtube-description_61">Caption (YouTube description)</h3>
+<div class="copybox"><pre>Day 93. Amsterdam. 🌷
+
+My last evening in Amsterdam. There was an empty vase by the window, and it looked a little lonely. So I brought it a tulip.
+
+The tulip is heavy for my mouth. I aimed… and missed. Then the vase wobbled. 😳
+
+Did the tulip make it in? Watch till the end. There might be a little surprise by the vase, too. 👀
+
+One souvenir from every city, to take home to Seoul. 🏠 I'm not done yet.
+
+Where should I go next? Tell me a city ✈️
+
+TOFU WORLD — Small paws. Big world.
+Tofu is my real dog 🐶 His travels are made with AI — the real Tofu is in our Instagram Stories.
+
+#Shorts #TofuWorld #Amsterdam #DogTravel #CuteDog
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="pinned-comment_61">Pinned comment</h3>
+<div class="copybox"><pre>Day 93 ✅ Where should I go next? Tell me a city ✈️🌍
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="tiktok-instagram-caption_61">TikTok · Instagram caption</h3>
+<div class="copybox"><pre>Day 93 in Amsterdam. My last evening here, and one empty vase that needs a tulip 🥺🌷 Where should I go next?
+Tofu is my real dog 🐶 Travels made with AI.
+#TofuWorld #Amsterdam #DogTravel #CuteDog #Pomeranian
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="reply-ideas-두부-말투-답글-예시_61">Reply ideas (두부 말투 답글 예시)</h3>
+<div class="copybox"><pre>Ooh, that city sounds amazing! Adding it to my list 📝✈️
+Thank you for traveling with me all month 🥺🐾
+Goodbye Amsterdam, thank you for the flowers 🌷
+</pre><button type="button" class="copy">복사</button></div><p class="src">원본 <code>tofu-world/1월_제목캡션.md</code> · 페이지 생성 2026-12-09 23:18. 내용은 원본 마크다운을 고친 뒤 <code>tools/build_site.py</code>로 다시 만듭니다.</p></article></main><script>
+document.addEventListener('click',function(e){var b=e.target.closest('.copy');if(!b)return;
+var t=b.parentNode.querySelector('pre').innerText.replace(/\n$/,'');
+function ok(){b.textContent='복사됨';b.classList.add('done');setTimeout(function(){b.textContent='복사';b.classList.remove('done')},1400)}
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok)}
+else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();ok()}});
+(function(){var box=document.querySelector('.toc details');if(!box)return;
+var wide=matchMedia('(min-width:1120px)'),map={},heads=[],cur=null,wait=false;
+[].forEach.call(box.querySelectorAll('a'),function(a){map[decodeURIComponent(a.getAttribute('href').slice(1))]=a});
+[].forEach.call(document.querySelectorAll('.doc h2[id],.doc h3[id]'),function(h){if(map[h.id])heads.push(h)});
+if(!heads.length)return;
+function spy(){wait=false;var pick=heads[0],i;
+for(i=0;i<heads.length;i++){if(heads[i].getBoundingClientRect().top<=96)pick=heads[i];else break}
+if(pick===cur)return;cur=pick;
+[].forEach.call(box.querySelectorAll('.on,.open'),function(n){n.classList.remove('on','open')});
+var a=map[pick.id],li=a.parentNode;a.classList.add('on');
+while(li&&li.parentNode.parentNode!==box)li=li.parentNode.parentNode;
+if(li)li.classList.add('open');
+if(wide.matches){var y=a.offsetTop;if(y<box.scrollTop+8||y>box.scrollTop+box.clientHeight-48)box.scrollTop=Math.max(0,y-box.clientHeight/2)}}
+addEventListener('scroll',function(){if(!wait){wait=true;requestAnimationFrame(spy)}},{passive:true});
+box.addEventListener('click',function(e){if(e.target.closest('a')&&!wide.matches)box.open=false});
+spy()})();
+</script></body></html>

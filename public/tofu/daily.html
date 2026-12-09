@@ -1,0 +1,1493 @@
+<!doctype html><html lang="ko" class="locked"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="/drama/gate.css?v=3"><script src="/drama/gate.js?v=3"></script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@900&amp;text=TOFUWRLD%20&amp;display=swap">
+<title>일상컷 지침 · TOFU WORLD</title><style>
+:root{
+  /* 배치: 위쪽 메뉴 두 줄(묶음 → 그 묶음의 문서), 본문 한 단, 넓은 화면에서는 오른쪽에 이 페이지 목차.
+     색은 채널 배너에서 가져왔다: 바다의 청록, 두부의 노란 캐리어. */
+  --paper:#fff;--bg:#f4f8f8;--soft:#eaf1f1;--line:#dbe5e6;
+  --ink:#14262b;--body:#2c4046;--mute:#5d7176;
+  --sea:#0d6f7b;--sea-soft:#e1f0f1;--sun:#f5b921;--sun-soft:#fff5d6;
+  --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+  --brand:"Nunito",var(--font);
+  --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+  --bar:56px;--page:1128px;--rail:240px;--gap:48px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--bar) + 20px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--body);font:16px/1.75 var(--font);word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+a{color:var(--sea);text-underline-offset:3px;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--sea);outline-offset:2px;border-radius:6px}
+
+/* 위쪽 메뉴 1단: 이름과 묶음 */
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.93);-webkit-backdrop-filter:saturate(1.5) blur(10px);backdrop-filter:saturate(1.5) blur(10px);border-bottom:1px solid var(--line)}
+.bar{max-width:var(--page);margin:0 auto;padding:0 20px;height:var(--bar);display:flex;align-items:stretch;gap:28px}
+.brand{display:flex;align-items:center;gap:9px;flex:none;font:900 19px/1 var(--brand);letter-spacing:.01em;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand svg{display:block;flex:none}
+.groups{display:flex;gap:2px;min-width:0;overflow-x:auto;scrollbar-width:none}
+.groups::-webkit-scrollbar{display:none}
+.g{position:relative;display:flex;flex:none}
+.g>a{display:flex;align-items:center;gap:6px;padding:3px 14px 0;font-size:15px;font-weight:600;color:var(--mute);text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent}
+.g>a:hover{color:var(--ink)}
+.g>a:focus-visible{outline-offset:-4px}
+.g.on>a{color:var(--ink);font-weight:700;border-bottom-color:var(--sun)}
+.g>a i{font-style:normal;font-size:12px;font-weight:600;color:var(--mute);background:var(--soft);border-radius:999px;min-width:20px;padding:1px 6px;text-align:center;line-height:1.5}
+.drop{display:none;position:absolute;top:100%;left:0;min-width:210px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 18px 40px -18px rgba(20,38,43,.35)}
+.drop a{display:block;padding:8px 12px;border-radius:9px;font-size:14.5px;line-height:1.5;color:var(--body);text-decoration:none;white-space:nowrap}
+.drop a:hover{background:var(--bg);color:var(--ink)}
+.drop a.on{color:var(--sea);font-weight:700}
+@media (hover:hover) and (min-width:760px){.groups{overflow:visible}.g:hover .drop,.g:focus-within .drop{display:block}}
+
+/* 위쪽 메뉴 2단: 지금 묶음의 문서 */
+.sub{background:var(--bg);border-bottom:1px solid var(--line)}
+.sub .in{max-width:var(--page);margin:0 auto;padding:9px 20px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.sub .in::-webkit-scrollbar{display:none}
+.sub a{flex:none;padding:4px 13px;border-radius:999px;font-size:14px;font-weight:500;color:var(--mute);text-decoration:none;white-space:nowrap;border:1px solid transparent}
+.sub a:hover{color:var(--ink);background:var(--soft)}
+.sub a.on{color:var(--sea);font-weight:700;background:var(--paper);border-color:#bcd9dc}
+
+/* 본문 */
+.wrap{max-width:var(--page);margin:0 auto;padding:36px 20px 120px}
+.doc{position:relative;max-width:820px}
+.crumb{display:flex;gap:8px;align-items:center;font-size:13.5px;font-weight:600;color:var(--mute);margin:0 0 10px}
+.crumb a{color:var(--mute);text-decoration:none}.crumb a:hover{color:var(--sea)}
+.crumb span{color:#b3c2c5}
+h1,h2,h3,h4{color:var(--ink);text-wrap:balance}
+h1{font-size:33px;line-height:1.3;font-weight:800;letter-spacing:-.02em;margin:0 0 20px}
+h2{font-size:23px;line-height:1.4;font-weight:800;letter-spacing:-.015em;margin:60px 0 16px;padding-top:30px;border-top:1px solid var(--line)}
+h3{font-size:18px;line-height:1.5;font-weight:700;margin:38px 0 10px}
+h4{font-size:16px;font-weight:700;margin:24px 0 6px}
+h2+h3{margin-top:18px}
+p{margin:12px 0}
+strong{font-weight:700;color:var(--ink)}
+ul,ol{padding-left:22px;margin:12px 0}li{margin:5px 0}li::marker{color:#9db0b4}
+li>ul,li>ol{margin:4px 0}
+code{font:.86em var(--mono);color:#0a515a;background:var(--soft);border-radius:5px;padding:2px 6px}
+hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+blockquote{margin:18px 0;padding:10px 18px;background:var(--sun-soft);border-left:4px solid var(--sun);border-radius:0 12px 12px 0;color:var(--ink)}
+blockquote p{margin:4px 0}
+.ep{display:inline-block;font-size:.62em;font-weight:800;line-height:1;letter-spacing:.03em;font-variant-numeric:tabular-nums;color:var(--sea);background:var(--sea-soft);border-radius:6px;padding:.45em .6em;margin-right:.65em;vertical-align:.2em}
+.when{font-size:.62em;font-weight:600;letter-spacing:0;color:var(--mute);margin-left:.7em;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* 표 */
+.tw{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.6}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;font-weight:700;color:var(--mute);background:var(--bg);white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#f9fbfb}
+td code,.nw{white-space:nowrap}
+table.shots td:first-child{width:1%;white-space:nowrap;font-weight:700;color:var(--sea);font-variant-numeric:tabular-nums}
+table.shots td:last-child{width:9.5em;font-size:13.5px;color:var(--mute)}
+
+/* 복사 상자 */
+.copybox{position:relative;margin:10px 0 18px}
+.copybox pre{margin:0;font:14.5px/1.7 var(--font);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 92px 14px 16px;white-space:pre-wrap;word-break:break-word}
+.copy{position:absolute;top:9px;right:9px;font:700 13px/1.4 var(--font);color:var(--sea);background:var(--paper);border:1px solid #bcd9dc;border-radius:8px;padding:6px 14px;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.copy:hover,.copy.done{background:var(--sea);border-color:var(--sea);color:#fff}
+
+/* 이 페이지 목차: 좁은 화면에서는 제목 아래 접힌 상자, 넓은 화면에서는 오른쪽에 붙어 따라온다 */
+.toc{margin:0 0 30px}
+.toc summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none;font-size:14px;font-weight:700;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 16px}
+.toc summary::-webkit-details-marker{display:none}
+.toc summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:translateY(-2px) rotate(45deg)}
+.toc details[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.toc ol{list-style:none;margin:10px 0 0;padding:0;font-size:14px}
+.toc li{margin:0}
+.toc a{display:block;padding:5px 14px;line-height:1.45;color:var(--mute);text-decoration:none;border-left:2px solid var(--line)}
+.toc a:hover{color:var(--ink)}
+.toc a.on{color:var(--ink);font-weight:700;border-left-color:var(--sun)}
+.toc ol ol{display:none;margin:0;font-size:13px}
+.toc ol ol a{padding-left:26px}
+.toc li.open>ol{display:block}
+.toc li.open>a{color:var(--ink);font-weight:700}
+@media (min-width:1120px){
+  .doc{margin-right:calc(var(--rail) + var(--gap))}
+  .doc.wide{margin-right:0;max-width:none}
+  .toc{position:absolute;top:0;bottom:0;left:calc(100% + var(--gap));width:var(--rail);margin:0}
+  .toc details{position:sticky;top:calc(var(--bar) + 28px);max-height:calc(100vh - var(--bar) - 56px);overflow-y:auto;scrollbar-width:thin;padding-bottom:8px}
+  .toc summary{pointer-events:none;background:none;border:0;border-radius:0;padding:0 0 10px 16px;font-size:12.5px;color:var(--mute);letter-spacing:.04em}
+  .toc summary::after{display:none}
+  .toc ol{margin-top:0}
+}
+
+/* 콘티 그림 카드 */
+.sb{display:grid;grid-template-columns:repeat(auto-fill,minmax(146px,1fr));gap:20px 12px;margin:20px 0 26px}
+.shot{margin:0}
+.shot .fr{position:relative;border-radius:12px;overflow:hidden;line-height:0;box-shadow:0 0 0 1px rgba(20,38,43,.12),0 8px 18px -10px rgba(20,38,43,.4)}
+.shot svg{display:block;width:100%;height:auto}
+.shot .no{position:absolute;top:7px;left:7px;font-size:12px;font-weight:800;line-height:1;color:var(--ink);background:var(--sun);border-radius:999px;min-width:22px;padding:5px 6px;text-align:center}
+.shot .tag{position:absolute;top:7px;right:7px;font-size:11px;font-weight:600;line-height:1;color:#fff;background:rgba(20,38,43,.72);border-radius:6px;padding:4px 6px}
+.shot figcaption{padding:9px 2px 0;font-size:13px;line-height:1.55}
+.shot figcaption b{color:var(--ink);margin-right:6px;font-variant-numeric:tabular-nums}
+.shot figcaption em{font-style:normal;font-size:12px;font-weight:600;color:var(--sea)}
+.shot figcaption p{margin:3px 0 0;color:var(--body)}
+
+/* 첫 화면 */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.hero{display:block;width:100%;height:auto;aspect-ratio:4/1;object-fit:cover;border-radius:18px;background:#3d8a94}
+.lead{font-size:17px;line-height:1.7;color:var(--mute);margin:20px 0 0;max-width:42em}
+.hub section{margin-top:40px}
+.hub h2{display:flex;align-items:center;gap:14px;border:0;padding:0;margin:0 0 14px;font-size:14px;font-weight:700;letter-spacing:.02em;color:var(--mute)}
+.hub h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(252px,1fr));gap:12px}
+a.card{display:flex;flex-direction:column;gap:4px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;color:var(--ink);text-decoration:none;transition:border-color .15s,box-shadow .15s,transform .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--sea);box-shadow:0 14px 26px -18px rgba(13,111,123,.6);transform:translateY(-1px)}
+a.card b{font-size:16.5px;font-weight:700;line-height:1.45}
+a.card span{font-size:14px;line-height:1.6;color:var(--mute)}
+a.card.main{background:var(--sun-soft);border-color:#efd27a}
+a.card.main:hover,a.card.main:focus-visible{border-color:#d9a514;box-shadow:0 14px 26px -18px rgba(180,130,0,.7)}
+.src{margin-top:72px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+
+/* 잠금 화면(/drama/gate.css)을 이 사이트의 색으로 */
+#gate{background:var(--bg);color:var(--ink);font-family:var(--font)}
+#gate input{background:var(--paper);border-color:var(--line);color:var(--ink)}
+#gate button{background:var(--sea)}
+#gate input:focus-visible,#gate button:focus-visible{outline-color:var(--sea)}
+
+@media (max-width:720px){
+  .bar{padding:0 14px;gap:14px}.brand{font-size:17px}.g>a{padding:3px 10px 0;font-size:14.5px}.g>a i{display:none}
+  .sub .in{padding:8px 14px}.wrap{padding:26px 16px 90px}
+  h1{font-size:27px}h2{font-size:20.5px;margin-top:48px;padding-top:24px}h3{font-size:17px}
+  .hero{aspect-ratio:auto;height:150px;border-radius:14px}
+  th,td{padding:9px 11px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header class="top"><div class="bar"><a class="brand" href="/tofu/"><svg viewBox="0 0 20 25" width="17" height="21" aria-hidden="true"><rect x="6.4" y="1" width="7.2" height="6" rx="1.6" fill="none" stroke="#14262b" stroke-width="1.6"/><rect x="2" y="6" width="16" height="15.5" rx="3.2" fill="#f5b921" stroke="#14262b" stroke-width="1.5"/><path d="M7.2 9.5v8.5M12.8 9.5v8.5" stroke="#14262b" stroke-width="1.2" stroke-linecap="round" opacity=".4"/><circle cx="6" cy="23" r="1.5" fill="#14262b"/><circle cx="14" cy="23" r="1.5" fill="#14262b"/></svg>TOFU WORLD</a><nav class="groups" aria-label="문서 묶음"><div class="g"><a href="/tofu/captions-12.html">업로드<i>3</i></a><div class="drop"><a href="/tofu/captions-12.html">12월 제목·캡션</a><a href="/tofu/captions-1.html">1월 제목·캡션</a><a href="/tofu/upload.html">업로드 가이드</a></div></div><div class="g"><a href="/tofu/conti.html">콘티<i>2</i></a><div class="drop"><a href="/tofu/conti.html">2026년 12월 콘티</a><a href="/tofu/conti-2027-01.html">2027년 1월 콘티</a></div></div><div class="g on"><a href="/tofu/overview.html">기획·지침<i>6</i></a><div class="drop"><a href="/tofu/overview.html">채널 개요</a><a href="/tofu/guide.html">제작 지침</a><a href="/tofu/daily.html" class=on aria-current=page>일상컷 지침</a><a href="/tofu/plan.html">구성 기록·계획</a><a href="/tofu/longform.html">롱폼 계획</a><a href="/tofu/research.html">AI 동물 채널 조사</a></div></div><div class="g"><a href="/tofu/log-2026-12.html">제작 로그<i>1</i></a><div class="drop"><a href="/tofu/log-2026-12.html">2026년 12월 로그</a></div></div></nav></div></header>
+<nav class="sub" aria-label="기획·지침 문서"><div class="in"><a href="/tofu/overview.html">채널 개요</a><a href="/tofu/guide.html">제작 지침</a><a href="/tofu/daily.html" class=on aria-current=page>일상컷 지침</a><a href="/tofu/plan.html">구성 기록·계획</a><a href="/tofu/longform.html">롱폼 계획</a><a href="/tofu/research.html">AI 동물 채널 조사</a></div></nav>
+<main class="wrap"><article class="doc"><p class="crumb"><a href="/tofu/">TOFU WORLD</a><span>›</span>기획·지침</p><h1 id="tofu-daily-일상컷-이미지릴스-지침">TOFU DAILY 일상컷 이미지·릴스 지침</h1><nav class="toc" aria-label="이 페이지 목차"><details><summary>이 페이지 목차</summary><ol><li><a href="#기본-룩-사람처럼-지내는-진짜-아기-두부">기본 룩: 사람처럼 지내는 진짜 아기 두부</a></li><li><a href="#레퍼런스-네-장에서-읽은-것-첫-묶음">레퍼런스 네 장에서 읽은 것 (첫 묶음)</a></li><li><a href="#이-포맷의-문법">이 포맷의 문법</a></li><li><a href="#여행편과-다른-점">여행편과 다른 점</a></li><li><a href="#사람-같은-두부">사람 같은 두부</a></li><li><a href="#주제를-받으면-하는-일">주제를 받으면 하는 일</a></li><li><a href="#이미지-프롬프트">이미지 프롬프트</a></li><li><a href="#사진-묶음-45-네-장">사진 묶음 (4:5, 네 장)</a></li><li><a href="#두-번째-유형-작은-두부-넓은-풍경">두 번째 유형: 작은 두부, 넓은 풍경</a></li><li><a href="#릴스">릴스</a></li><li><a href="#예시-세-주제">예시 세 주제</a></li><li><a href="#검수">검수</a></li><li><a href="#생성-교훈">생성 교훈</a></li><li><a href="#쓰지-않는-것">쓰지 않는 것</a></li><li><a href="#시험-계획">시험 계획</a></li><li><a href="#정하지-않은-것">정하지 않은 것</a></li><li><a href="#주제-은행">주제 은행</a></li></ol></details></nav><script>(function(){var d=document.querySelector('.toc details'),m=matchMedia('(min-width:1120px)');function s(){d.open=m.matches}s();m.addEventListener&&m.addEventListener('change',s)})();</script>
+<p>사람처럼 옷을 입고 출근하고, 장을 보고, 버스를 기다리는 두부의 일상 사진과 릴스를 만드는 지침입니다. 제작자가 주제 하나를 던지면 Claude가 이 문서의 순서대로 이미지 프롬프트와 릴스 프롬프트를 씁니다.</p>
+<p>2026-12-09 제작자 제안으로 만들었습니다("이런 이미지들이 수요가 있는 것 같아서 테스트해 보고 싶다"). 지금은 <strong>시험 단계</strong>입니다. 같은 날 DAILY001~008을 뽑았고, 거기서 배운 것은 「생성 교훈」에 있습니다. 생성해 보고 틀린 곳은 이 문서를 고칩니다.</p>
+<blockquote>
+<p><strong>기본 룩은 「사람처럼 지내는 진짜 아기 두부」 사진입니다(2026-12-09 제작자 결정).</strong> 바로 아래 「기본 룩」 절이 이 문서의 다른 모든 절보다 앞섭니다. 아래 절들의 몸 묘사(「사람 같은 두부」, 짧고 통통한 두 발 동물, 캐릭터 룩)와 부딪치면 「기본 룩」을 따릅니다. 옷장, 생활 디테일, 맺음 문단, 생성 교훈은 그대로 씁니다.</p>
+</blockquote>
+<p>같은 날 제작자가 세 가지를 정했습니다.</p>
+<ul>
+<li><strong>이름은 TOFU DAILY입니다.</strong></li>
+<li><strong>TOFU WORLD 계정에 함께 올립니다.</strong> ~~여행편의 두부와 다른 캐릭터로 보이더라도 어느 쪽이 반응이 큰지 보고, 반응이 큰 쪽으로 방향을 잡습니다.~~ (아래 줄로 바뀜)</li>
+<li><strong>★DAILY의 두부는 여행하는 두부와 같은 두부입니다(2026-12-09 제작자 결정).</strong> 여행 사이의 쉬는 날이거나 두부의 상상입니다. 성격은 여행편과 같습니다 — 예의 바르고 성실하고, 작지만 포기하지 않습니다(<a href="guide.html"><code>PRODUCTION_GUIDE.md</code></a> 「두부의 성격」). 시청자가 한 두부와 관계를 쌓게 하려는 것입니다(「시청자와 관계를 맺습니다」).<ul>
+<li><strong>쉬는 날</strong> — 평범한 일상(엘리베이터에서 졸기, 햄버거, 러닝머신). 캡션은 두부의 1인칭이고 <code>Day off.</code>로 시작해도 됩니다.</li>
+<li><strong>상상</strong> — 성격과 다른 모습(일진, 양아치, 회사원 두부)은 두부가 꾸는 꿈이나 공상으로 씁니다. 캡션에서 밝힙니다: <code>Tofu's daydream: ...</code>, <code>In my dreams, I'm the toughest guy on the block.</code> 실제의 두부는 남을 위협하거나 물건을 망가뜨리지 않습니다.</li>
+<li><strong>마지막 줄</strong> — 영상과 같이 진짜 두부를 밝힙니다: <code>Tofu is my real dog 🐶 These pictures are made with AI.</code></li>
+</ul>
+</li>
+<li><strong>유형은 정해 두지 않습니다.</strong> "꼭 넓은 풍경 같은 것을 해 달라는 게 아니라 두부로 다양한 이미지를 만들어 보고 싶다." 이 문서의 「일상컷」과 「작은 두부, 넓은 풍경」은 틀이 아니라 예시입니다. 주제의 느낌(힙한, 포근한, 쓸쓸한, 신나는)에 맞춰 두부의 자세, 옷의 유무, 화면 속 크기, 사진의 룩을 그때마다 정합니다. 어느 이미지든 지키는 것은 네 가지입니다: 진짜 아기 강아지일 것, 사람의 자세일 것, 사람 옷을 작게 줄인 옷일 것, 웃길 것. 자세, 옷, 앵글, 분위기는 매번 바꿉니다(「기본 룩」).</li>
+<li><strong>친구 고양이 우니(UNI)</strong> — 제작자가 캐스팅 스튜디오에 등록한 회색 실버 태비 스코티시 폴드 고양이입니다(접힌 귀, 큰 호박색 눈, 통통한 몸). 캔버스 참조 노드는 <code>UNI · 전신 이미지</code> (<code>i-4BH6Ddt7Ok</code>)입니다. 캐스팅 스튜디오의 카드 이름은 MCP로 바꿀 수 없어 아직 「새 캐릭터」이고(<code>ed2e012b…</code>), 캔버스의 그룹 이름도 MCP로 바꿀 수 없습니다. 둘 다 제작자가 웹에서 <code>UNI</code>로 바꿉니다.</li>
+<li><strong>(지난 결정) 사람처럼 보이게 하라는 뜻은 아닙니다(2026-12-09 제작자 정정).</strong> 바로 아래 줄(「사람 같은 느낌」)을 쓴 뒤 제작자가 고쳐 말했습니다: 의인화라고 했다고 사람같이 보여 달라는 것이 아니다. 원하는 것은 <strong>두 발로 서고, 배가 볼록 나온, 짧고 통통한 귀여운 동물</strong>입니다. 프롬프트에 <code>like a person</code>, <code>behaves like a small person</code> 같은 말을 넣지 않습니다. DAILY001 다시 뽑은 판이 사람 몸에 강아지 머리를 얹은 모습이 된 것도 이 말과 헐렁한 바지 때문으로 봅니다(추정). 아래 「사람 같은 두부」 절은 옷, 자세, 하는 일의 예로만 보고, 몸에 대한 지시는 이 줄을 따릅니다.</li>
+<li><strong>프롬프트는 짧게 씁니다.</strong> 제작자가 "짧고 귀여운" 프롬프트를 원했습니다. 사진 룩 한 줄, 누가 무엇을 하는지 두세 줄, 몸(두 발, 짧고 통통함, 볼록한 배) 한 줄, 맺음 한 줄이면 됩니다. 이 문서의 긴 고정 문단은 문제가 생긴 곳을 고칠 때 필요한 문장만 가져다 씁니다.</li>
+<li><strong>(지난 결정, 「기본 룩」으로 바뀜) 두부는 사람 같은 느낌이어야 합니다.</strong> 담요에 싸인 진짜 강아지 모습(DAILY002 옛 판)을 보고 한 말입니다. 그 뒤 제작자가 진짜 강아지가 사람 같은 행동 하나를 하는 사진을 기준으로 골랐으므로, 지금은 옷과 자세보다 「행동 하나」로 사람 같음을 냅니다. 어떤 주제든 두부는 옷을 입고, 사람의 자세로, 사람이 하는 일을 합니다(아래 「사람 같은 두부」). 옷 없이 네 발인 강아지 사진은 TOFU DAILY의 기본이 아닙니다.</li>
+<li><strong>지금은 이미지만 만듭니다.</strong> Instagram 피드에 사진으로 올립니다. 릴스(영상)는 만들지 않으며, 아래 「릴스」 절은 나중에 쓸 때를 위해 남겨 둡니다.</li>
+</ul>
+<p>여행편(<a href="guide.html"><code>PRODUCTION_GUIDE.md</code></a>)과는 문법이 다릅니다. 여행편의 규칙(이야기 세 단계, 결과 얼굴, 샷 2~3초)은 이 포맷에 적용하지 않습니다. 차이는 아래 「여행편과 다른 점」에 있습니다.</p>
+<h2 id="기본-룩-사람처럼-지내는-진짜-아기-두부">기본 룩: 사람처럼 지내는 진짜 아기 두부</h2>
+<p>2026-12-09 제작자가 캐릭터 그림(DAILY005, DAILY007)을 보고 "이런 애니 느낌은 아니다"라고 하며 레퍼런스 네 장을 다시 보여 주었고, 그 느낌으로 두부의 일상을 뽑도록 정했습니다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>레퍼런스</th>
+<th>무엇이 보이나</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>샤워 부스에서 노래하는 강아지</td>
+<td>흠뻑 젖은 진짜 아기 몰티즈가 두 발로 서서 샤워기를 마이크처럼 듦. 문간에서 내려다본 폰 사진, 욕실 조명 그대로</td>
+</tr>
+<tr>
+<td>이불 속 노트북 강아지</td>
+<td>이불을 뒤집어쓴 진짜 아기 강아지가 두 앞발로 컵을 듦. 비 오는 밤 창, 스탠드 불빛, 폰 플래시 느낌</td>
+</tr>
+<tr>
+<td>패딩 입고 출근하는 강아지</td>
+<td>진짜 아기 골든 리트리버가 패딩과 백팩 차림으로 두 발로 서서 주머니에 앞발을 넣음. 낙엽 진 보도, 낮은 시점</td>
+</tr>
+<tr>
+<td>횡단보도의 눈사람 피규어</td>
+<td>진짜 동물이 아니라 손바닥만 한 피규어를 눈 오는 횡단보도에 놓고 찍음. 다른 갈래(아래)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="여섯-가지">여섯 가지</h3>
+<ol>
+<li><strong>두부는 진짜 아기 강아지입니다.</strong> 짜리몽땅함은 몸을 줄이거나 동그랗게 왜곡해서가 아니라 아기 강아지라서 나옵니다. 프롬프트는 <code>a tiny puppy version of TOFU … a real baby Pomeranian with real fluffy cream-white fur and the same face</code>로 씁니다. <code>two heads tall</code>, <code>a round ball</code>, <code>chubby character</code>, <code>big glossy eyes</code>처럼 몸과 눈을 꾸미는 말을 쓰면 렌더나 캐릭터가 됩니다(DAILY005, DAILY007). 우니는 <code>a tiny kitten version of UNI … a real baby Scottish Fold kitten</code>입니다.</li>
+<li><strong>자세는 사람의 자세이고, 매번 다릅니다.</strong> 레퍼런스에서 가져오는 것은 「강아지가 하지 않을 사람의 자세」라는 형태뿐입니다. 두 발로 서서 주머니에 앞발 넣기, 두 앞발로 컵 들기, 샤워기 마이크로 노래하기처럼 처음 보는 사람이 「강아지가 사람처럼 ○○하고 있다」고 읽을 수 있으면 됩니다. 엎드리기, 눕기, 앉아서 올려다보기처럼 강아지가 원래 하는 자세만으로는 안 됩니다(DAILY008). 아래 「자세」 표에서 고르거나 주제에 맞게 새로 만듭니다.</li>
+<li><strong>옷은 사람 옷을 작게 줄인 것이고, 매번 다릅니다.</strong> 소매에 앞다리를 넣고 입은 사람 옷입니다. 등에 얹는 반려견 패딩이나 하네스 달린 옷은 강아지 용품으로 보입니다(DAILY008). 아래 「옷」 표에서 고릅니다. 긴 바지는 다리를 사람처럼 길게 만듭니다. 바지는 아래 「웃겨야 합니다」의 웃음 장치로만 씁니다.</li>
+<li><strong>앵글과 구도는 매번 다릅니다.</strong> 얼굴이 꼭 가운데에 크게, 정면일 필요는 없습니다. 옆얼굴, 뒤에서 돌아보는 모습, 위에서 내려다보기, 바닥에서 올려다보기, 멀리서 작게, 앞발만 가까이. 자세가 읽히는 앵글이면 됩니다.</li>
+<li>
+<p><strong>분위기와 빛도 매번 다릅니다.</strong> 스탠드 불빛의 밤, 햇살 드는 아침, 흐린 오후, 형광등 아래, 비 오는 거리, 눈 오는 날, 폰 플래시. 노이즈와 낮은 대비는 그 기분이 필요할 때만 생성 뒤 <code>python3 tools/daily_grain.py "데일리/DAILY### · 제목.png" --look 노이즈|아날로그|흑백 --strength 약|보통|강</code>으로 입힙니다. <strong>아날로그는 이 도구로 내지 않습니다.</strong> 제작자가 "아날로그"라고 할 때는 디지털 노이즈를 덮은 사진이 아니라 <strong>진짜 필름 카메라로 찍은 사진</strong>입니다(2026-12-09 제작자: "아날로그 하라고 해서 이런 노이즈를 하라는 건 아닌데"). 프롬프트에 찍은 카메라를 적어 생성 단계에서 냅니다 — 예 <code>Shot by a friend on a cheap disposable film camera with its built-in flash … a real scanned 35mm film photo with soft focus, warm flash fall-off, muted film colours, natural film grain</code>. 흑백이면 <code>black-and-white film photo</code>. 도구의 <code>--look 아날로그</code>·<code>흑백</code>은 제작자가 따로 원할 때만 씁니다.</p>
+</li>
+<li>
+<p><strong>눈을 동그랗게 뜰 필요가 없습니다.</strong> 두부도 우니도 반쯤 감긴 눈, 졸린 눈, 심드렁한 눈이 기본에 가깝습니다(2026-12-09 제작자: "눈을 너무 동그랗게 뜰 필요는 없어, 레퍼런스는 반쯤 눈 감은 모습이기도 하고 졸려 보이기도 하고"). 크고 동그랗게 뜬 눈은 놀람이 필요한 장면에만 씁니다. 눈을 따로 적지 않으면 참조 사진의 동그란 눈으로 돌아가므로, 장면마다 눈을 한 구절로 정합니다 — <code>sleepy heavy-lidded eyes</code>, <code>half-closed bored eyes</code>, <code>drowsy eyes barely open</code>, 못된 장면은 <code>heavy-lidded half-closed eyes … in a sneer</code>(DAILY022). 예전 규칙(「눈은 뜨고, 졸림은 자세로」, DAILY002)은 이 룩에서는 쓰지 않습니다.</p>
+</li>
+</ol>
+<h3 id="웃겨야-합니다-2026-12-09-제작자-지시">웃겨야 합니다 (2026-12-09 제작자 지시)</h3>
+<p>DAILY009(빨래방에서 책 읽기)를 보고 제작자가 "뭔가 웃긴 느낌이 없다, 웃긴 이미지가 되어야 한다"며 두 장을 더 보여 주었습니다. 길에서 군고구마를 입에 밀어 넣는 아기 강아지(짧은 패딩 아래 배가 삐져나오고 바지가 흘러내림), 회사 화장실 변기에 앉아 셔츠와 넥타이 차림으로 얼굴을 앞발에 묻은 강아지(문틈으로 찍힘)입니다. 단정하게 사람 일을 하는 강아지는 귀엽지만 웃기지 않습니다. 웃음은 아래 네 가지에서 나옵니다. 한 장에 두 가지 이상 넣습니다.</p>
+<ol>
+<li><strong>사람이 매일 하는 평범한 일을 아무렇지 않게 합니다.</strong> 지하철에서 콜라 마시기, 햄버거 가게에서 햄버거 먹기, 길에서 군고구마 사 먹기, 운동하다 퍼지기, 회의 중 졸기. 웃음은 「아기 강아지가 이걸 너무 당연하게 하고 있다」에서 나옵니다. 상자에 끼거나 만원 지하철에 끼는 것처럼 곤란에 빠진 장면은 쓰지 않습니다(2026-12-09 제작자: "택배 상자에 낀, 출근 지하철에 끼인 이런 거 말고").</li>
+<li><strong>옷이 몸에 안 맞습니다.</strong> 짧은 윗도리 아래로 동그란 배가 삐져나오고, 바지가 엉덩이에서 흘러내리고, 넥타이가 비뚤어지고, 소매가 남아 앞발이 안 보입니다. 아기 강아지의 볼록한 배가 웃음의 절반입니다.</li>
+<li><strong>몰래 찍힌 시점입니다.</strong> 문틈, 칸막이 너머, 지나가다 찍은 길 사진, 친구가 몰래 찍은 사진. 두부는 찍히는 줄 모르거나, 들킨 순간 멈춰 있습니다. 화질이 조금 낮고 구도가 기울어도 됩니다.</li>
+<li><strong>사람의 감정이 몸짓 하나로 보입니다.</strong> 얼굴을 앞발에 묻기, 허공을 보며 넋 놓기, 입에 가득 물고 우물거리기, 털썩 주저앉기. 표정은 한 구절로 정합니다(참조의 웃는 얼굴로 돌아가지 않게).</li>
+</ol>
+<p>바지는 웃음 장치로만 씁니다: 흘러내리거나, 무릎까지 내려가거나, 짧은 반바지. 다리 끝까지 반듯하게 내려오는 긴 바지는 다리를 사람처럼 길게 만듭니다(DAILY001 다시 뽑은 판).</p>
+<p>뽑기 전에 공감 한 줄을 먼저 씁니다(「운동 시작 5분 째의 나」, 「회사 화장실이 유일한 휴식인 나」). 한 줄이 웃기지 않으면 사진도 웃기지 않습니다.</p>
+<h3 id="작고-아기자기하게-2026-12-09-제작자-지시">작고 아기자기하게 (2026-12-09 제작자 지시)</h3>
+<p>DAILY010을 보고 제작자가 "조금 더 아기자기하고 작았으면 좋겠다"고 했습니다. DAILY010은 두부가 화면을 꽉 채우고 배를 크게 부풀려 묵직해 보였습니다. 같은 장면을 작게 다시 뽑은 DAILY011을 보고 제작자가 "비슷한 느낌으로 더"를 요청했으므로 이것이 기준입니다.</p>
+<ul>
+<li><strong>생후 두 달 아기 강아지로 씁니다.</strong> <code>a tiny two-month-old puppy version of TOFU … a real baby Pomeranian puppy with soft fluffy puppy fur and the same face</code>.</li>
+<li><strong>곁의 물건과 키를 견줍니다.</strong> <code>no taller than the water bottle beside him</code>, <code>only his head and shoulders rise above the table</code>, <code>slippers bigger than him</code>. 사람 크기의 물건이 두부를 둘러싸게 합니다.</li>
+<li><strong>몇 걸음 물러나 찍습니다.</strong> 두부가 화면을 꽉 채우지 않고 주변 공간이 함께 보이게 합니다.</li>
+<li><strong>옷과 소품도 <code>tiny</code>로 씁니다.</strong> 볼록한 배는 크게 부풀리지 않고 짧은 옷 아래로 살짝 나오는 정도입니다.</li>
+</ul>
+<p><strong>같은 느낌이 반복되지 않게 합니다(2026-12-09 제작자 지시).</strong> 뽑을 때마다 자세, 옷, 앵글, 분위기 네 가지를 로그에 적고, 직전 세 장과 네 가지 모두 겹치지 않게 고릅니다.</p>
+<p>시선은 정하지 않습니다. 렌즈를 봐도 되고 하는 일에 빠져 있어도 됩니다. 참조 이미지의 두부가 혀를 내밀고 웃는 얼굴이라, 감정이 중요한 장면(시무룩, 졸림, 신남)은 표정을 한 구절로 정합니다(DAILY005).</p>
+<blockquote>
+<p>이 절의 2~5번은 같은 날 두 번 고쳤습니다. 처음에는 「폰 스냅의 흠과 노이즈」를 핵심으로 보았고(DAILY008), 다음에는 「가운데에 크게, 정면 얼굴, 따뜻한 빛」으로 좁혔습니다. 제작자가 "중요한 건 자세랑 옷이다. 다양한 자세, 다양한 옷, 얼굴 앵글도 다양하게. 분위기도. 형태만 이런 느낌"이라고 해서 지금처럼 고쳤습니다.</p>
+</blockquote>
+<h3 id="자세">자세</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th class="nw">갈래</th>
+<th>자세</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="nw">서기</td>
+<td>두 발로 서서 주머니에 앞발 넣기, 벽에 어깨를 기대고 서기, 까치발로 서서 무언가에 앞발 뻗기</td>
+</tr>
+<tr>
+<td class="nw">걷기</td>
+<td>두 발로 걸으며 장바구니 들기, 우산 쓰고 걷다 뒤돌아보기, 백팩 끈을 두 앞발로 잡고 걷기</td>
+</tr>
+<tr>
+<td class="nw">앉기</td>
+<td>의자에 등 기대고 앉아 다리 늘어뜨리기, 벤치에 앉아 책 펴 들기, 바닥에 책상다리로 앉기</td>
+</tr>
+<tr>
+<td class="nw">들기</td>
+<td>두 앞발로 머그 감싸 들기, 한쪽 앞발로 전화기를 귀에 대기, 두 앞발로 제 몸만 한 상자 끌어안기</td>
+</tr>
+<tr>
+<td class="nw">하기</td>
+<td>샤워기 마이크로 노래하기, 노트북 자판 두드리기, 거울 앞에서 목도리 고쳐 매기, 이불을 뒤집어쓰고 앉기</td>
+</tr>
+<tr>
+<td class="nw">기대기</td>
+<td>턱을 앞발에 괴고 창밖 보기, 책상에 엎어져 조는 사람 자세, 소파 팔걸이에 팔 걸치기</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="옷">옷</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th class="nw">갈래</th>
+<th>옷</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="nw">겉옷</td>
+<td>후드와 주머니가 있는 패딩, 더플코트, 데님 재킷, 트렌치코트, 노란 우비, 바시티 재킷</td>
+</tr>
+<tr>
+<td class="nw">윗옷</td>
+<td>큰 후드 티, 케이블 니트, 줄무늬 긴팔 티, 카디건, 플리스, 체크 셔츠</td>
+</tr>
+<tr>
+<td class="nw">집</td>
+<td>큰 잠옷 윗도리, 목욕 가운, 뒤집어쓴 이불, 수건을 머리에 두름</td>
+</tr>
+<tr>
+<td class="nw">일</td>
+<td>셔츠와 넥타이, 앞치마, 작업 조끼, 카디건과 사원증 줄</td>
+</tr>
+<tr>
+<td class="nw">더하는 것</td>
+<td>목도리, 백팩, 크로스백, 에코백, 장갑, 털 귀마개</td>
+</tr>
+</tbody>
+</table></div>
+<p>옷은 털보다 어둡거나 색이 있는 것으로 고르고(「옷장」), 머리에는 되도록 씌우지 않습니다(둥근 머리와 귀가 두부의 표시입니다).</p>
+<h3 id="틀">틀</h3>
+<p>짧게 씁니다. 두 문단이면 됩니다.</p>
+<div class="copybox"><pre>Real photo of a tiny puppy version of TOFU from the reference image, a real baby Pomeranian with real fluffy cream-white fur and the same face, [사람의 자세 하나]. He wears [사람 옷을 작게 줄인 것, 소매에 앞다리], [소품 한두 개], [표정 한 구절]. [앵글과 거리 한 구절].
+
+[장소와 생활 디테일 한두 개], [빛과 분위기 한 구절]. No text, no logos, no border.
+</pre><button type="button" class="copy">복사</button></div>
+<ul>
+<li>우니와 함께면 참조를 둘 다 걸고 <code>TOFU from the first reference image</code>, <code>UNI from the second reference image</code>로 나눕니다(DAILY003).</li>
+<li>배가 보이는 자세(누움, 뒤집기)는 <code>his lower belly hidden under fluffy fur</code>처럼 아랫배를 가립니다(DAILY006).</li>
+<li>노트북, 태블릿, 헤드폰은 실제 제품 생김새로 나오기 쉬우니 색과 모양을 바꿔 씁니다(<code>a chunky pastel-coloured laptop</code>, DAILY004).</li>
+</ul>
+<h3 id="쓰지-않는-말-이-룩에서">쓰지 않는 말 (이 룩에서)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쓰지 않는 말</th>
+<th>이유</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>animated feature film</code>, <code>CG</code>, <code>character</code>, <code>plush toy</code></td>
+<td>캐릭터 그림이 됩니다(DAILY007)</td>
+</tr>
+<tr>
+<td><code>two heads tall</code>, <code>a round fluffy ball</code>, <code>chubby and round with big heads</code></td>
+<td>몸을 왜곡해 렌더가 됩니다(DAILY005)</td>
+</tr>
+<tr>
+<td><code>cinematic</code>, <code>masterpiece</code>, <code>8k</code></td>
+<td>매끈한 AI 그림의 질감이 됩니다</td>
+</tr>
+<tr>
+<td><code>dog coat</code>, <code>dog jacket</code>, <code>harness</code></td>
+<td>반려견 용품이 되어 사람 같은 느낌이 사라집니다(DAILY008)</td>
+</tr>
+<tr>
+<td><code>like a person</code>, <code>anthropomorphic</code></td>
+<td>사람 몸에 강아지 머리가 붙습니다(DAILY001 다시 뽑은 판)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="다른-갈래-미니어처-피규어">다른 갈래: 미니어처 피규어</h3>
+<p>레퍼런스 네 번째 장처럼 두부를 손바닥만 한 피규어(레진이나 펠트 인형)로 만들어 실제 풍경에 놓고 찍는 사진입니다. 작은 피사체와 넓은 실제 풍경, 흐리고 대비 낮은 색, 눈 노이즈가 특징입니다. 진짜 강아지 사진과 섞지 않고 따로 씁니다. 아직 뽑아 보지 않았습니다.</p>
+<h2 id="레퍼런스-네-장에서-읽은-것-첫-묶음">레퍼런스 네 장에서 읽은 것 (첫 묶음)</h2>
+<p>제작자가 보여 준 네 장(2026-12-09)입니다. 계정이 다르고 동물도 다른데 같은 틀을 씁니다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>장면</th>
+<th>옷과 소품</th>
+<th>사진의 룩</th>
+<th>보는 사람이 느끼는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>마트에서 카트를 미는 강아지</td>
+<td>뒤로 쓴 검은 캡, 케이블 니트, 청바지, 캔버스 토트백</td>
+<td>형광등 아래 스냅. 앞쪽 카트의 채소가 흐리게 걸림</td>
+<td>퇴근하고 장 보는 나</td>
+</tr>
+<tr>
+<td>사무실 책상에서 머그를 든 오리</td>
+<td>흰 헤드폰, 짙은 니트</td>
+<td>블라인드로 들어오는 오후 햇살. 뒤의 동료는 흐림</td>
+<td>일하다 커피 한 모금 하는 나</td>
+</tr>
+<tr>
+<td>밤 버스 정류장에서 이어폰을 나눠 낀 두 마리</td>
+<td>후드 달린 패딩, 백팩, 줄 이어폰</td>
+<td>낡은 디카로 멀리서 찍은 듯한 저화질, 노이즈</td>
+<td>좋아하는 사람과 집에 가는 길</td>
+</tr>
+<tr>
+<td>해 질 녘 횡단보도를 건너는 흰 강아지</td>
+<td>회색 후드 세트, 은색 헤드폰, 작은 흰 가방</td>
+<td>필름 카메라 직접 플래시. 행인은 흔들림</td>
+<td>음악 들으며 퇴근하는 나</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="이-포맷의-문법">이 포맷의 문법</h2>
+<ol>
+<li><strong>사건이 아니라 사이 순간을 찍습니다.</strong> 네 장 모두 무언가를 해내는 장면이 아니라 가는 중, 기다리는 중, 하다가 멈춘 중입니다. 보는 사람이 "저거 나다"라고 느끼는 순간은 대개 이런 사이 순간입니다.</li>
+<li><strong>한 장에 기분 하나.</strong> 사진 한 장이 한 문장으로 읽혀야 합니다(「월요일 아침, 서서 조는 출근길」). 한 문장으로 쓸 수 없으면 프롬프트를 쓰지 않습니다.</li>
+<li><strong>진지할수록 귀엽습니다.</strong> (「기본 룩」에서는 렌즈를 올려다봐도 됩니다.) 두부는 카메라를 보며 웃지 않습니다. 자기 일에 빠져 있고, 표정은 담담하거나 졸립니다. 혀를 내밀거나 포즈를 잡으면 광고 사진처럼 보입니다.</li>
+<li><strong>옷은 오늘 누가 실제로 입고 나갈 옷입니다.</strong> 코스튬이 아니라 평소 옷입니다. 옷 두세 가지에 소품 한두 개, 색은 차분한 색에 포인트 하나입니다.</li>
+<li><strong>누가 찍은 사진인지가 정해져 있습니다.</strong> 친구가 필름 카메라로, 지나가던 사람이 낡은 디카로 찍은 사진입니다. 카메라 종류와 빛을 구체적으로 정하고, 흔들림, 노이즈, 삐뚠 구도 같은 흠을 일부러 넣습니다. 매끈하고 완벽하면 AI 그림으로 보입니다.</li>
+<li><strong>세상은 사람 크기, 두부는 작게.</strong> 손잡이는 높고 횡단보도는 넓습니다. <em>Small paws. Big world.</em>를 여기서도 씁니다.</li>
+<li><strong>주변 사람은 아무도 신경 쓰지 않습니다.</strong> 사람은 흐리게, 어깨 아래로 잘려서, 제 갈 길을 갑니다. 옷 입은 강아지가 당연한 세상이라는 것이 이 포맷의 유머입니다.</li>
+</ol>
+<h2 id="여행편과-다른-점">여행편과 다른 점</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th class="nw"></th>
+<th>여행편 (TOFU WORLD 쇼츠)</th>
+<th>일상컷 (이 문서)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="nw">두부의 몸</td>
+<td>네 발로 걷는 진짜 강아지. 옷은 소품 정도</td>
+<td>진짜 아기 강아지가 사람 같은 행동 하나를 함</td>
+</tr>
+<tr>
+<td class="nw">담는 것</td>
+<td>원함 → 시도 → 결과의 이야기</td>
+<td>기분 하나가 담긴 사이 순간</td>
+</tr>
+<tr>
+<td class="nw">시선</td>
+<td>마지막 샷은 카메라를 3초 이상 봄</td>
+<td>정하지 않음(렌즈를 올려다봐도 됨)</td>
+</tr>
+<tr>
+<td class="nw">결과물</td>
+<td>15~30초 영상 한 편</td>
+<td>사진 4장 묶음(4:5)과 5~12초 릴스</td>
+</tr>
+<tr>
+<td class="nw">화면</td>
+<td>깨끗한 실사 영상</td>
+<td>폰으로 찍은 바랜 스냅 사진</td>
+</tr>
+<tr>
+<td class="nw">글자</td>
+<td>화면에 글자 없음</td>
+<td>릴스 위에 공감 한 줄을 앱에서 얹음</td>
+</tr>
+<tr>
+<td class="nw">제작 순서</td>
+<td>콘티 → 영상 프롬프트 → 영상</td>
+<td>주제 → 이미지 → 고른 이미지를 영상으로</td>
+</tr>
+</tbody>
+</table></div>
+<p>두부의 성격은 그대로입니다. 작지만 제 몫을 다하고, 다정하고, 담담합니다. 남의 것을 빼앗거나 짜증을 내는 모습은 쓰지 않습니다.</p>
+<h2 id="사람-같은-두부">사람 같은 두부</h2>
+<blockquote>
+<p>지난 방식입니다. 몸에 대한 문장(인형 비율, 두 발로 선 작은 사람)은 「기본 룩」으로 바뀌어 쓰지 않습니다. 옷, 자세, 하는 일의 예만 참고합니다.</p>
+</blockquote>
+<p>2026-12-09 제작자 지시입니다("조금 더 사람 같은 느낌이어야 해. 두부가"). 사람 같은 느낌은 아래 세 가지에서 나오고, 셋을 함께 씁니다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th class="nw"></th>
+<th>어떻게</th>
+<th>예</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="nw">옷</td>
+<td>사람이 그 자리에서 입을 옷을 입습니다</td>
+<td>큰 니트 스웨터, 패딩, 두꺼운 양말</td>
+</tr>
+<tr>
+<td class="nw">자세</td>
+<td>사람이 앉고 서는 대로 앉고 섭니다</td>
+<td>소파에 등을 기대고 다리를 앞으로 뻗고 앉음, 책상 의자에 앉음, 벽에 기대어 섬</td>
+</tr>
+<tr>
+<td class="nw">하는 일</td>
+<td>앞발을 손처럼 써서 사람이 하는 일을 합니다</td>
+<td>두 앞발로 머그를 감싸 쥠, 책장을 넘김, 가방 끈을 잡음, 우산을 듦</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>몸은 사람처럼 늘이지 않습니다.</strong> 사람처럼 행동해도 몸의 비율은 인형입니다: 큰 둥근 머리, 짧고 둥근 몸통, 짧고 통통한 다리. DAILY001은 두 발로 세웠더니 다리가 길고 홀쭉해졌습니다. 고정 문단에 아래 문장을 넣습니다.</p>
+<div class="copybox"><pre>He behaves like a small person, but his body keeps the proportions of a plush toy: a big round head, a short round torso and short stubby legs. He has furry paws, not human hands, and a dog's face, not a human face.
+</pre><button type="button" class="copy">복사</button></div>
+<ul>
+<li><strong>앉은 자세가 가장 안전합니다.</strong> 다리가 앞으로 뻗어 짧게 보이고 몸이 둥글게 나옵니다. 서 있는 장면은 긴 겉옷이 다리를 덮게 하거나 허리 위만 보이는 거리로 찍습니다.</li>
+<li><strong>얼굴은 강아지 그대로입니다.</strong> 사람 표정을 짓지 않습니다. ~~크고 둥근 눈은 뜨고 있습니다.~~ (12-09 바뀜: 반쯤 감긴 졸린 눈이 기본에 가깝습니다. 「기본 룩」 6번)</li>
+</ul>
+<h2 id="주제를-받으면-하는-일">주제를 받으면 하는 일</h2>
+<p>제작자가 주제를 던지면(예: 「월요일 출근」, 「비 오는 날」) Claude는 아래 순서로 정하고, 정한 것을 그대로 답에 적습니다.</p>
+<ol>
+<li><strong>공감 한 줄을 씁니다.</strong> 「언제, 어디서, 무엇을 하는 중인 나」 형식입니다. 릴스 위에 얹을 영어 한 줄도 같이 씁니다. 주제가 넓으면 사이 순간 후보를 세 개 내고 하나를 추천합니다.</li>
+<li><strong>순간을 고릅니다.</strong> 도착하기 전, 기다리는 중, 하다가 멈춘 중에서 고릅니다. 무언가를 해내는 장면은 여행편의 몫입니다.</li>
+<li><strong>룩을 고릅니다.</strong> 시간대와 장소에 맞는 사진 룩 하나(아래 「룩」). 한 주제의 사진 네 장은 같은 룩입니다.</li>
+<li><strong>옷을 입힙니다.</strong> 옷 두세 가지와 소품 한두 개, 포인트 색 하나(아래 「옷장」). 올리는 날의 계절에 맞춥니다.</li>
+<li><strong>생활 디테일을 두세 개 고릅니다.</strong> 그 장소에 실제로 있을 작은 것들입니다(아래 「생활 디테일」).</li>
+<li><strong>프롬프트를 씁니다.</strong> 대표컷 하나를 먼저 쓰고, 승인되면 나머지 세 컷과 릴스 프롬프트를 씁니다.</li>
+</ol>
+<p>답의 형식은 이렇게 맞춥니다.</p>
+<div class="copybox"><pre>주제 · 공감 한 줄 (영어 한 줄)
+순간 / 룩 / 옷 / 디테일
+이미지 ① 대표컷 프롬프트
+이미지 ②③④ 프롬프트 (①이 승인된 뒤 써도 됨)
+릴스 프롬프트
+캡션
+</pre><button type="button" class="copy">복사</button></div>
+<h2 id="이미지-프롬프트">이미지 프롬프트</h2>
+<h3 id="틀_1">틀</h3>
+<p>영어로 쓰고, 문단 다섯 개를 이 순서로 둡니다. 사진의 종류를 맨 앞에 두는 이유는 뒤에 오는 모든 묘사가 그 사진 안의 것으로 읽히게 하려는 것입니다.</p>
+<div class="copybox"><pre>[1. 사진의 종류와 빛 — 「룩」에서 고른 문단. 어디서 누가 찍었는지 한 구절을 더합니다]
+
+[2. 두부 — 고정 문단]
+
+[3. 옷과 소품, 하는 일 — 옷 두세 가지와 소품, 그리고 동작 하나. 몸의 어느 부분이 무엇을 하는지로 씁니다]
+
+[4. 장소와 주변 사람 — 시간, 날씨, 생활 디테일 두세 개. 사람은 잘리고 흐린 모습으로]
+
+[5. 맺음 — 고정 문단]
+</pre><button type="button" class="copy">복사</button></div>
+<blockquote>
+<p>아래 다섯 문단 틀은 지난 방식입니다. 새로 쓸 때는 「기본 룩」의 두 문단 틀을 씁니다. 맺음 문단은 그대로 쓸 수 있습니다.</p>
+</blockquote>
+<p><strong>2. 두부 (고정, 지난 방식)</strong></p>
+<div class="copybox"><pre>The subject is TOFU, the small dog in the supplied reference image: keep his cream-white coat, very round teddy-bear face, big round dark eyes, small rounded ears, very short muzzle and round chunky body with short thick legs exactly. He stands upright on his short hind legs like a tiny person, about knee-high to the adults around him, with a real dog's body under the clothes: furry paws, no human hands or fingers, no human face. He is seen from the front or three-quarter front so that his round face shows. His expression is calm and absorbed in what he is doing, and he is not looking at the camera.
+</pre><button type="button" class="copy">복사</button></div>
+<p><strong>5. 맺음 (고정)</strong></p>
+<div class="copybox"><pre>No text, no logos, no brand names and no watermark. Headphones, bags and clothes are plain with blank surfaces. Walls and shutters are bare, with no posters, signs or menu boards. The photo fills the whole frame edge to edge with no white border. It looks like an unposed photo that someone happened to take.
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="생성-설정">생성 설정</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th class="nw">항목</th>
+<th>값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="nw">모델</td>
+<td>Nano Banana Pro (<code>nebula-ultra</code>). 참조 이미지는 7장까지 걸 수 있습니다</td>
+</tr>
+<tr>
+<td class="nw">참조 이미지</td>
+<td><code>TOFU · 전신 이미지</code> (<code>i-7LtDMj7xvP</code>)</td>
+</tr>
+<tr>
+<td class="nw">비율</td>
+<td>사진 묶음은 <code>4:5</code>, 릴스의 시작 사진은 <code>9:16</code></td>
+</tr>
+<tr>
+<td class="nw">화질</td>
+<td><code>2K</code></td>
+</tr>
+<tr>
+<td class="nw">장수</td>
+<td>대표컷은 2장을 뽑아 고르고, 나머지 컷은 1장씩</td>
+</tr>
+</tbody>
+</table></div>
+<p>모델이 받는 비율과 화질은 2026-12-09에 Newtake에서 확인했습니다. 이미지 한 장의 크레딧은 약 11~14로 알고 있고, 2K에서의 실제 값은 첫 생성 때 확인합니다.</p>
+<h3 id="룩">룩</h3>
+<p>룩은 「어떤 카메라로, 어떤 빛에서, 누가 찍었나」입니다. 여섯 가지를 돌려 쓰고, 같은 룩을 세 주제 연속으로 쓰지 않습니다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th class="nw">기호</th>
+<th class="nw">룩</th>
+<th>맞는 장면</th>
+<th>프롬프트 첫 문단</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="nw">가</td>
+<td class="nw">필름 플래시</td>
+<td>해 질 녘과 밤의 거리, 눈, 비</td>
+<td><code>Candid 35mm point-and-shoot film photo with direct on-camera flash. The flash lights Tofu crisply while the street behind him falls darker; warm film colour, fine grain, passers-by slightly motion-blurred, the framing a little off-level as if shot while walking.</code></td>
+</tr>
+<tr>
+<td class="nw">나</td>
+<td class="nw">밤 디카</td>
+<td>정류장, 골목, 가게 앞</td>
+<td><code>Late-night snapshot from an old compact digital camera with no flash, taken quietly from a few metres away. Soft focus, visible sensor noise, muted colour with a faint green cast from the streetlights, headlights blown out into soft blobs.</code></td>
+</tr>
+<tr>
+<td class="nw">다</td>
+<td class="nw">오후 창가</td>
+<td>사무실, 카페, 집</td>
+<td><code>Candid photo on a 50mm lens at f/2 in late-afternoon sun coming through window blinds, warm stripes of light across the scene; shallow depth of field, the background softly out of focus, no flash.</code></td>
+</tr>
+<tr>
+<td class="nw">라</td>
+<td class="nw">형광등 일상</td>
+<td>마트, 편의점, 지하철, 빨래방</td>
+<td><code>Everyday snapshot on a 35mm lens under flat overhead fluorescent light with a slightly cool white balance; something out of focus in the near foreground partly frames the shot, as if taken from a few steps away.</code></td>
+</tr>
+<tr>
+<td class="nw">마</td>
+<td class="nw">흐린 아침</td>
+<td>출근길, 비, 안개, 눈 온 아침</td>
+<td><code>Early-morning phone photo under an overcast sky: soft shadowless light, cool blue-grey tones with one small warm light somewhere in the frame, slightly underexposed.</code></td>
+</tr>
+<tr>
+<td class="nw">바</td>
+<td class="nw">방 안 폰 플래시</td>
+<td>집, 야식, 침대, 현관</td>
+<td><code>Phone flash snapshot in a dim room at night: hard flash on Tofu, deep shadow behind him, slightly overexposed whites and a casual tilted framing.</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="옷장">옷장</h3>
+<ul>
+<li><strong>두부의 털은 크림빛 흰색입니다.</strong> 흰색, 아이보리, 크림색 옷은 털과 섞여 형체가 뭉개집니다. 털보다 어둡거나 색이 있는 옷을 입힙니다: 차콜, 네이비, 검정, 카멜, 올리브, 버건디, 데님.</li>
+<li><strong>옷 두세 가지에 소품 한두 개.</strong> 그보다 많으면 코스튬으로 보입니다.</li>
+<li><strong>포인트 색은 하나.</strong> 목도리나 비니, 가방 하나에만 씁니다.</li>
+<li><strong>소재를 적습니다.</strong> <code>cable-knit</code>, <code>nylon puffer</code>, <code>washed denim</code>, <code>wool</code>, <code>canvas</code>. 소재가 있어야 사진의 질감이 살아납니다.</li>
+<li><strong>몸에 살짝 큽니다.</strong> <code>oversized</code>, <code>sleeves a little too long</code>. 작은 몸에 큰 옷이 귀엽습니다.</li>
+<li><strong>머리에는 되도록 아무것도 씌우지 않습니다.</strong> 두부를 알아보게 하는 것은 둥근 머리와 작고 둥근 귀입니다. 비니와 후드는 이것을 가려 다른 강아지로 보이게 합니다(DAILY001). 포인트 색은 목도리, 후드 티, 가방으로 줍니다. 헤드폰은 목에 겁니다. 꼭 씌워야 하면 귀가 밖으로 나오게 쓰고 두 눈은 가리지 않습니다.</li>
+<li><strong>상표와 글자가 없는 옷입니다.</strong> <code>plain</code>, <code>unbranded</code>.</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th class="nw">상황</th>
+<th>옷</th>
+<th>소품</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="nw">출근</td>
+<td>울 코트나 패딩, 니트</td>
+<td>헤드폰, 토트백, 사원증 줄(카드는 뒤집힌 빈 면)</td>
+</tr>
+<tr>
+<td class="nw">퇴근·밤</td>
+<td>후드 티, 패딩 조끼</td>
+<td>줄 이어폰, 백팩, 종이봉투</td>
+</tr>
+<tr>
+<td class="nw">주말</td>
+<td>스웨트 세트, 데님 재킷</td>
+<td>에코백, 텀블러</td>
+</tr>
+<tr>
+<td class="nw">겨울</td>
+<td>롱패딩, 목도리</td>
+<td>장갑, 핫팩, 김 나는 종이컵</td>
+</tr>
+<tr>
+<td class="nw">비</td>
+<td>노란 우비나 트렌치</td>
+<td>투명 우산, 장화</td>
+</tr>
+<tr>
+<td class="nw">집</td>
+<td>큰 티셔츠, 수면 바지</td>
+<td>담요, 머그, 안경(코끝에 걸침)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="생활-디테일">생활 디테일</h3>
+<p>사진을 "살고 있는 곳"으로 만드는 작은 것들입니다. 한 장에 두세 개만 넣습니다. 많으면 모델이 전부 그리려다 화면이 어수선해집니다.</p>
+<ul>
+<li><strong>사무실</strong> — 붙임쪽지, 반쯤 마신 컵, 엉킨 충전선, 의자에 걸친 겉옷</li>
+<li><strong>지하철·버스</strong> — 김 서린 창, 기대어 조는 옆 사람의 어깨, 흔들리는 손잡이</li>
+<li><strong>편의점·마트</strong> — 젖은 우산 꽂이, 바구니 밖으로 삐져나온 대파, 계산대 위 영수증</li>
+<li><strong>거리</strong> — 젖은 아스팔트에 비친 불빛, 구르는 낙엽, 자전거 거치대, 입김</li>
+<li><strong>집</strong> — 개다 만 빨래, 현관에 벗어 둔 신발, 식탁 위 귤</li>
+</ul>
+<h3 id="사물을-써야-하는-장면">사물을 써야 하는 장면</h3>
+<p>두부는 어른 무릎 높이입니다. 손잡이, 계산대, 책상처럼 사람 크기의 사물을 써야 하면 키를 키우지 않고 아래처럼 풉니다. 닿지 않아 애쓰는 모습이 이 포맷에서 가장 귀여운 그림입니다.</p>
+<ul>
+<li>닿지 않는 것은 다른 것으로 대신합니다(지하철 손잡이 대신 기둥을 끌어안음).</li>
+<li>의자, 발판, 상자 위에 올라가 있습니다(편의점 창가의 높은 의자).</li>
+<li>까치발로 겨우 닿습니다(<code>stretching up on his toes, one paw just reaching the counter</code>).</li>
+<li>사물이 두부보다 큽니다(제 몸만 한 장바구니를 두 앞발로 끌어안음).</li>
+</ul>
+<h3 id="쓰지-않는-말">쓰지 않는 말</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쓰지 않는 말</th>
+<th>이유</th>
+<th>대신</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cute</code>, <code>adorable</code>, <code>kawaii</code></td>
+<td>눈이 커지고 웃는 인형 얼굴이 됩니다</td>
+<td>동작과 자세로 씁니다</td>
+</tr>
+<tr>
+<td><code>anthropomorphic</code></td>
+<td>사람 몸에 개 머리가 붙은 그림이 나오기 쉽습니다</td>
+<td>고정 문단의 <code>stands upright … with a real dog's body under the clothes</code></td>
+</tr>
+<tr>
+<td><code>cinematic</code>, <code>masterpiece</code>, <code>8k</code>, <code>ultra-detailed</code>, <code>hyperrealistic</code></td>
+<td>매끈한 AI 그림의 질감이 됩니다</td>
+<td>카메라, 렌즈, 빛, 흠을 구체적으로</td>
+</tr>
+<tr>
+<td><code>3D render</code>, <code>Pixar</code>, <code>cartoon</code></td>
+<td>실사 사진이 아니게 됩니다</td>
+<td>쓰지 않습니다</td>
+</tr>
+<tr>
+<td><code>smiling</code>, <code>happy</code>, <code>sad</code></td>
+<td>표정이 과장됩니다</td>
+<td><code>chin resting on the counter</code>처럼 자세로 씁니다</td>
+</tr>
+<tr>
+<td>~~<code>eyes half closed</code>, <code>squinting</code>~~</td>
+<td>~~뚱한 얼굴이 되고 둥근 눈이 사라집니다(DAILY002)~~</td>
+<td>12-09부터 씁니다. 제작자는 반쯤 감긴 졸린 눈을 원합니다(「기본 룩」 6번). <code>squinting</code>만 찡그린 얼굴이 되기 쉬워 <code>heavy-lidded</code>, <code>sleepy</code>를 씁니다</td>
+</tr>
+</tbody>
+</table></div>
+<p>위 표의 이유는 이미지 모델의 일반적인 경향으로 알고 있는 것이고, 이 프로젝트에서 생성으로 확인한 것은 아닙니다.</p>
+<h2 id="사진-묶음-45-네-장">사진 묶음 (4:5, 네 장)</h2>
+<p>한 주제는 네 장입니다. 같은 날, 같은 옷, 같은 장소, 같은 룩으로 찍은 한 번의 외출입니다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th class="nw">장</th>
+<th>역할</th>
+<th>거리</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="nw">① 대표컷</td>
+<td>공감 한 줄이 한눈에 읽힘</td>
+<td>전신이 보이는 중간 거리</td>
+<td>하는 중인 두부와 장소. 얼굴은 옆이나 비스듬히 보입니다. 목록에서 보이는 사진이므로 두부를 가운데에 크게 둡니다</td>
+</tr>
+<tr>
+<td class="nw">② 가까이</td>
+<td>얼굴과 옷</td>
+<td>가슴 위</td>
+<td>같은 순간을 더 가까이. 표정, 헤드폰, 목도리</td>
+</tr>
+<tr>
+<td class="nw">③ 디테일</td>
+<td>앞발과 물건</td>
+<td>손 클로즈업</td>
+<td>기둥을 끌어안은 앞발, 컵 옆의 앞발, 가방 속</td>
+</tr>
+<tr>
+<td class="nw">④ 마무리</td>
+<td>여운이나 작은 반전</td>
+<td>뒷모습이나 멀리서</td>
+<td>걸어가는 뒷모습, 결국 잠든 모습, 집에 도착한 모습</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>②~④는 승인한 ①을 참조 이미지로 함께 겁니다.</strong> 두부 전신 이미지와 ①을 둘 다 걸고 아래처럼 씁니다. 옷과 장소를 다시 묘사하지 않아도 되고, 네 장이 같은 날로 보입니다.</p>
+<div class="copybox"><pre>Same dog, same outfit, same place, same light and same camera look as the second reference photo; the first reference image is his exact identity. A new moment a few seconds later: [새 순간 한두 문장]. [거리와 구도 한 구절]. No text, no logos, no watermark. It looks like the next photo on the same roll.
+</pre><button type="button" class="copy">복사</button></div>
+<h2 id="두-번째-유형-작은-두부-넓은-풍경">두 번째 유형: 작은 두부, 넓은 풍경</h2>
+<p>2026-12-09 제작자가 다섯 번째 레퍼런스를 보여 주며 "이런 이미지 너무 귀엽다"고 했습니다. 햇살 드는 넓은 잔디밭을 작은 병아리가 빨간 장미 한 송이를 물고 뛰어가는 사진입니다. 위의 일상컷과는 문법이 달라 따로 적습니다. 주제에 따라 둘 중 하나를 고릅니다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th class="nw"></th>
+<th>일상컷 (위)</th>
+<th>작은 두부, 넓은 풍경</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="nw">두부의 몸</td>
+<td>두 발로 서서 옷을 입음</td>
+<td>네 발의 진짜 강아지, 옷 없음(여행편의 두부와 같음)</td>
+</tr>
+<tr>
+<td class="nw">화면 속 크기</td>
+<td>가운데에 크게</td>
+<td>화면 높이의 8분의 1쯤. 나머지는 비워 둠</td>
+</tr>
+<tr>
+<td class="nw">사진의 룩</td>
+<td>흠이 있는 스냅</td>
+<td>망원 렌즈로 멀리서 찍은 맑고 부드러운 사진</td>
+</tr>
+<tr>
+<td class="nw">느낌</td>
+<td>"저거 나다"</td>
+<td>"누구한테 가는 걸까"</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="이-유형의-문법">이 유형의 문법</h3>
+<ol>
+<li><strong>두부는 작고 풍경은 넓습니다.</strong> 두부가 화면 높이의 8분의 1쯤이고 가운데보다 조금 아래에 있습니다. 빈 자리가 넓을수록 작은 몸이 눈에 들어옵니다.</li>
+<li><strong>배경은 두 가지 색까지.</strong> 잔디밭, 마른 풀밭, 모래밭, 낙엽 길처럼 단순한 바탕입니다. 앞과 뒤가 흐려지고, 위쪽에 나뭇가지가 흐리게 걸려 액자가 됩니다.</li>
+<li><strong>소품은 하나, 색은 선명하게.</strong> 바탕과 반대되는 색 하나입니다(초록 위의 빨강). 화면에서 가장 선명한 색이 소품이 되게 합니다.</li>
+<li><strong>가는 중입니다.</strong> 발이 땅에서 뜨고 귀가 날리는 순간입니다. 멈춰 서 있지 않습니다.</li>
+<li><strong>누군가에게 가져가는 길입니다.</strong> 사진은 가는 모습만 보여 주고, 누구에게 가는지는 캡션이 말하거나 비워 둡니다(<code>on my way to you.</code>).</li>
+<li><strong>두부의 털은 흰색입니다.</strong> 눈밭, 흰 벽, 밝은 모래 위에서는 두부가 묻힙니다. 초록, 갈색, 금빛처럼 털보다 어두운 바탕을 고르고, 해를 뒤에 두어 털 가장자리가 빛나게 합니다.</li>
+</ol>
+<h3 id="프롬프트-틀">프롬프트 틀</h3>
+<div class="copybox"><pre>[1. 사진의 종류와 빛 — 망원 렌즈, 멀리서, 낮은 자리에서. 시간대와 해의 방향, 앞뒤가 흐려지는 바탕, 위쪽에 걸린 나뭇가지]
+
+The subject is TOFU, the small dog in the supplied reference image: keep his cream-white coat, very round teddy-bear face, big round dark eyes, small rounded ears, very short muzzle and round chunky body with short thick legs exactly. He is a natural dog on four legs with no clothes, and he is small in the picture: his whole body takes up only about one eighth of the frame height, placed a little below the centre.
+
+[3. 가는 모습과 소품 — 발이 뜬 순간, 귀, 입에 문 소품 하나와 그 색]
+
+[4. 비어 있는 나머지 — 무엇이 없는지. 사람과 다른 동물은 없습니다]
+
+No text, no logos, no watermark and no borders. It looks like a real photo taken from a distance without him noticing.
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="예시-선물을-물고-가는-길">예시: 선물을 물고 가는 길</h3>
+<ul>
+<li><strong>한 줄</strong> — 12월 오후, 누군가에게 줄 선물을 물고 공원을 가로지르는 두부. <code>on my way to you.</code></li>
+<li>레퍼런스의 잔디밭과 장미를 그대로 옮기지 않고, 계절에 맞춰 겨울 공원과 빨간 리본으로 바꿨습니다. 아직 생성하지 않았습니다(DAILY002 번호는 제작자가 고른 「포근한 겨울」 이미지에 썼습니다).</li>
+</ul>
+<div class="copybox"><pre>Bright winter-afternoon photo on a long telephoto lens, taken from far away and low to the ground in a quiet park. Low golden sun comes from behind and to one side, so that everything has a soft rim of light. The pale dry grass in front of and behind the subject melts into blur, and a few bare branches hang out of focus across the top of the frame. Clean, gentle colour and natural contrast.
+
+The subject is TOFU, the small dog in the supplied reference image: keep his cream-white coat, very round teddy-bear face, big round dark eyes, small rounded ears, very short muzzle and round chunky body with short thick legs exactly. He is a natural dog on four legs with no clothes, and he is small in the picture: his whole body takes up only about one eighth of the frame height, placed a little below the centre.
+
+He trots across the grass toward the right of the frame, caught mid-stride with two paws off the ground and his ears lifted by the movement. In his mouth he carries a small gift wrapped in plain brown paper, held by its bright red ribbon, the only strong colour in the picture. His long shadow stretches over the grass beside him.
+
+The rest of the frame is empty: only grass, light and the soft dark line of trees far behind. No people and no other animals.
+
+No text, no logos, no watermark and no borders. It looks like a real photo taken from a distance without him noticing.
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="이-유형의-주제">이 유형의 주제</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>소품</th>
+<th>바탕</th>
+<th>한 줄</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>빨간 리본의 작은 선물</td>
+<td>겨울 공원의 마른 풀밭, 낮은 해</td>
+<td>선물을 들고 가는 길</td>
+</tr>
+<tr>
+<td>귤 하나</td>
+<td>짙은 초록 돌담길</td>
+<td>하나 남은 귤을 나눠 주러 가는 길</td>
+</tr>
+<tr>
+<td>노란 우산(접힌 것)</td>
+<td>비 갠 뒤의 젖은 흙길</td>
+<td>우산을 가져다주러 가는 길</td>
+</tr>
+<tr>
+<td>빨간 목도리 한 줄</td>
+<td>갈색 낙엽이 깔린 숲길</td>
+<td>두고 간 목도리를 물고 뒤따라가는 길</td>
+</tr>
+<tr>
+<td>편지 봉투</td>
+<td>해 질 녘 금빛 강둑</td>
+<td>편지를 부치러 가는 길</td>
+</tr>
+<tr>
+<td>꽃 한 송이</td>
+<td>봄 잔디밭</td>
+<td>꽃을 주러 가는 길 (봄에 씁니다)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="릴스">릴스</h2>
+<h3 id="세-가지-방식">세 가지 방식</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th class="nw">방식</th>
+<th>만드는 법</th>
+<th>길이</th>
+<th class="nw">생성비</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="nw">살아 있는 사진</td>
+<td>9:16 대표컷 한 장을 영상으로 만듭니다. 컷 없이 한 동작이 이어집니다</td>
+<td>5~6초, 반복 재생</td>
+<td class="nw">영상 한 개</td>
+</tr>
+<tr>
+<td class="nw">세 순간</td>
+<td>같은 외출의 9:16 사진 세 장을 각각 4초 영상으로 만들어 잇습니다(가는 중 → 하는 중 → 끝난 뒤)</td>
+<td>12초</td>
+<td class="nw">영상 세 개</td>
+</tr>
+<tr>
+<td class="nw">넘기는 사진</td>
+<td>사진 네 장을 음원 박자에 맞춰 넘깁니다. 앱에서 만듭니다</td>
+<td>6~8초</td>
+<td class="nw">없음</td>
+</tr>
+</tbody>
+</table></div>
+<p>시험은 「살아 있는 사진」으로 시작합니다. 가장 싸고, 레퍼런스 계정들이 주로 쓰는 방식입니다.</p>
+<h3 id="영상으로-만드는-법">영상으로 만드는 법</h3>
+<ul>
+<li><strong>움직임은 사진에 이미 있던 동작이 이어지는 것입니다.</strong> 걷던 두부는 계속 걷고, 졸던 두부는 고개가 떨어졌다가 깹니다. 새 사건을 넣지 않습니다.</li>
+<li><strong>동작 하나에 작은 기척 하나.</strong> 귀가 한 번 움직이고, 눈을 한 번 깜빡이고, 입김이 나옵니다. 그 이상 쓰면 영상이 틀어집니다.</li>
+<li><strong>배경 움직임 하나.</strong> 지나가는 사람, 흔들리는 손잡이, 떨어지는 눈 가운데 하나입니다.</li>
+<li><strong>카메라는 폰을 든 사람입니다.</strong> 가만히 들고 있거나, 두부의 걸음에 맞춰 따라가거나, 아주 천천히 다가갑니다. 하나만 고릅니다.</li>
+<li><strong>처음과 끝이 이어지면 좋습니다.</strong> 걷기, 고개 끄덕이기, 김이 오르는 것처럼 반복되는 동작은 반복 재생이 자연스럽습니다.</li>
+</ul>
+<div class="copybox"><pre>[사진의 순간이 이어지는 상황 두 문장: 계속되는 동작 하나와 작은 기척 하나.] [배경 움직임 한 문장.]
+Camera: handheld phone, [holds still / follows at his pace / pushes in very slowly]. Keep the exact look of the photo: same light, colour and grain.
+One continuous shot with no cuts. No text, no music, no voices. Sound: [동작이 내는 소리 두세 개].
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="모델">모델</h3>
+<p>두 가지 길이 있고, 어느 쪽이 사진의 룩을 더 잘 지키는지는 같은 사진으로 한 번씩 시험해서 정합니다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>길</th>
+<th>방법</th>
+<th>사양</th>
+<th>알아 둘 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MAGI-2</td>
+<td>두부 전신 이미지와 승인한 9:16 사진을 참조로 겁니다</td>
+<td>9:16, 1080p, 4~30초, 초당 12크레딧(6초 72)</td>
+<td>시작 프레임을 정하는 기능이 없습니다. 사진과 똑같은 첫 화면이 나온다는 보장이 없어, 프롬프트 맨 앞에 아래 문장을 넣습니다. 「보글보글」 잡음은 여행편과 같은 방법으로 뺍니다</td>
+</tr>
+<tr>
+<td>Seedance 2.5</td>
+<td>승인한 9:16 사진을 시작 프레임으로 겁니다</td>
+<td>9:16, 480p~4K, 4~30초</td>
+<td>사진이 그대로 첫 화면이 됩니다. 480p는 초당 20크레딧이고 1080p 값은 재 보지 않았습니다</td>
+</tr>
+</tbody>
+</table></div>
+<p>MAGI-2에 넣는 첫 문장:</p>
+<div class="copybox"><pre>Create one [길이]-second 9:16 single continuous shot. The first supplied image is the exact reference for TOFU. The second supplied photo is the opening frame: keep its outfit, place, light, colour and grain exactly.
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="화면-글자-소리-캡션">화면 글자, 소리, 캡션</h3>
+<ul>
+<li><strong>화면 위 한 줄</strong> — 공감 한 줄을 영어로, 앱에서 얹습니다. 생성하지 않습니다. 화면 위쪽 3분의 1에 한 줄, 소문자로 담담하게 씁니다(<code>monday. 8:14 am. still can't reach the handles.</code>).</li>
+<li><strong>소리</strong> — 영상이 만든 현장음을 작게 두고, Instagram과 TikTok에서는 앱의 음원을 얹습니다. 음악은 생성하지 않습니다.</li>
+<li><strong>캡션</strong> — 두부의 1인칭 속마음 한두 줄, 영어로만 씁니다. 해시태그는 다섯 개 이하입니다.</li>
+<li><strong>AI 표시</strong> — 실사풍이므로 업로드할 때 각 플랫폼의 AI 생성 콘텐츠 표시를 켭니다.</li>
+</ul>
+<h2 id="예시-세-주제">예시 세 주제</h2>
+<p>아래 프롬프트는 틀을 보여 주려는 것이고 아직 생성하지 않았습니다.</p>
+<h3 id="1-월요일-출근-지하철-룩-라">1. 월요일 출근 지하철 (룩 라)</h3>
+<ul>
+<li><strong>공감 한 줄</strong> — 월요일 아침, 손잡이에 손이 닿지 않아 기둥을 끌어안고 서서 조는 나. <code>monday. 8:14 am. still can't reach the handles.</code></li>
+<li><strong>옷</strong> — 차콜 울 코트, 붉은 벽돌색 목도리, 은색 헤드폰, 캔버스 토트백</li>
+</ul>
+<div class="copybox"><pre>Everyday snapshot on a 35mm lens inside a crowded morning subway car, under flat overhead fluorescent light with a slightly cool white balance. It is taken at waist height from a seat across the aisle, and the dark sleeve of a seated passenger blurs across the near corner of the frame.
+
+The subject is TOFU, the small dog in the supplied reference image: keep his cream-white coat, very round teddy-bear face, big round dark eyes, small rounded ears, very short muzzle and round chunky body with short thick legs exactly. He stands upright on his short hind legs like a tiny person, about knee-high to the adults around him, with a real dog's body under the clothes: furry paws, no human hands or fingers, no human face. He is seen from the front or three-quarter front so that his round face shows. His expression is calm and absorbed in what he is doing, and he is not looking at the camera.
+
+He wears an oversized charcoal wool coat with the collar turned up, a brick-red knitted scarf wound twice around his neck and silver over-ear headphones, with a plain canvas tote hanging from one elbow. The hanging handles are far above his head, so he hugs the vertical steel pole with both front paws, his cheek resting against it and his head drooping a little, his big round dark eyes still open, half asleep on his feet.
+
+Around him are only the legs, long winter coats and bags of commuters, cropped at the chest and softly out of focus. The window behind is fogged. Nobody looks down at him.
+
+No text, no logos, no brand names and no watermark. Headphones, bags and clothes are plain with blank surfaces. Walls and shutters are bare, with no posters, signs or menu boards. The photo fills the whole frame edge to edge with no white border. It looks like an unposed photo that someone happened to take.
+</pre><button type="button" class="copy">복사</button></div>
+<ul>
+<li><strong>② 가까이</strong> — <code>His head and shoulders from the side: cheek pressed to the pole, eyes now fully closed, the headphones slightly crooked.</code></li>
+<li><strong>③ 디테일</strong> — <code>Close on his two front paws wrapped around the steel pole, the coat sleeves a little too long, the tote swinging below.</code></li>
+<li><strong>④ 마무리</strong> — <code>Seen from behind on the platform, he walks away among the legs of the crowd, small in a wide frame, the tote bumping against his side.</code></li>
+</ul>
+<p>릴스(살아 있는 사진, 6초):</p>
+<div class="copybox"><pre>The train sways and Tofu sways with it, still hugging the pole with both front paws. His head slowly droops, then he jerks awake and blinks once. The hanging handles above him swing together.
+Camera: handheld phone, holds still. Keep the exact look of the photo: same light, colour and grain.
+One continuous shot with no cuts. No text, no music, no voices. Sound: the steady rumble of the train on the rails, the handles ticking as they swing.
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="2-야근-뒤-편의점의-3분-룩-나">2. 야근 뒤 편의점의 3분 (룩 나)</h3>
+<ul>
+<li><strong>공감 한 줄</strong> — 야근하고 들른 편의점, 컵라면이 익기를 기다리는 3분. <code>the longest three minutes of the day.</code></li>
+<li><strong>옷</strong> — 회색 후드 티, 검은 패딩 조끼, 목에 건 사원증 줄, 옆 의자의 백팩</li>
+<li>두부는 기다리기만 하고 먹는 장면은 넣지 않습니다.</li>
+</ul>
+<div class="copybox"><pre>Late-night snapshot from an old compact digital camera with no flash, taken from the pavement outside through the front window of a small convenience store. Soft focus, visible sensor noise, muted colour, the shop interior glowing cool white, and faint reflections of passing headlights across the glass.
+
+The subject is TOFU, the small dog in the supplied reference image: keep his cream-white coat, very round teddy-bear face, big round dark eyes, small rounded ears, very short muzzle and round chunky body with short thick legs exactly. He stands upright on his short hind legs like a tiny person, about knee-high to the adults around him, with a real dog's body under the clothes: furry paws, no human hands or fingers, no human face. He is seen from the front or three-quarter front so that his round face shows. His expression is calm and absorbed in what he is doing, and he is not looking at the camera.
+
+He wears an oversized heather-grey hoodie under a black nylon puffer vest, with an office lanyard around his neck, its card turned to the blank side. He sits on a tall stool at the window counter with his chin resting on the counter top and a front paw on either side of a plain white paper noodle cup. Wooden chopsticks lie across its closed lid and a thin thread of steam escapes. He stares at the cup without moving.
+
+A small backpack sits on the next stool and a wet umbrella leans against the glass. The street outside is dark and empty.
+
+No text, no logos, no brand names and no watermark. Headphones, bags and clothes are plain with blank surfaces. Walls and shutters are bare, with no posters, signs or menu boards. The photo fills the whole frame edge to edge with no white border. It looks like an unposed photo that someone happened to take.
+</pre><button type="button" class="copy">복사</button></div>
+<ul>
+<li><strong>② 가까이</strong> — <code>From inside the shop, his face in profile at counter height, chin on the counter, eyes fixed on the cup, steam drifting past his nose.</code></li>
+<li><strong>③ 디테일</strong> — <code>Close on the cup between his two front paws, chopsticks across the lid, one paw tapping the counter.</code></li>
+<li><strong>④ 마무리</strong> — <code>From outside again: he has fallen asleep with his chin on the counter while the cup still steams beside him.</code></li>
+</ul>
+<p>릴스(살아 있는 사진, 5초):</p>
+<div class="copybox"><pre>Tofu keeps his chin on the counter and his eyes on the cup while the thread of steam curls upward. One front paw taps the counter twice and his ears twitch. Headlights slide across the window glass.
+Camera: handheld phone, pushes in very slowly. Keep the exact look of the photo: same light, colour and grain.
+One continuous shot with no cuts. No text, no music, no voices. Sound: two soft paw taps on the counter, a car passing outside.
+</pre><button type="button" class="copy">복사</button></div>
+<h3 id="3-첫눈-오는-퇴근길-룩-가">3. 첫눈 오는 퇴근길 (룩 가)</h3>
+<ul>
+<li><strong>공감 한 줄</strong> — 첫눈 오는 퇴근길, 신호는 안 바뀌고 빵 봉투는 식어 가는 중. <code>first snow and the light still won't change.</code></li>
+<li><strong>옷</strong> — 짙은 올리브색 패딩(후드는 내림), 겨자색 목도리, 가슴에 끌어안은 갈색 종이봉투</li>
+</ul>
+<div class="copybox"><pre>Candid 35mm point-and-shoot film photo with direct on-camera flash on a city street just after dark, in the first snowfall of winter. The flash lights Tofu crisply and catches the nearest snowflakes as soft white out-of-focus dots, while the street behind him falls darker; warm film colour, fine grain, passers-by slightly motion-blurred, the framing a little off-level.
+
+The subject is TOFU, the small dog in the supplied reference image: keep his cream-white coat, very round teddy-bear face, big round dark eyes, small rounded ears, very short muzzle and round chunky body with short thick legs exactly. He stands upright on his short hind legs like a tiny person, about knee-high to the adults around him, with a real dog's body under the clothes: furry paws, no human hands or fingers, no human face. He is seen from the front or three-quarter front so that his round face shows. His expression is calm and absorbed in what he is doing, and he is not looking at the camera.
+
+He wears an oversized dark-olive nylon puffer jacket with the hood down and a mustard-yellow knitted scarf wound twice around his neck. He waits at the kerb of a wide crossing, hugging a plain brown paper bakery bag to his chest with both front paws, his head tipped back to watch the snow, a few flakes resting on his nose.
+
+Beside him stand only the legs and dark coats of other people waiting, cropped at the waist. The wet road reflects red and amber lights, softly blurred.
+
+No text, no logos, no brand names and no watermark. Headphones, bags and clothes are plain with blank surfaces. Walls and shutters are bare, with no posters, signs or menu boards. The photo fills the whole frame edge to edge with no white border. It looks like an unposed photo that someone happened to take.
+</pre><button type="button" class="copy">복사</button></div>
+<ul>
+<li><strong>② 가까이</strong> — <code>His face from a little below, looking up into the falling snow, flakes on his nose and on the top of his head.</code></li>
+<li><strong>③ 디테일</strong> — <code>Close on his two front paws hugging the paper bag, snow collecting on the puffer sleeves.</code></li>
+<li><strong>④ 마무리</strong> — <code>Seen from behind, he crosses the wide striped crossing among tall hurrying figures, a small olive shape holding his bag, snow streaking past in the flash.</code></li>
+</ul>
+<p>릴스(살아 있는 사진, 6초):</p>
+<div class="copybox"><pre>Snow keeps falling as Tofu waits at the kerb, hugging the paper bag and watching the sky. A flake lands on his nose, he blinks and gives his head one small shake. The people beside him shift their weight.
+Camera: handheld phone, holds still. Keep the exact look of the photo: same light, colour and grain.
+One continuous shot with no cuts. No text, no music, no voices. Sound: the paper bag crinkling in his paws, tyres passing on the wet road.
+</pre><button type="button" class="copy">복사</button></div>
+<h2 id="검수">검수</h2>
+<p>이미지를 받으면 아래를 보고, 하나라도 어긋나면 프롬프트를 늘리지 않고 다시 뽑습니다. 세 번 뽑아도 같으면 문장을 고칩니다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>물음</th>
+<th>기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>두부로 보이는가</td>
+<td>크림빛 흰 털, 둥근 머리, 짧은 주둥이. 다른 견종으로 바뀌지 않음</td>
+</tr>
+<tr>
+<td>앞발이 개의 발인가</td>
+<td>사람 손가락이 없음. 발이 세 개 이상이거나 소매가 하나 더 있지 않음</td>
+</tr>
+<tr>
+<td>사진으로 보이는가</td>
+<td>폰 스냅의 각도, 그 장소의 빛, 엉성한 구도. 노이즈는 <code>daily_grain.py</code>로 입힘</td>
+</tr>
+<tr>
+<td>공감 한 줄이 글자 없이 읽히는가</td>
+<td>처음 보는 사람이 2초 안에 상황을 앎</td>
+</tr>
+<tr>
+<td>웃긴가</td>
+<td>짠하고 민망한 순간, 안 맞는 옷, 몰래 찍힌 시점, 몸짓 중 두 가지 이상. 공감 한 줄이 바로 떠오름</td>
+</tr>
+<tr>
+<td>진짜 아기 강아지로 보이는가</td>
+<td>렌더, 인형, 캐릭터 그림이 아님. 눈이 과하게 크거나 반짝이지 않음</td>
+</tr>
+<tr>
+<td>아랫배가 가려졌는가</td>
+<td>누운 자세에서 생식기가 보이지 않음</td>
+</tr>
+<tr>
+<td>표정이 장면과 맞는가</td>
+<td>감정을 정한 장면에서 참조의 웃는 얼굴로 돌아가지 않음</td>
+</tr>
+<tr>
+<td>옷이 털과 구분되는가</td>
+<td>흰 옷으로 바뀌어 몸과 섞이지 않음</td>
+</tr>
+<tr>
+<td>글자와 상표가 보이는가</td>
+<td>읽히는 간판, 화면, 로고가 없음</td>
+</tr>
+<tr>
+<td>주변 사람이 두부를 쳐다보는가</td>
+<td>아무도 보지 않음. 사람 얼굴이 또렷하게 나오지 않음</td>
+</tr>
+<tr>
+<td>네 장이 같은 날로 보이는가</td>
+<td>옷, 장소, 빛, 룩이 같음</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="생성-교훈">생성 교훈</h2>
+<p>생성에서 확인한 것을 적습니다. 문제는 이미지에서 본 것이고, 대처는 다음 생성으로 확인하기 전까지 제안입니다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>문제</th>
+<th>나온 이미지</th>
+<th>대처</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>두부의 둥근 얼굴이 사라지고 주둥이가 길어 보임</td>
+<td>DAILY001</td>
+<td>비니가 둥근 머리와 귀를 가렸고, 옆얼굴이라 주둥이가 길게 나왔습니다. 머리에 아무것도 씌우지 않고, 고정 문단에 <code>seen from the front or three-quarter front</code>와 둥근 얼굴·짧은 주둥이를 넣었습니다</td>
+</tr>
+<tr>
+<td>다리가 길고 몸이 홀쭉함</td>
+<td>DAILY001</td>
+<td>참조의 두부는 몸이 둥글고 다리가 짧습니다. 고정 문단에 <code>round chunky body with short thick legs</code>, <code>on his short hind legs</code>를 넣었습니다</td>
+</tr>
+<tr>
+<td>헤드폰에 실제 상표처럼 보이는 로고, 가방에 작은 상표</td>
+<td>DAILY001</td>
+<td><code>no logos</code>만으로는 막지 못했습니다. 맺음 문단에 <code>Headphones, bags and clothes are plain with blank surfaces</code>를 넣었습니다. 올리기 전에 소품의 로고를 꼭 확인합니다</td>
+</tr>
+<tr>
+<td>사진 둘레에 흰 테두리</td>
+<td>DAILY001</td>
+<td>필름 사진을 인화한 모양으로 나왔습니다. 맺음 문단에 <code>fills the whole frame edge to edge with no white border</code>를 넣었습니다. 남으면 잘라 냅니다</td>
+</tr>
+<tr>
+<td>벽의 포스터, 간판, 메뉴판에 읽힐 듯한 글자</td>
+<td>DAILY001</td>
+<td>골목에는 글자가 붙은 것이 따라 나옵니다. 맺음 문단에 <code>Walls and shutters are bare, with no posters, signs or menu boards</code>를 넣었고, 배경은 벽, 셔터, 유리창처럼 단순한 면으로 고릅니다</td>
+</tr>
+<tr>
+<td>플래시 때문에 눈이 붉게 나옴</td>
+<td>DAILY001</td>
+<td>플래시 룩(가, 바)에는 <code>his eyes stay dark with a small white catchlight</code>를 덧붙입니다</td>
+</tr>
+<tr>
+<td>벽에 진 그림자가 두부의 모양과 다름</td>
+<td>DAILY001</td>
+<td><code>throws his hard shadow onto the wall</code>을 쓰지 않습니다. 플래시의 그림자는 따로 요구하지 않습니다</td>
+</tr>
+<tr>
+<td>필름 플래시의 빛, 옷의 질감, 뒤쪽 행인의 흐림</td>
+<td>DAILY001</td>
+<td>의도대로 나왔습니다. 룩 「가」의 문단은 그대로 씁니다</td>
+</tr>
+<tr>
+<td>눈을 반쯤 감게 했더니 졸린 얼굴이 아니라 뚱한 얼굴이 됨. 두부의 크고 둥근 눈이 보이지 않음</td>
+<td>DAILY002</td>
+<td><code>eyes half closed</code>를 쓰지 않습니다. 두부를 알아보게 하는 것은 크고 둥근 검은 눈이므로 눈은 뜨고 있게 쓰고(<code>his big round dark eyes open, watching the snow</code>), 포근함과 졸림은 자세와 담요로 보여 줍니다. 「쓰지 않는 말」 표의 <code>eyes half closed</code> 예시도 지웠습니다. <strong>12-09 바뀜</strong>: 제작자는 반쯤 감긴 졸린 눈을 원합니다(「기본 룩」 6번)</td>
+</tr>
+<tr>
+<td>따뜻한 조명 아래에서 털이 흰색이 아니라 살구빛 크림색으로 나옴</td>
+<td>DAILY002</td>
+<td>전등 빛이 주인 장면은 <code>his fur stays clearly white, only lightly warmed by the lamp</code>를 덧붙입니다</td>
+</tr>
+<tr>
+<td>담요로 몸을 감싸니 다리가 길어지는 문제가 없고 얼굴이 둥글게 나옴</td>
+<td>DAILY002</td>
+<td>앉거나 감싸인 자세는 두부의 둥근 몸을 지킵니다. 두 발로 서는 자세(DAILY001)는 다리가 길어지기 쉬우니, 서 있어야 하는 장면이 아니면 앉은 자세를 먼저 씁니다</td>
+</tr>
+<tr>
+<td>실내 전등, 창밖의 푸른 눈, 김 나는 머그, 귤, 꼬마전구</td>
+<td>DAILY002</td>
+<td>의도대로 나왔고 글자, 상표, 흰 테두리가 없습니다. 생활 디테일 세 개는 화면이 어수선해지지 않는 수입니다</td>
+</tr>
+<tr>
+<td>사람처럼 앉아 스웨터를 입고 두 앞발로 머그를 든 모습</td>
+<td>DAILY002 (다시 뽑은 판)</td>
+<td>「사람 같은 두부」의 옷·자세·하는 일 세 가지가 지시대로 나왔습니다. 눈을 뜨게 썼더니 표정도 뚱하지 않습니다. 이 프롬프트가 사람 같은 두부의 본입니다(노드 <code>i-e5mjB7jRDj</code>)</td>
+</tr>
+<tr>
+<td>양말 신은 발이 몸에서 멀리 뻗어 다리가 길어 보임</td>
+<td>DAILY002 (다시 뽑은 판)</td>
+<td><code>short stubby legs</code>를 넣어도 앞으로 뻗은 다리는 길게 나왔습니다. 다리를 뻗지 않고 <code>his short legs tucked under the blanket, only the tips of his socks showing</code>처럼 담요나 긴 옷 속에 넣습니다</td>
+</tr>
+<tr>
+<td><code>his fur stays clearly white</code>를 넣어도 전등 아래에서 털이 크림빛으로 나옴</td>
+<td>DAILY002 (다시 뽑은 판)</td>
+<td>한 문장으로는 막지 못했습니다. 따뜻한 전등이 주인 장면은 털이 물드는 것을 감안하고, 흰 털이 중요하면 창가의 낮 빛이나 플래시 룩을 고릅니다</td>
+</tr>
+<tr>
+<td>헐렁한 바지로 다리를 덮었더니 바지 속 다리가 어른 사람만큼 길어져, 사람 몸에 강아지 머리를 얹은 모습이 됨</td>
+<td>DAILY001 (다시 뽑은 판)</td>
+<td>긴 바지는 다리 길이를 숨기지 못하고 오히려 사람 다리를 만듭니다. 바지를 입히지 않고, 털 난 짧은 다리가 그대로 보이게 하거나 긴 겉옷·담요가 덮게 합니다. 자세는 계단에 걸터앉기보다 바닥이나 넓은 의자에 엉덩이를 붙이고 앉는 쪽으로 씁니다. 크기를 사물과 견주어 씁니다(<code>no taller than the bicycle wheel</code>)</td>
+</tr>
+<tr>
+<td>은색 헤드폰이 실제 제품과 똑같은 생김새로 나옴 (로고는 없음)</td>
+<td>DAILY001 (다시 뽑은 판)</td>
+<td>로고가 없어도 생김새로 제품이 보입니다. 헤드폰은 <code>chunky retro headphones with round foam ear pads</code> 처럼 흔한 옛날 모양으로 쓰거나 줄 이어폰으로 바꿉니다</td>
+</tr>
+<tr>
+<td>사람 같은 옷과 자세, 둥근 얼굴, 필름 플래시 분위기, 붉지 않은 눈, 테두리 없음</td>
+<td>DAILY001 (다시 뽑은 판)</td>
+<td>의도대로 나왔습니다. 머리에 아무것도 씌우지 않으니 얼굴이 두부로 보입니다</td>
+</tr>
+<tr>
+<td>두 발로 선 짧고 통통한 두부와 우니, 둘 다 참조와 같은 얼굴</td>
+<td>DAILY003</td>
+<td>「사람처럼」을 빼고 몸을 <code>short, chubby and round, with big heads, stubby legs and round little bellies</code>로 쓴 짧은 프롬프트(세 문단)가 지금까지 가장 귀엽게 나왔습니다. 두부는 참조처럼 혀를 살짝 내밀었고 우니는 접힌 귀와 호박색 눈이 그대로입니다. 참조 두 장을 걸고 <code>first reference image</code>, <code>second reference image</code>로 누가 누구인지 정하면 섞이지 않았습니다. 이 프롬프트가 두 발 귀여운 동물의 본입니다(노드 <code>i-Bwb16ipXL3</code>)</td>
+</tr>
+<tr>
+<td>배가 「볼록」보다는 몸 전체가 둥근 정도로 나옴</td>
+<td>DAILY003</td>
+<td>배를 더 내밀게 하려면 <code>their round bellies stick out over their short legs</code>처럼 다리와 견주어 씁니다(아직 시험하지 않음)</td>
+</tr>
+<tr>
+<td><code>only about two heads tall</code>, <code>a round fluffy ball</code>처럼 아주 짜리몽땅하게 쓰자 사진이 아니라 매끈한 3D 렌더 그림처럼 나옴</td>
+<td>DAILY005</td>
+<td>몸을 극단적으로 줄이면 모델이 실사를 버리고 캐릭터 렌더로 갑니다. 사진 룩을 지키려면 맨 앞에 <code>Real photograph, natural fur texture</code> 같은 사진 문장을 두고, 몸은 <code>short, chubby</code> 정도로 두거나, 사진 룩이 깨지는 것을 감안하고 귀여움을 택합니다. 어느 쪽이 반응이 좋은지는 올려 보고 정합니다</td>
+</tr>
+<tr>
+<td>「사직서를 낼까 말까 고민」을 썼는데 카메라를 보며 혀를 내밀고 웃음</td>
+<td>DAILY005</td>
+<td>참조 이미지의 두부가 혀를 내민 웃는 얼굴이라, 표정을 따로 정하지 않으면 그 얼굴로 돌아갑니다. 감정이 중요한 장면은 표정을 한 구절로 정합니다(<code>mouth closed, a small worried frown</code>, <code>looking down at the envelope, not at the camera</code>). 사무실 의자에 발이 대롱거리는 모습도 나오지 않았습니다. 의자와 책상에 가려 다리가 보이지 않았습니다</td>
+</tr>
+<tr>
+<td>노트북·태블릿·펜슬이 로고는 없지만 실제 제품과 똑같은 생김새</td>
+<td>DAILY004</td>
+<td>DAILY001의 헤드폰과 같은 문제입니다. 기기는 <code>a chunky pastel-coloured laptop</code>, <code>a tablet in a thick rubber case</code>처럼 실제 제품과 다른 모양과 색으로 씁니다</td>
+</tr>
+<tr>
+<td>노트북 화면에 코드처럼 보이는 글줄</td>
+<td>DAILY004</td>
+<td><code>blurred and unreadable</code>로 써도 글줄 모양은 나옵니다. 읽히지는 않아서 쓸 수 있는 수준입니다. 화면을 비스듬히 두어 내용이 안 보이게 하면 더 안전합니다</td>
+</tr>
+<tr>
+<td>태블릿에 귀여운 강아지 그림을 그리며 혀를 살짝 내밈</td>
+<td>DAILY004</td>
+<td>의도대로 나왔습니다. 「무엇을 그리는지」를 정해 주면 화면 속 그림이 귀여운 디테일이 됩니다</td>
+</tr>
+<tr>
+<td>배를 위로 하고 누운 자세에서 아랫배에 수컷의 생식기가 보임</td>
+<td>DAILY006</td>
+<td>배가 보이는 자세(누움, 대자, 뒤집기)는 <code>his lower belly is hidden under fluffy fur and a drift of snow</code>처럼 아랫배를 가리는 문장을 넣습니다. 올리기 전에 아랫배를 꼭 확인합니다</td>
+</tr>
+<tr>
+<td><code>low contrast</code>, <code>film grain and noise</code>를 써도 깨끗하고 밝게 나옴</td>
+<td>DAILY006</td>
+<td>이미지 모델은 노이즈와 낮은 대비를 약하게만 따릅니다. 질감은 생성 뒤 로컬에서 입힙니다(검정 올리기, 흰색 내리기, 채도 낮추기, 밝기 노이즈). DAILY006 노이즈 판이 그렇게 만든 것입니다. 생성비가 들지 않습니다</td>
+</tr>
+<tr>
+<td>DAILY005를 두 번째 참조로 걸고 「그림체와 몸만」 가져오게 함</td>
+<td>DAILY006</td>
+<td>사무실과 옷은 따라오지 않았지만, 그림체도 따라오지 않고 실사로 나왔습니다. 짜리몽땅한 몸은 누운 자세라 판단하기 어렵습니다</td>
+</tr>
+<tr>
+<td>「대형 애니메이션 영화의 실사 털 CG 캐릭터」로 쓰자 얼굴을 유지한 캐릭터 그림이 나옴</td>
+<td>DAILY007</td>
+<td>제작자가 원한 「디즈니 실사 캐릭터 같은 느낌」입니다. 회사 이름은 쓰지 않고 <code>A still from a big-budget animated feature film with photoreal fur … slightly larger, glossy, expressive eyes</code>로 풉니다. 짜리몽땅한 몸, 볼록한 배, 두 발 서기가 한 번에 나왔고 두 캐릭터가 섞이지 않았습니다. 캐릭터 룩의 기준 프롬프트입니다</td>
+</tr>
+<tr>
+<td>헤드폰 컵에 작은 글자 같은 무늬</td>
+<td>DAILY007</td>
+<td>읽히지 않을 만큼 작지만 확대하면 보입니다. 헤드폰은 계속 실제 제품처럼 나오므로 <code>plain headphones with smooth blank ear cups</code>로 쓰거나 빼는 편이 낫습니다</td>
+</tr>
+<tr>
+<td>처음 쓴 「기본 룩」 틀로 쓰자 폰으로 내려다본 진짜 아기 포메라니안 사진이 나옴</td>
+<td>DAILY008</td>
+<td>현관 매트에 납작 엎드려 다리를 쫙 편 자세, 남색 반려견 패딩과 작은 백팩, 렌즈를 올려다보는 눈, 신발과 우산, 흐린 창빛(노드 <code>i-mGOY7oME37</code>). 진짜 강아지 사진은 됐지만 아래 줄처럼 레퍼런스 느낌은 아니었습니다</td>
+</tr>
+<tr>
+<td>위에서 내려다보니 얼굴이 작고 참조의 두부보다 평범한 흰 포메라니안처럼 보임</td>
+<td>DAILY008</td>
+<td>내려다보는 각도는 얼굴이 작아집니다. 두부로 알아보게 하려면 얼굴이 화면에서 크게 보이는 각도(눈높이, 조금 위)를 고르거나, <code>his round teddy-bear face and tiny tongue tip</code>처럼 두부만의 표시를 한 구절 더합니다(아직 시험하지 않음)</td>
+</tr>
+<tr>
+<td>제작자: "레퍼런스 느낌에 가깝지 않다"</td>
+<td>DAILY008</td>
+<td>엎드린 자세는 강아지가 원래 하는 자세이고, 등에 얹은 패딩은 반려견 옷이며, 얼굴이 작았습니다. 레퍼런스의 핵심은 폰 스냅의 흠이 아니라 「강아지가 사람처럼 서고 들고 입는 모습」, 「크게 보이는 얼굴」, 「따뜻한 생활 공간」이었습니다. 「기본 룩」 2~5번을 그렇게 고쳤습니다. 바랜 색과 노이즈를 덧입힌 것도 레퍼런스보다 화면을 칙칙하게 만들었습니다</td>
+</tr>
+<tr>
+<td>「자세와 옷」 틀로 쓰자 벽에 기대 앉아 두 앞발로 책을 든 아기 두부, 소매에 앞다리를 넣은 줄무늬 티가 나옴</td>
+<td>DAILY009</td>
+<td>사람의 자세와 사람 옷이 지시대로 나왔고 진짜 강아지 사진입니다. 옆얼굴과 밝은 빨래방 빛으로 앞 장들과 느낌이 다릅니다(노드 <code>i-22OEvMbZro</code>)</td>
+</tr>
+<tr>
+<td>책 등에 글자, 벽의 안내문, 세탁기 계기판과 위의 세제 상자에 글자</td>
+<td>DAILY009</td>
+<td><code>The book cover is plain</code>은 앞표지만 막았습니다. 책은 <code>a plain book with blank cover and blank spine</code>, 공간은 <code>bare walls with no signs or notices</code>를 넣습니다. 기계가 있는 장소(빨래방, 편의점, 사무실)는 계기판에 글자가 나오기 쉬우니 기계를 흐리게 멀리 둡니다</td>
+</tr>
+<tr>
+<td>제작자: "웃긴 느낌이 없다"</td>
+<td>DAILY009</td>
+<td>단정하게 책을 읽는 모습은 귀엽지만 웃기지 않습니다. 「웃겨야 합니다」 절을 넣었습니다</td>
+</tr>
+<tr>
+<td>짧은 민소매 아래로 분홍빛 볼록한 배와 배꼽, 흘러내린 반바지, 러닝머신에 퍼져 앉은 자세</td>
+<td>DAILY010</td>
+<td>「웃겨야 합니다」의 안 맞는 옷과 짠한 순간이 지시대로 나왔습니다. 두부 얼굴도 참조와 가장 닮았습니다(노드 <code>i-SSUVjkTHQ6</code>)</td>
+</tr>
+<tr>
+<td>「지쳐서 넋 놓음」을 썼는데 카메라를 보며 웃음</td>
+<td>DAILY010</td>
+<td>DAILY005와 같은 문제입니다. <code>tongue out, panting</code>은 참조의 웃는 얼굴을 부릅니다. 지친 얼굴은 <code>mouth hanging open, eyes unfocused, not looking at the camera, no smile</code>처럼 웃지 않는다는 것까지 씁니다</td>
+</tr>
+<tr>
+<td>물병 상표 글자, 러닝머신 계기판의 상표와 숫자창</td>
+<td>DAILY010</td>
+<td><code>console dark and blank</code>로는 막지 못했습니다. 물병은 <code>a plain unlabelled water bottle</code>, 기계는 화면 밖으로 빼거나 뒤에서 흐리게 둡니다</td>
+</tr>
+<tr>
+<td>제작자: "조금 더 아기자기하고 작았으면"</td>
+<td>DAILY010</td>
+<td>화면을 꽉 채우고 배를 크게 부풀린 것이 묵직해 보였습니다. 「작고 아기자기하게」 절을 넣었습니다</td>
+</tr>
+<tr>
+<td>생후 두 달, 물병보다 작은 키, 몇 걸음 물러난 시점으로 다시 뽑자 작고 아기자기하게 나옴</td>
+<td>DAILY011</td>
+<td>제작자가 "비슷한 느낌으로 더"를 요청한 기준 사진입니다. 웃지 않는 표정, 상표 없는 물병도 지시대로 나왔습니다. 러닝머신 머리 쪽 명판에 흐린 글자가 있습니다(노드 <code>i-aWmdDkYmgC</code>)</td>
+</tr>
+<tr>
+<td>「사람처럼 쪼그려 앉기(street squat)」를 썼는데 동물이 앉은 자세로 나옴</td>
+<td>DAILY017</td>
+<td>아기 강아지와 고양이의 짧은 다리로는 쪼그려 앉기가 잘 안 나옵니다. 옷차림과 표정(큰 재킷, 곁눈질)만으로도 웃음은 살았습니다. 우유갑 같은 포장은 <code>plain</code> 이라고 써도 옆면에 글자와 바코드가 나오니 앞면만 보이게 들게 합니다(<code>holding the carton with its blank front to the camera</code>, 아직 시험하지 않음)</td>
+</tr>
+<tr>
+<td>「싸구려 CCTV가 위에서 내려다본 어안 화면」으로 쓰자 정면이 아닌 기발한 구도와 저화질이 한 번에 나옴</td>
+<td>DAILY019</td>
+<td>찍는 사람을 정하는 것(CCTV, 몰래 찍는 친구, 플래시를 든 행인)이 구도와 질감을 함께 바꿉니다. 드러누워 라바콘에 다리 걸치기, 풍선껌처럼 몸짓 소품 하나가 「양아치」를 만듭니다</td>
+</tr>
+<tr>
+<td>옷이 사람 패딩이 아니라 등에 얹는 반려견 패딩 조끼로 나옴</td>
+<td>DAILY020</td>
+<td>엎드리거나 네 발로 선 자세에서는 옷이 반려견 옷이 됩니다(DAILY008과 같음). 사람 옷이 중요하면 <code>front legs through the sleeves</code>를 꼭 넣고, 앉거나 선 자세로 씁니다</td>
+</tr>
+<tr>
+<td>「친구가 일회용 필름 카메라로 플래시를 터뜨려 찍은 스캔 35mm 사진」으로 쓰자 진짜 필름 사진이 나옴. 종이컵에 실제 커피 체인 로고가 생김</td>
+<td>DAILY021</td>
+<td>아날로그는 이렇게 프롬프트로 냅니다(후처리 노이즈는 제작자가 거절). 컵·캔·봉투는 <code>plain white paper cup with no logo</code>처럼 무늬 없음을 꼭 적습니다. 로고가 끝에 있으면 4:5를 지키며 잘라 냅니다</td>
+</tr>
+<tr>
+<td>DAILY021을 첫 참조로 걸고 「거의 그대로 두고 두부만 바꿔라」로 쓰자 장면·빛·우니가 유지되고 두부 표정만 바뀜</td>
+<td>DAILY022</td>
+<td>마음에 든 결과를 조금 고칠 때는 새로 쓰지 말고 그 결과 노드를 첫 참조로 겁니다. 못된 표정은 <code>heavy-lidded half-closed eyes</code>, <code>one side of his lip curled up to show a tiny tooth in a sneer</code>가 통했습니다</td>
+</tr>
+<tr>
+<td>눈을 <code>sleepy and heavy-lidded, almost closed</code>, <code>eyes half closed, dozing</code>으로 쓰자 둘 다 졸린 눈으로 나옴. 뚱하지 않고 귀여움</td>
+<td>DAILY023</td>
+<td>「기본 룩」 6번이 맞다는 첫 확인입니다. 「버튼과 층수 표시는 화면 밖」으로 엘리베이터 글자도 막혔습니다. 「손잡이에 겨우 닿는 키」를 쓰자 손잡이 봉 위에 올라서 버렸습니다 — 바닥에 서야 하면 <code>standing on the floor</code>를 적습니다</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="쓰지-않는-것">쓰지 않는 것</h2>
+<ul>
+<li><strong>레퍼런스의 장면을 그대로 옮긴 사진.</strong> 문법만 가져오고 구도, 옷, 장소 조합은 새로 짭니다. 다른 계정의 캐릭터와 닮게 만들지 않습니다.</li>
+<li><strong>상표, 실존 가게 이름, 읽히는 글자.</strong> 헤드폰과 가방은 로고 없는 것으로 씁니다.</li>
+<li><strong>술, 담배, 도박.</strong> 컵과 머그는 들고 있거나 곁에 두는 소품으로만 씁니다.</li>
+<li>~~강아지에게 해로운 음식을 먹는 장면~~ — 2026-12-09 제작자가 콜라, 햄버거를 먹고 마시는 장면을 원해 이 줄은 지웠습니다. 사람의 음식을 먹는 것이 이 포맷의 웃음입니다. 캡션에서 강아지에게 먹이라고 권하는 말은 쓰지 않습니다.</li>
+<li><strong>울거나 다치거나 아픈 모습.</strong> 피곤하고 졸린 것까지만 씁니다.</li>
+<li><strong>또렷한 사람 얼굴.</strong> 사람은 잘리고 흐린 모습으로만 나옵니다.</li>
+<li><strong>다른 동물.</strong> 친구는 고양이 우니(UNI) 하나입니다. 다른 동물은 쓰지 않습니다.</li>
+</ul>
+<h2 id="시험-계획">시험 계획</h2>
+<ul>
+<li><strong>분량</strong> — 이미지만 만듭니다(2026-12-09 제작자 결정). 대표컷 한 장부터 뽑고, 반응을 보며 주제를 늘립니다.</li>
+<li><strong>순서</strong> — 대표컷을 먼저 뽑아 제작자가 봅니다. 룩과 두부의 얼굴이 맞으면 나머지 세 장을 만들어 묶음으로 올리거나, 대표컷 한 장만 올립니다.</li>
+<li><strong>올리는 곳</strong> — TOFU WORLD Instagram 피드입니다.</li>
+<li><strong>크레딧(추정)</strong> — 이미지 한 장이 약 11~14이므로 네 장 묶음 하나가 다시 뽑는 것까지 70~110쯤입니다. 실제 값은 첫 생성 때 확인합니다.</li>
+<li><strong>볼 숫자</strong> — Instagram의 도달, 저장, 공유, 좋아요를 같은 주의 여행편 릴스와 견줍니다. 이 포맷은 저장과 공유로 퍼지므로 그 두 값을 먼저 봅니다. 기록은 <code>EPISODE_PLAN.md</code> 「성과」에 적습니다.</li>
+<li><strong>기록</strong> — 생성 결과와 실제 프롬프트는 <code>logs/YYYY-MM.md</code>에 적고, 틀이 틀린 곳은 이 문서를 고칩니다.</li>
+</ul>
+<h2 id="정하지-않은-것">정하지 않은 것</h2>
+<p>제작자가 정할 것들입니다. 정해지면 이 절에서 지우고 본문에 넣습니다.</p>
+<ol>
+<li><strong>늘 지니는 소품</strong> — 두부를 알아보게 하는 소품 하나(예: 작은 캔버스 가방, 은색 헤드폰)를 모든 주제에 넣을지.</li>
+<li><strong>배경이 되는 도시</strong> — 어느 도시인지 드러내지 않을지, 서울의 일상(편의점, 지하철, 한강)을 앞에 내세울지.</li>
+</ol>
+<h2 id="주제-은행">주제 은행</h2>
+<p>주제가 필요할 때 여기서 고릅니다. 쓴 주제는 지우고 <code>logs/</code>에 적습니다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th class="nw">갈래</th>
+<th class="nw">주제</th>
+<th>사이 순간</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="nw">출근·일</td>
+<td class="nw">엘리베이터</td>
+<td>만원 엘리베이터 구석에서 층수가 바뀌기를 기다림</td>
+</tr>
+<tr>
+<td class="nw">출근·일</td>
+<td class="nw">회의</td>
+<td>긴 회의 탁자 끝에서 턱만 겨우 올려놓고 듣는 중</td>
+</tr>
+<tr>
+<td class="nw">출근·일</td>
+<td class="nw">점심 줄</td>
+<td>구내식당 줄에서 제 몸만 한 식판을 들고 서 있음</td>
+</tr>
+<tr>
+<td class="nw">출근·일</td>
+<td class="nw">오후 세 시</td>
+<td>모니터 앞에서 머그를 두 앞발로 감싸고 멍하니 있음</td>
+</tr>
+<tr>
+<td class="nw">퇴근·밤</td>
+<td class="nw">막차</td>
+<td>텅 빈 버스 맨 뒷자리 창에 머리를 기대고 있음</td>
+</tr>
+<tr>
+<td class="nw">퇴근·밤</td>
+<td class="nw">빨래방</td>
+<td>돌아가는 건조기 앞 의자에 앉아 지켜보는 중</td>
+</tr>
+<tr>
+<td class="nw">퇴근·밤</td>
+<td class="nw">택배</td>
+<td>현관 앞에서 제 몸보다 큰 상자를 끌어안고 서 있음</td>
+</tr>
+<tr>
+<td class="nw">퇴근·밤</td>
+<td class="nw">새벽 냉장고</td>
+<td>열린 냉장고 불빛 앞에 서서 무엇을 먹을지 고민</td>
+</tr>
+<tr>
+<td class="nw">주말</td>
+<td class="nw">마트</td>
+<td>제 몸만 한 장바구니를 끌어안고 진열대를 올려다봄</td>
+</tr>
+<tr>
+<td class="nw">주말</td>
+<td class="nw">서점</td>
+<td>책장 사이 바닥에 앉아 책에 빠져 있음</td>
+</tr>
+<tr>
+<td class="nw">주말</td>
+<td class="nw">카페 창가</td>
+<td>노트북 앞에서 턱을 괴고 창밖을 보는 중</td>
+</tr>
+<tr>
+<td class="nw">주말</td>
+<td class="nw">이불 밖</td>
+<td>침대에서 이불을 뒤집어쓰고 얼굴만 내놓음</td>
+</tr>
+<tr>
+<td class="nw">겨울</td>
+<td class="nw">붕어빵 줄</td>
+<td>줄 맨 끝에서 두 앞발을 주머니에 넣고 기다림</td>
+</tr>
+<tr>
+<td class="nw">겨울</td>
+<td class="nw">눈 온 아침</td>
+<td>눈 덮인 계단 앞에서 내려갈지 망설이는 중</td>
+</tr>
+<tr>
+<td class="nw">겨울</td>
+<td class="nw">연말 야근</td>
+<td>불 꺼진 사무실에 혼자 켜진 모니터 불빛</td>
+</tr>
+<tr>
+<td class="nw">겨울</td>
+<td class="nw">새해 첫 출근</td>
+<td>현관 거울 앞에서 목도리를 고쳐 매는 중</td>
+</tr>
+<tr>
+<td class="nw">비</td>
+<td class="nw">우산</td>
+<td>투명 우산을 쓰고 웅덩이 앞에서 멈춰 섬</td>
+</tr>
+<tr>
+<td class="nw">비</td>
+<td class="nw">정류장</td>
+<td>비 오는 정류장 지붕 아래에서 버스가 오는 쪽을 봄</td>
+</tr>
+</tbody>
+</table></div><p class="src">원본 <code>tofu-world/DAILY_GUIDE.md</code> · 페이지 생성 2026-12-09 23:18. 내용은 원본 마크다운을 고친 뒤 <code>tools/build_site.py</code>로 다시 만듭니다.</p></article></main><script>
+document.addEventListener('click',function(e){var b=e.target.closest('.copy');if(!b)return;
+var t=b.parentNode.querySelector('pre').innerText.replace(/\n$/,'');
+function ok(){b.textContent='복사됨';b.classList.add('done');setTimeout(function(){b.textContent='복사';b.classList.remove('done')},1400)}
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok)}
+else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();ok()}});
+(function(){var box=document.querySelector('.toc details');if(!box)return;
+var wide=matchMedia('(min-width:1120px)'),map={},heads=[],cur=null,wait=false;
+[].forEach.call(box.querySelectorAll('a'),function(a){map[decodeURIComponent(a.getAttribute('href').slice(1))]=a});
+[].forEach.call(document.querySelectorAll('.doc h2[id],.doc h3[id]'),function(h){if(map[h.id])heads.push(h)});
+if(!heads.length)return;
+function spy(){wait=false;var pick=heads[0],i;
+for(i=0;i<heads.length;i++){if(heads[i].getBoundingClientRect().top<=96)pick=heads[i];else break}
+if(pick===cur)return;cur=pick;
+[].forEach.call(box.querySelectorAll('.on,.open'),function(n){n.classList.remove('on','open')});
+var a=map[pick.id],li=a.parentNode;a.classList.add('on');
+while(li&&li.parentNode.parentNode!==box)li=li.parentNode.parentNode;
+if(li)li.classList.add('open');
+if(wide.matches){var y=a.offsetTop;if(y<box.scrollTop+8||y>box.scrollTop+box.clientHeight-48)box.scrollTop=Math.max(0,y-box.clientHeight/2)}}
+addEventListener('scroll',function(){if(!wait){wait=true;requestAnimationFrame(spy)}},{passive:true});
+box.addEventListener('click',function(e){if(e.target.closest('a')&&!wide.matches)box.open=false});
+spy()})();
+</script></body></html>
