@@ -289,7 +289,7 @@ a.card.main:hover,a.card.main:focus-visible{border-color:#d9a514;box-shadow:0 14
 <ul>
 <li><strong>성과 (12/9 오전 9시 50분쯤)</strong> — 세 플랫폼의 조회수와 좋아요를 <code>EPISODE_PLAN.md</code> 「성과」에 적었습니다. 열 편의 합은 YouTube 조회 92회, Instagram 좋아요 491개, TikTok 조회 3,626회입니다. 시청 시간 수치는 아직 없습니다. creator-hub가 그 수치를 주도록 12/9에 고쳐 배포했고, 실제 값은 제작자가 대시보드를 열어야 보입니다. 자세한 것은 맨 아래 「2026.12.09 · 세 플랫폼 수치, creator-hub 시청 수치와 조회 전용 API」에 있습니다.</li>
 <li><strong>12/9 제작자 결정 두 가지</strong> 를 지침과 12월 콘티에 반영했습니다: 마지막 샷은 두부의 큰 얼굴이 카메라를 3초 이상 보는 「결과 얼굴」, 가장 크게 놓친 직후 1초는 풀 죽은 모습. EP012~EP031 20편의 콘티가 바뀌었고, EP012와 EP013은 노드 프롬프트까지 새로 썼습니다(생성 전). 1월 콘티 62편에는 아직 반영하지 않았습니다. 자세한 것은 맨 아래 「2026.12.09 · 시청자 감정 점검, 결과 얼굴과 풀 죽는 순간」에 있습니다.</li>
-<li><code>/tofu</code> 사이트에는 12/9에 고친 것을 아직 올리지 않았습니다.</li>
+<li><code>/tofu</code> 사이트에는 12/9 저녁까지 고친 것을 모두 올렸습니다.</li>
 <li>업로드는 EP010까지 끝났고 다음은 EP011입니다. 로컬 <code>영상/</code>에는 EP001~EP011 업로드 영상이 하나씩 있습니다(<code>EP### · 제목.mp4</code>). 원본은 Newtake 노드에 있습니다.</li>
 <li>캔버스의 영상 노드는 EP001~EP031이 번호마다 하나씩이고, 이름이 로컬 파일과 같습니다.</li>
 <li>쓰지 않는 판은 지웠습니다(12/8 제작자 지시): EP007 옛 판, EP009 옛 판, 에펠탑 12/7판, 바게트, 카페 의자. 로컬에만 남은 것은 <code>영상/롱폼 소스/</code>의 에펠탑 원테이크(25초)입니다.</li>
@@ -302,7 +302,7 @@ a.card.main:hover,a.card.main:focus-visible{border-color:#d9a514;box-shadow:0 14
 <li>크레딧 잔액을 웹에서 확인(EP012~EP023 12편에 2,580크레딧).</li>
 <li>EP024를 옛 영상으로 올릴지 새 콘티로 만들지, EP024 끝의 서울 예고 소품 정하기.</li>
 <li>1월 콘티(<code>conti/2027-01.md</code>) 62편에 12/9 지침 반영. EP012~EP014 생성 결과에서 두 지침이 영상으로 확인된 뒤에 합니다. 끝 장면을 다시 쓸 회차는 엔딩 ②·⑦ 21편이고, 반영을 마치면 그 문서 머리말의 「12/9 지침」 줄을 지웁니다(그래야 검사 도구가 12/9 규칙으로 검사합니다).</li>
-<li><code>/tofu</code> 사이트 반영(제작자 지시가 있을 때). 12/9에 고친 지침, 콘티, 계획, 로그가 아직 올라가지 않았습니다.</li>
+<li><code>/tofu</code> 사이트 — 12/9 저녁에 전부 반영하고 올렸습니다(plan 레포 <code>bc542b7</code>). 문서를 고치면 다시 빌드해 올립니다.</li>
 <li>시청 시간 수치를 <code>EPISODE_PLAN.md</code> 「성과」에 적기. 조회수와 좋아요는 12/9에 두 번 적었습니다. 남은 것은 YouTube 평균 시청 비율, Instagram 조회수 · 평균 시청 시간 · 넘김 비율입니다. creator-hub 대시보드의 리스트 보기에 12/9부터 나옵니다(실제 값은 아직 확인하지 못함). 「본 비율」은 YouTube Studio에서만 봅니다.</li>
 <li>creator-hub 조회 전용 API 설정(제작자). 키 만들기, Vercel 환경변수 <code>STATS_API_KEY</code>, Upstash for Redis 연결, 재배포, 대시보드 한 번 열기의 순서이고 절차는 <code>creator-hub/README.md</code> 8번에 있습니다. 끝나면 Claude가 <code>node scripts/stats.mjs</code>로 세 플랫폼 수치를 직접 읽습니다. 그 전에는 제작자가 응답을 붙여 줘야 합니다.</li>
 <li>Instagram 조회수 확인(제작자). 대시보드를 새로 고쳐 Instagram 줄에 조회수가 뜨는지 봅니다. 안 뜨면 필터 아래 ⚠️ 줄의 문구가 원인입니다. 권한 문구가 나오면 Meta 콘솔의 연동 구성에 <code>instagram_manage_insights</code>를 넣고 Instagram을 다시 연동합니다.</li>
@@ -2180,6 +2180,7 @@ No dialogue, no narration, no subtitles, no captions, no title cards, no logos a
 </li>
 <li><strong>업로드 시각</strong> — 매일 한국 시각 오전 10시(UTC 01시, 미국 동부 전날 저녁 8시). <code>UPLOAD_README.md</code>와 <code>PRODUCTION_GUIDE.md</code>에 적었습니다.</li>
 <li><strong>사이트</strong> — <code>tools/build_site.py</code>가 12월 캡션을 1월보다 앞에 두도록 고쳤습니다(해를 넘기는 달 순서).</li>
+<li><strong>사이트 반영</strong> — <code>build_site.py</code>로 빌드해 plan 레포 <code>public/tofu</code>만 커밋(<code>bc542b7</code>)하고 z1nun으로 푸시한 뒤 fdtech2018로 돌렸습니다. 새 페이지: <code>captions-1.html</code>(1월 캡션), <code>daily.html</code>(TOFU DAILY 지침).</li>
 </ul><p class="src">원본 <code>tofu-world/logs/2026-12.md</code> · 페이지 생성 2026-12-09 23:18. 내용은 원본 마크다운을 고친 뒤 <code>tools/build_site.py</code>로 다시 만듭니다.</p></article></main><script>
 document.addEventListener('click',function(e){var b=e.target.closest('.copy');if(!b)return;
 var t=b.parentNode.querySelector('pre').innerText.replace(/\n$/,'');
