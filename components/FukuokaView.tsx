@@ -4,53 +4,29 @@ import styles from "@/app/fukuoka/fukuoka.module.css";
 import {
   EXPENSES,
   EXPENSE_TOTAL,
-  OUTBOUND,
   TRIP_DAYS,
   GYUHO_MENU,
   OUT_FLIGHTS,
   RETURN_FLIGHTS,
-  RETURN_STEPS,
   CAUTIONS,
   VJW,
   SPOT_CATEGORIES,
   SEASON_TIPS,
   STAYS,
   type Flight,
-  type Step,
 } from "@/lib/fukuoka-data";
 import ScrollFx from "@/components/ScrollFx";
 
 // Left scroll-spy nav items (desktop) — order matches section ids s1..s6.
 const NAV = [
-  { id: "s1", n: "01", t: "여행 경비" },
-  { id: "s2", n: "02", t: "가는 날" },
-  { id: "s3", n: "03", t: "오는 날" },
-  { id: "s4", n: "04", t: "숙소" },
-  { id: "s5", n: "05", t: "주의사항" },
-  { id: "s6", n: "06", t: "입국준비" },
-  { id: "s7", n: "07", t: "갈만한 곳" },
-  { id: "s8", n: "08", t: "일정" },
+  { id: "s2", n: "01", t: "날짜별 일정" },
+  { id: "s1", n: "02", t: "여행 경비" },
+  { id: "s4", n: "03", t: "숙소" },
+  { id: "s5", n: "04", t: "주의사항" },
+  { id: "s6", n: "05", t: "입국준비" },
+  { id: "s7", n: "06", t: "갈만한 곳" },
+  { id: "s8", n: "07", t: "규호 메뉴" },
 ] as const;
-
-// Single-left-rail vertical timeline (shared by 가는 날 / 오는 날).
-function Timeline({ steps }: { steps: readonly Step[] }) {
-  return (
-    <ul className={`${styles.timeline} rv`}>
-      {steps.map((s) => (
-        <li key={s.title} className={styles.tItem}>
-          <span className={styles.tNode} aria-hidden />
-          <div className={styles.tContent}>
-            <div className={styles.stepTime}>{s.time}</div>
-            <div className={styles.stepBody}>
-              <b>{s.title}</b>
-              {s.body}
-            </div>
-          </div>
-        </li>
-      ))}
-    </ul>
-  );
-}
 
 function FlightCards({ flights }: { flights: readonly Flight[] }) {
   return (
@@ -110,12 +86,51 @@ export default function FukuokaView() {
           </div>
         </div>
 
-        <section id="s1" className="rv">
+        <section id="s2" className="rv" aria-labelledby="trip-days-title">
           <div className="sechead">
             <div className="secno">01</div>
             <div>
+              <h2 id="trip-days-title">🗓 날짜별 일정 · 1/12–1/15</h2>
+              <div className="why">한국과 일본은 시차가 없어요. 항공·확정 버스 외 방문 시간은 목표입니다.</div>
+            </div>
+          </div>
+          <p className={styles.note} aria-label="날짜로 이동">
+            <a href="#day-12">1/12 화</a> · <a href="#day-13">1/13 수</a> · <a href="#day-14">1/14 목</a> · <a href="#day-15">1/15 금</a>
+          </p>
+          {TRIP_DAYS.filter((day) => day.title.startsWith("1/11")).map((day) => (
+            <details key={day.title} className={styles.placeholder}>
+              <summary><b>{day.title}</b></summary>
+              <ul style={{ marginTop: 8, paddingLeft: "1.25rem" }}>
+                {day.steps.map((step) => <li key={step.time}><b>{step.time}</b> · {step.body}</li>)}
+              </ul>
+            </details>
+          ))}
+          {TRIP_DAYS.filter((day) => !day.title.startsWith("1/11")).map((day) => (
+            <article id={"day-" + day.title.slice(2, 4)} key={day.title} className={styles.placeholder} style={{ scrollMarginTop: 24 }}>
+              <h3 style={{ margin: "0 0 10px" }}>{day.title}</h3>
+              <ol style={{ margin: "0 0 12px", paddingLeft: "1.25rem" }}>
+                {day.steps.map((step) => (
+                  <li key={step.time + step.body} style={{ marginBottom: 6 }}><b>{step.time}</b> · {step.body}</li>
+                ))}
+              </ol>
+              {day.title.startsWith("1/12") && (
+                <p>마티나 라운지: 면세구역 4층 252번 게이트 맞은편, 06:00–22:00. 적격 현대카드 NOL 실물과 당일 탑승권 필요. 무료는 조건을 충족한 카드 명의자 본인만. <a href="https://img.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=NOLHC">카드 혜택 ↗</a> · <a href="https://www.highwaybus.com/gp/info/busStopInfoDetail?lineId=482&amp;stationCd=1139">유후인행 버스 승차장 안내 ↗</a></p>
+              )}
+              {day.title.startsWith("1/13") && (
+                <p><a href="https://owls-cats-forest.com/free/mameshiba-yufuin">마메시바 카페 공식 안내 ↗</a> · <a href="https://www.nishitetsu.jp/bus/highwaybus/rosen/yufuin/">유후인호 시간표 ↗</a></p>
+              )}
+              {day.title.startsWith("1/12") && <FlightCards flights={OUT_FLIGHTS} />}
+              {day.title.startsWith("1/15") && <FlightCards flights={RETURN_FLIGHTS} />}
+            </article>
+          ))}
+        </section>
+
+        <section id="s1" className="rv">
+          <div className="sechead">
+            <div className="secno">02</div>
+            <div>
               <h2>💰 여행 경비</h2>
-              <div className="why">항공권 · 리무진 · 숙소 — 날짜 순서로.</div>
+              <div className="why">항공권 · 숙소 · 공항 리무진 · 유후인 고속버스</div>
             </div>
           </div>
           <ul className={`${styles.timeline} rv`}>
@@ -157,39 +172,9 @@ export default function FukuokaView() {
           <div className={styles.costNote}>{EXPENSE_TOTAL.note}</div>
         </section>
 
-        <section id="s2" className="rv">
-          <div className="sechead">
-            <div className="secno">02</div>
-            <div>
-              <h2>🛫 1/12(화) — 가는 날</h2>
-              <div className="why">06시 리무진 → 11:10 비행기 → 점심부터 Day 1.</div>
-            </div>
-          </div>
-          <Timeline steps={OUTBOUND} />
-          <p className={styles.note} style={{ marginTop: 12 }}>
-            ✅ 확정 항공편
-          </p>
-          <FlightCards flights={OUT_FLIGHTS} />
-        </section>
-
-        <section id="s3" className="rv">
-          <div className="sechead">
-            <div className="secno">03</div>
-            <div>
-              <h2>🛬 1/15(금) — 오는 날</h2>
-              <div className="why">오전편 귀국 → 이른 오후 춘천 귀가. 마지막 날은 이동일.</div>
-            </div>
-          </div>
-          <Timeline steps={RETURN_STEPS} />
-          <p className={styles.note} style={{ marginTop: 12 }}>
-            ✅ 확정 항공편 — 10:00 출발이라 1/15 관광은 거의 없음
-          </p>
-          <FlightCards flights={RETURN_FLIGHTS} />
-        </section>
-
         <section id="s4" className="rv">
           <div className="sechead">
-            <div className="secno">04</div>
+            <div className="secno">03</div>
             <div>
               <h2>🏨 숙소</h2>
               <div className="why">유후인 1박 + 하카타 2박 — 이름을 누르면 구글맵이 열려요.</div>
@@ -226,7 +211,7 @@ export default function FukuokaView() {
 
         <section id="s5" className="rv">
           <div className="sechead">
-            <div className="secno">05</div>
+            <div className="secno">04</div>
             <div>
               <h2>⚠️ 주의사항</h2>
               <div className="why">예매 전 꼭 확인할 것들.</div>
@@ -244,7 +229,7 @@ export default function FukuokaView() {
 
         <section id="s6" className="rv">
           <div className="sechead">
-            <div className="secno">06</div>
+            <div className="secno">05</div>
             <div>
               <h2>📱 입국 준비 — Visit Japan Web</h2>
               <div className="why">출발 전 미리 등록하면 입국이 빨라져요.</div>
@@ -292,7 +277,7 @@ export default function FukuokaView() {
 
         <section id="s7" className="rv">
           <div className="sechead">
-            <div className="secno">07</div>
+            <div className="secno">06</div>
             <div>
               <h2>📍 갈만한 곳</h2>
               <div className="why">
@@ -340,29 +325,12 @@ export default function FukuokaView() {
 
         <section id="s8" className="rv">
           <div className="sechead">
-            <div className="secno">08</div>
+            <div className="secno">07</div>
             <div>
-              <h2>🗓 여행 일정</h2>
-              <div className="why">항공·숙소 확정 — 날짜 틀이 잡혔어요.</div>
+              <h2>🥩 야키니쿠 규호 메뉴</h2>
+              <div className="why">1월 13일 저녁 · 코스, 단품, 음료</div>
             </div>
           </div>
-          <p className="why">한국과 일본은 시차가 없어요. 항공·확정 버스 외 방문 시간은 목표입니다.</p>
-          {TRIP_DAYS.map((day) => (
-            <details key={day.title} className={styles.placeholder} open={day.title.startsWith("1/12") || day.title.startsWith("1/13")}>
-              <summary><b>{day.title}</b></summary>
-              <ol style={{ marginTop: 12, paddingLeft: "1.25rem" }}>
-                {day.steps.map((step) => (
-                  <li key={step.time + step.body} style={{ marginBottom: 6 }}><b>{step.time}</b> · {step.body}</li>
-                ))}
-              </ol>
-              {day.title.startsWith("1/12") && (
-                <p>마티나 라운지: 면세구역 4층 252번 게이트 맞은편, 06:00–22:00. 적격 현대카드 NOL 실물과 당일 탑승권 필요. 무료는 조건을 충족한 카드 명의자 본인만. <a href="https://img.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=NOLHC">카드 혜택 ↗</a> · <a href="https://www.highwaybus.com/gp/info/busStopInfoDetail?lineId=482&amp;stationCd=1139">유후인행 버스 승차장 안내 ↗</a></p>
-              )}
-              {day.title.startsWith("1/13") && (
-                <p><a href="https://owls-cats-forest.com/free/mameshiba-yufuin">마메시바 카페 공식 안내 ↗</a> · <a href="https://www.nishitetsu.jp/bus/highwaybus/rosen/yufuin/">유후인호 시간표 ↗</a></p>
-              )}
-            </details>
-          ))}
           <details className={styles.placeholder}>
             <summary><b>🥩 1/13 저녁 · 야키니쿠 규호 한국어 메뉴</b></summary>
             <p>야쿠인오도리역 도보 1분. 16:00–23:00, 음식 주문 마감 22:00, 화요일 휴무. 18:30 방문 목표로, 식당 예약은 미확정.</p>

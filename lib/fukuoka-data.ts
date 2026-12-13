@@ -52,15 +52,6 @@ export const EXPENSES: Expense[] = [
     confirmed: true,
   },
   {
-    date: "1/13 (수)",
-    icon: "🐕",
-    title: "유후인 마메시바 카페",
-    detail: "음료 한 잔 포함 · 매장 당일 발권",
-    cost: "¥1,100",
-    sub: "2인 ¥2,200 · 현장 구매",
-    confirmed: false,
-  },
-  {
     date: "1/13~1/15",
     icon: "🏨",
     title: "엔 호텔 하카타 · 2박",
