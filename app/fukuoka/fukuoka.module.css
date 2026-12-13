@@ -998,3 +998,64 @@
   .datePick { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .dayStep { grid-template-columns: minmax(77px, 23%) minmax(0, 1fr); gap: 9px; }
 }
+
+/* ---------- Gyuho menu ---------- */
+.gyuIntro { margin: 0 0 16px; color: var(--fuk-muted-strong); line-height: 1.6; font-size: .9rem; }
+.gyuIntro p { margin: 4px 0; }
+.gyuIntro b { color: var(--fuk-ink); }
+.gyuPicks, .gyuGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.gyuPicks div { border-radius: 12px; padding: 14px 16px; background: #eee9d8; }
+.gyuPicks span, .gyuPicks b, .gyuPicks small { display: block; }
+.gyuPicks span { color: #344d38; font-size: .8rem; font-weight: 700; }
+.gyuPicks b { margin: 4px 0; font-size: 1.05rem; }
+.gyuPicks small { line-height: 1.45; color: var(--fuk-muted-strong); }
+.gyuJump { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0; }
+.gyuJump a { border: 1px solid #d7cdb6; border-radius: 999px; padding: 6px 10px; font-size: .82rem; font-weight: 650; }
+.gyuJump a:focus-visible { outline: 2px solid #344d38; outline-offset: 2px; }
+.gyuGroup, .gyuFull { align-self: start; min-width: 0; padding: 13px 15px; border: 1px solid #e7deca; border-radius: 12px; background: #fffaf0; scroll-margin-top: 20px; }
+.gyuFull { grid-column: 1 / -1; }
+.gyuGroup h3, .gyuFull h3 { margin: 0 0 6px; color: #284334; font-size: 1rem; }
+.gyuList { margin: 0; }
+.gyuRow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 8px 0; border-bottom: 1px solid #e7deca; font-size: .91rem; line-height: 1.45; }
+.gyuRow:last-child { border: 0; }
+.gyuRow dt { min-width: 0; word-break: keep-all; overflow-wrap: anywhere; }
+.gyuRow dd { margin: 0; font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; text-align: right; color: #35492e; }
+.gyuRow .gyuDetail { grid-column: 1 / -1; white-space: normal; font-weight: 400; text-align: left; color: var(--fuk-muted-strong); font-size: .83rem; }
+.gyuNote { margin: 6px 0 0; color: var(--fuk-muted-strong); font-size: .8rem; line-height: 1.45; }
+@media (max-width: 580px) { .gyuGrid, .gyuPicks { grid-template-columns: 1fr; } }
+
+.gyuPaper {
+  --fuk-muted-strong: #615a48;
+  --fuk-ink: #27261f;
+  color: #27261f;
+  padding: clamp(12px, 3vw, 24px);
+  border: 1px solid #d5c8aa;
+  background: #f9f2e0;
+  border-radius: 14px;
+}
+.gyuCover {
+  text-align: center;
+  padding: 18px 8px 19px;
+  margin: 0 0 16px;
+  border: 1px solid #d7cdb6;
+  background: radial-gradient(ellipse at center, #fffaf0, #f4ead4);
+  position: relative;
+}
+.gyuCover::before, .gyuCover::after {
+  content: "";
+  position: absolute;
+  inset-inline: 6px;
+  border-top: 1px solid #d7cdb6;
+}
+.gyuCover::before { top: 5px; }
+.gyuCover::after { bottom: 5px; }
+.gyuEyebrow { color: #526247; letter-spacing: .2em; font-size: .68rem; font-weight: 700; margin: 0; }
+.gyuMark { color: #314733; font-family: "Yu Mincho", "Hiragino Mincho ProN", serif; letter-spacing: .14em; font-size: clamp(1.9rem, 7vw, 2.8rem); margin: 8px 0 0; line-height: 1.2; }
+.gyuSub { margin: 8px 0 0; color: #615a48; font-size: .8rem; letter-spacing: .05em; }
+.gyuSub span { padding-inline: 4px; color: #938466; }
+.gyuPaper a { color: #344d38; }
+.gyuGroup h3, .gyuFull h3 { border-bottom: 1px solid #e1d6bd; padding-bottom: 6px; }
+@media (max-width: 375px) {
+  .gyuRow { column-gap: 7px; }
+  .gyuGroup, .gyuFull { padding: 11px 12px; }
+}
