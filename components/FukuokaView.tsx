@@ -5,6 +5,8 @@ import {
   EXPENSES,
   EXPENSE_TOTAL,
   OUTBOUND,
+  TRIP_DAYS,
+  GYUHO_MENU,
   OUT_FLIGHTS,
   RETURN_FLIGHTS,
   RETURN_STEPS,
@@ -102,7 +104,7 @@ export default function FukuokaView() {
         <div className={`${styles.summaryCard} rv`}>
           <div className={styles.summaryLabel}>🧭 이동 루트</div>
           <div className={styles.summaryBody}>
-            <b>춘천 ↔ 인천 T2</b> 공항리무진 (가는 날 06시경 / 오는 날 13시경 차편) ·{" "}
+            <b>춘천 ↔ 인천 T2</b> 공항리무진 (가는 날 05:30 추천 / 오는 날 13시경) ·{" "}
             <b>인천 ↔ 후쿠오카</b> 에어부산 왕복 (가는 날 11:10 출발 · 오는 날
             10:00 출발) — 운전 없이 끝까지 대중교통
           </div>
@@ -112,7 +114,7 @@ export default function FukuokaView() {
           <div className="sechead">
             <div className="secno">01</div>
             <div>
-              <h2>💰 여행 경비 (1인)</h2>
+              <h2>💰 여행 경비</h2>
               <div className="why">항공권 · 리무진 · 숙소 — 날짜 순서로.</div>
             </div>
           </div>
@@ -146,7 +148,7 @@ export default function FukuokaView() {
             ))}
           </ul>
           <div className={styles.expTotal}>
-            <span className={styles.expTotalLabel}>확정분 합계</span>
+            <span className={styles.expTotalLabel}>예약 비용 참고</span>
             <div className={styles.costRight}>
               <b className={styles.expTotalMain}>{EXPENSE_TOTAL.total}</b>
               <div className={styles.expSub}>{EXPENSE_TOTAL.sub}</div>
@@ -165,7 +167,7 @@ export default function FukuokaView() {
           </div>
           <Timeline steps={OUTBOUND} />
           <p className={styles.note} style={{ marginTop: 12 }}>
-            ✅ 확정 항공편 — 예약번호 KE2DBG
+            ✅ 확정 항공편
           </p>
           <FlightCards flights={OUT_FLIGHTS} />
         </section>
@@ -344,16 +346,34 @@ export default function FukuokaView() {
               <div className="why">항공·숙소 확정 — 날짜 틀이 잡혔어요.</div>
             </div>
           </div>
-          <div className={styles.placeholder}>
-            ✈️ 틀: <b>1/12(화)</b> 12:50 도착 → 유후인行, 온천 료칸 1박 ·{" "}
-            <b>1/13(수)</b> 유후인 오전(긴린코) → 후쿠오카 복귀, 하카타 숙박 ·{" "}
-            <b>1/14(목)</b> 후쿠오카 풀데이(쇼핑·짐 정리 마무리) · <b>1/15(금)</b>{" "}
-            오전 이동일(10:00 출발). 날짜별 코스 빌더가 여기에 들어갈 예정 ✍️
-          </div>
+          <p className="why">한국과 일본은 시차가 없어요. 항공·확정 버스 외 방문 시간은 목표입니다.</p>
+          {TRIP_DAYS.map((day) => (
+            <details key={day.title} className={styles.placeholder} open={day.title.startsWith("1/12") || day.title.startsWith("1/13")}>
+              <summary><b>{day.title}</b></summary>
+              <ol style={{ marginTop: 12, paddingLeft: "1.25rem" }}>
+                {day.steps.map((step) => (
+                  <li key={step.time + step.body} style={{ marginBottom: 6 }}><b>{step.time}</b> · {step.body}</li>
+                ))}
+              </ol>
+              {day.title.startsWith("1/12") && (
+                <p>마티나 라운지: 면세구역 4층 252번 게이트 맞은편, 06:00–22:00. 적격 현대카드 NOL 실물과 당일 탑승권 필요. 무료는 조건을 충족한 카드 명의자 본인만. <a href="https://img.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=NOLHC">카드 혜택 ↗</a></p>
+              )}
+              {day.title.startsWith("1/13") && (
+                <p><a href="https://owls-cats-forest.com/free/mameshiba-yufuin">마메시바 카페 공식 안내 ↗</a> · <a href="https://www.nishitetsu.jp/bus/highwaybus/rosen/yufuin/">유후인호 시간표 ↗</a></p>
+              )}
+            </details>
+          ))}
+          <details className={styles.placeholder}>
+            <summary><b>🥩 1/13 저녁 · 야키니쿠 규호 한국어 메뉴</b></summary>
+            <p>야쿠인오도리역 도보 1분. 16:00–23:00, 음식 주문 마감 22:00, 화요일 휴무. 18:30 방문 목표로, 식당 예약은 미확정.</p>
+            <p>첫 방문은 규호 코스 1인 ¥7,990(2인 ¥15,980, 음료 별도). 가볍게는 와규 8종 모둠 ¥4,900 + A5 미니 스키야키 ¥1,090 + 모리오카 냉면 ¥890.</p>
+            {GYUHO_MENU.map((line) => <p key={line} style={{ marginTop: 8 }}>{line}</p>)}
+            <a href="https://yakiniku-gyuho.com/ko/menu/">규호 공식 메뉴 ↗</a>
+          </details>
         </section>
 
         <footer className={styles.footer}>
-          ✈️ 항공권 확정(2026-10-10, 에어부산 KE2DBG) · 리무진·지하철 가격은 2026-10-02 조사 기준 🧡
+          ✈️ 에어부산 왕복 항공권 확정 · 리무진·지하철 가격은 2026-10-02 조사 기준 🧡
         </footer>
       </div>
 
