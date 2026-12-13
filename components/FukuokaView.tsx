@@ -26,6 +26,7 @@ const NAV = [
   { id: "s6", n: "05", t: "입국준비" },
   { id: "s7", n: "06", t: "갈만한 곳" },
   { id: "s8", n: "07", t: "규호 메뉴" },
+  { id: "s9", n: "08", t: "우시오 스시" },
 ] as const;
 
 function FlightCards({ flights }: { flights: readonly Flight[] }) {
@@ -130,7 +131,7 @@ export default function FukuokaView() {
                   </ol>
                   <div className={styles.dayExtras}>
               {day.title.startsWith("1/12") && (
-                <p className={styles.dayNote}>마티나 라운지: 면세구역 4층 252번 게이트 맞은편, 06:00–22:00. 적격 현대카드 NOL 실물과 당일 탑승권 필요. 무료는 조건을 충족한 카드 명의자 본인만. <a href="https://img.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=NOLHC">카드 혜택 ↗</a> · <a href="https://www.highwaybus.com/gp/info/busStopInfoDetail?lineId=533&amp;stationCd=1139">유후인행 버스 승차장 안내 ↗</a></p>
+                <p className={styles.dayNote}>마티나 라운지: 면세구역 4층 252번 게이트 맞은편, 06:00–22:00. 적격 현대카드 NOL 실물과 당일 탑승권 필요. 무료는 조건을 충족한 카드 명의자 본인만. <a href="https://img.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=NOLHC">카드 혜택 ↗</a> · <a href="https://www.highwaybus.com/gp/info/busStopInfoDetail?lineId=533&amp;stationCd=1139">유후인행 버스 승차장 안내 ↗</a> · <a href="#s9">저녁 우시오 메뉴 ↓</a></p>
               )}
               {day.title.startsWith("1/13") && (
                 <p className={styles.dayNote}><a href="https://owls-cats-forest.com/free/mameshiba-yufuin">마메시바 카페 공식 안내 ↗</a> · <a href="https://www.nishitetsu.jp/bus/highwaybus/rosen/yufuin/">유후인호 시간표 ↗</a> · <a href="https://canalcity.co.jp/event/detail/40">캐널시티 쇼 시간표 ↗</a></p>
@@ -361,6 +362,28 @@ export default function FukuokaView() {
             {GYUHO_MENU.map((line) => <p key={line} style={{ marginTop: 8 }}>{line}</p>)}
             <a href="https://yakiniku-gyuho.com/ko/menu/">규호 공식 메뉴 ↗</a>
           </details>
+        </section>
+
+        <section id="s9" className="rv" aria-labelledby="ushio-menu-title">
+          <div className="sechead">
+            <div className="secno">08</div>
+            <div>
+              <h2 id="ushio-menu-title">🍣 스시 다이닝 우시오</h2>
+              <div className="why">1월 12일 저녁 19:00 목표 · 유후인역 도보 약 3분</div>
+            </div>
+          </div>
+          <div className={styles.dayCard}>
+            <div className={styles.dayHeader}><h3>둘이 가면 이렇게 주문</h3></div>
+            <ol className={styles.daySteps}>
+              <li className={styles.dayStep}><b className={styles.dayTime}>메인</b><span className={styles.dayBody}><b>초밥</b> · 모둠이 있으면 1접시, 아니면 도미(鯛)부터 몇 점씩.</span></li>
+              <li className={styles.dayStep}><b className={styles.dayTime}>곁들임</b><span className={styles.dayBody}><b>토리텐(とり天)</b> · 오이타식 닭튀김 한 접시를 나눠 먹기.</span></li>
+              <li className={styles.dayStep}><b className={styles.dayTime}>회가 당기면</b><span className={styles.dayBody}><b>모둠회 5종</b> · 초밥 대신 고르거나, 둘이 더 배고플 때 추가.</span></li>
+            </ol>
+            <div className={styles.dayExtras}>
+              <p className={styles.dayNote}>가와카미 3064-1 2층 · 현금 지참 권장 · 식당 예약 미확정</p>
+              <p className={styles.dayNote}><a href="https://autoreserve.com/ja/restaurants/TT8wSwULuwdKuXdjKxxn">매장 안내 ↗</a> · <a href="https://qaz001.tistory.com/328">메뉴 사진과 방문 후기 ↗</a></p>
+            </div>
+          </div>
         </section>
 
         <footer className={styles.footer}>
