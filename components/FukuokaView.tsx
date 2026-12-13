@@ -331,13 +331,44 @@ export default function FukuokaView() {
               <div className="why">1월 13일 저녁 · 코스, 단품, 음료</div>
             </div>
           </div>
-          <details className={styles.placeholder}>
-            <summary><b>🥩 1/13 저녁 · 야키니쿠 규호 한국어 메뉴</b></summary>
-            <p>야쿠인오도리역 도보 1분. 16:00–23:00, 음식 주문 마감 22:00, 화요일 휴무. 18:30 방문 목표로, 식당 예약은 미확정.</p>
-            <p>첫 방문은 규호 코스 1인 ¥7,990(2인 ¥15,980, 음료 별도). 가볍게는 와규 8종 모둠 ¥4,900 + A5 미니 스키야키 ¥1,090 + 모리오카 냉면 ¥890.</p>
-            {GYUHO_MENU.map((line) => <p key={line} style={{ marginTop: 8 }}>{line}</p>)}
-            <a href="https://yakiniku-gyuho.com/ko/menu/">규호 공식 메뉴 ↗</a>
-          </details>
+          <div className={styles.gyuIntro}>
+            <p><b>1월 13일 18:30 방문 목표</b> · 야쿠인오도리역 도보 1분</p>
+            <p>16:00–23:00 · 음식 주문 22:00까지 · 화요일 휴무</p>
+            <p>메뉴판 6장 한국어판 · 가격은 엔화(세금 포함) · <a href="https://yakiniku-gyuho.com/ko/menu/">공식 메뉴 ↗</a></p>
+          </div>
+          <div className={styles.gyuPicks}>
+            <div><span>첫 방문이라면</span><b>규호 코스</b><small>1인 ¥7,990 · 2인 ¥15,980 (음료 별도)</small></div>
+            <div><span>가볍게 먹는다면</span><b>와규 8종 모둠</b><small>¥4,900 · 미니 스키야키와 냉면 추가 추천</small></div>
+          </div>
+          <nav className={styles.gyuJump} aria-label="규호 메뉴 분류">
+            <a href="#gyu-0">코스</a>
+            <a href="#gyu-9">고기 단품</a>
+            <a href="#gyu-1">고기 초밥</a>
+            <a href="#gyu-2">내장·구이</a>
+            <a href="#gyu-4">밥·디저트</a>
+            <a href="#gyu-5">주류</a>
+            <a href="#gyu-8">무알코올</a>
+          </nav>
+          <div className={styles.gyuGrid}>
+            {[0, 9, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => {
+              const category = GYUHO_MENU[i];
+              return (
+                <div id={`gyu-${i}`} key={category.title} className={i === 0 ? styles.gyuFull : styles.gyuGroup}>
+                  <h3>{i === 9 ? "고기 단품" : category.title}</h3>
+                  {i === 9 && <p className={styles.gyuNote}>사진에는 없고 공식 메뉴에 있는 항목</p>}
+                  <dl className={styles.gyuList}>
+                    {category.items.map(({name, price, detail}) => (
+                      <div key={name} className={styles.gyuRow}>
+                        <dt>{name}</dt><dd>{price}</dd>
+                        {detail && <dd className={styles.gyuDetail}>{detail}</dd>}
+                      </div>
+                    ))}
+                  </dl>
+                  {category.notes.map(note => <p key={note} className={styles.gyuNote}>{note}</p>)}
+                </div>
+              );
+            })}
+          </div>
         </section>
 
         <footer className={styles.footer}>
