@@ -971,27 +971,30 @@
   line-height: 1.55;
 }
 
-/* ---------- Gyuho menu ---------- */
-.gyuIntro { margin: 0 0 16px; color: var(--fuk-muted-strong); line-height: 1.6; font-size: .9rem; }
-.gyuIntro p { margin: 4px 0; }
-.gyuIntro b { color: var(--fuk-ink); }
-.gyuPicks, .gyuGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.gyuPicks div { border-radius: 12px; padding: 14px 16px; background: var(--fuk-accent-soft); }
-.gyuPicks span, .gyuPicks b, .gyuPicks small { display: block; }
-.gyuPicks span { color: var(--fuk-accent); font-size: .8rem; font-weight: 700; }
-.gyuPicks b { margin: 4px 0; font-size: 1.05rem; }
-.gyuPicks small { line-height: 1.45; color: var(--fuk-muted-strong); }
-.gyuJump { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0; }
-.gyuJump a { border: 1px solid #dce3f6; border-radius: 999px; padding: 6px 10px; font-size: .82rem; font-weight: 650; }
-.gyuJump a:focus-visible { outline: 2px solid var(--fuk-accent); outline-offset: 2px; }
-.gyuGroup, .gyuFull { align-self: start; min-width: 0; padding: 13px 15px; border: 1px solid var(--fuk-hair); border-radius: 12px; background: #fff; scroll-margin-top: 20px; }
-.gyuFull { grid-column: 1 / -1; }
-.gyuGroup h3, .gyuFull h3 { margin: 0 0 6px; color: var(--fuk-accent-strong); font-size: 1rem; }
-.gyuList { margin: 0; }
-.gyuRow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 8px 0; border-bottom: 1px solid var(--fuk-hair); font-size: .91rem; line-height: 1.45; }
-.gyuRow:last-child { border: 0; }
-.gyuRow dt { min-width: 0; word-break: keep-all; overflow-wrap: anywhere; }
-.gyuRow dd { margin: 0; font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; text-align: right; }
-.gyuRow .gyuDetail { grid-column: 1 / -1; white-space: normal; font-weight: 400; text-align: left; color: var(--fuk-muted-strong); font-size: .83rem; }
-.gyuNote { margin: 6px 0 0; color: var(--fuk-muted-strong); font-size: .8rem; line-height: 1.45; }
-@media (max-width: 580px) { .gyuGrid, .gyuPicks { grid-template-columns: 1fr; } }
+/* ---------- Date cards: readable schedule on phones ---------- */
+.datePick { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
+.datePick a { display: grid; gap: 2px; padding: 10px 12px; border: 1px solid #dbe2f5; border-radius: 10px; background: #f6f8ff; text-decoration: none; min-width: 0; }
+.datePick a:hover { background: var(--fuk-accent-soft); }
+.datePick a:focus-visible { outline: 2px solid var(--fuk-accent); outline-offset: 2px; }
+.datePick b { font-size: .97rem; }
+.datePick small, .datePick span { font-size: .76rem; color: var(--fuk-muted-strong); }
+.dayPrep { padding: 9px 12px; margin-bottom: 12px; color: var(--fuk-muted-strong); border: 1px solid var(--fuk-hair); border-radius: 10px; font-size: .84rem; }
+.dayPrep summary, .dayFlight summary { cursor: pointer; }
+.dayPrep ul { margin: 6px 0 0; padding-inline-start: 1.3em; }
+.dayStack { display: grid; gap: 15px; }
+.dayCard { color: var(--fuk-ink); background: #fff; border: 1px solid #dce3ef; border-radius: 14px; overflow: hidden; scroll-margin-top: 15px; }
+.dayHeader { display: flex; flex-wrap: wrap; align-items: center; column-gap: 10px; row-gap: 4px; padding: 12px 15px; border-bottom: 1px solid #e1e7f6; background: var(--fuk-accent-soft); }
+.dayDate { font-weight: 800; font-size: .83rem; color: var(--fuk-accent); white-space: nowrap; }
+.dayHeader h3 { margin: 0; font-size: 1.05rem; line-height: 1.35; }
+.daySteps { list-style: none; margin: 0; padding: 0 14px; }
+.dayStep { display: grid; grid-template-columns: minmax(85px, 23%) minmax(0, 1fr); align-items: start; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--fuk-hair); font-size: .9rem; line-height: 1.55; }
+.dayStep:last-child { border-bottom: 0; }
+.dayTime { color: var(--fuk-accent-strong); font-size: .82rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.dayBody { word-break: keep-all; overflow-wrap: anywhere; }
+.dayExtras:not(:empty) { border-top: 1px solid var(--fuk-hair); padding: 9px 14px; }
+.dayNote { font-size: .82rem; color: var(--fuk-muted-strong); line-height: 1.5; margin: 0 0 4px; }
+.dayFlight { font-size: .85rem; color: var(--fuk-accent); }
+@media (max-width: 520px) {
+  .datePick { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dayStep { grid-template-columns: minmax(77px, 23%) minmax(0, 1fr); gap: 9px; }
+}

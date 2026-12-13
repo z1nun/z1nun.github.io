@@ -94,35 +94,58 @@ export default function FukuokaView() {
               <div className="why">한국과 일본은 시차가 없어요. 항공·확정 버스 외 방문 시간은 목표입니다.</div>
             </div>
           </div>
-          <p className={styles.note} aria-label="날짜로 이동">
-            <a href="#day-12">1/12 화</a> · <a href="#day-13">1/13 수</a> · <a href="#day-14">1/14 목</a> · <a href="#day-15">1/15 금</a>
-          </p>
+          <nav className={styles.datePick} aria-label="날짜별 바로가기">
+            {[
+              ["12", "화", "출국 · 유후인"],
+              ["13", "수", "유후인 · 하카타"],
+              ["14", "목", "후쿠오카 시내"],
+              ["15", "금", "귀국"],
+            ].map(([date, weekday, label]) => (
+              <a key={date} href={`#day-${date}`}><b>1/{date} <small>{weekday}</small></b><span>{label}</span></a>
+            ))}
+          </nav>
           {TRIP_DAYS.filter((day) => day.title.startsWith("1/11")).map((day) => (
-            <details key={day.title} className={styles.placeholder}>
+            <details key={day.title} className={styles.dayPrep}>
               <summary><b>{day.title}</b></summary>
-              <ul style={{ marginTop: 8, paddingLeft: "1.25rem" }}>
-                {day.steps.map((step) => <li key={step.time}><b>{step.time}</b> · {step.body}</li>)}
-              </ul>
+              <ul>{day.steps.map((step) => <li key={step.time}>{step.body}</li>)}</ul>
             </details>
           ))}
-          {TRIP_DAYS.filter((day) => !day.title.startsWith("1/11")).map((day) => (
-            <article id={"day-" + day.title.slice(2, 4)} key={day.title} className={styles.placeholder} style={{ scrollMarginTop: 24 }}>
-              <h3 style={{ margin: "0 0 10px" }}>{day.title}</h3>
-              <ol style={{ margin: "0 0 12px", paddingLeft: "1.25rem" }}>
-                {day.steps.map((step) => (
-                  <li key={step.time + step.body} style={{ marginBottom: 6 }}><b>{step.time}</b> · {step.body}</li>
-                ))}
-              </ol>
+          <div className={styles.dayStack}>
+            {TRIP_DAYS.filter((day) => !day.title.startsWith("1/11")).map((day) => {
+              const id = "day-" + day.title.slice(2, 4);
+              const [date, title] = day.title.split(" · ", 2);
+              return (
+                <article id={id} key={day.title} className={styles.dayCard} aria-labelledby={id + "-heading"}>
+                  <div className={styles.dayHeader}>
+                    <span className={styles.dayDate}>{date}</span>
+                    <h3 id={id + "-heading"}>{title}</h3>
+                  </div>
+                  <ol className={styles.daySteps}>
+                    {day.steps.map((step) => (
+                      <li key={step.time + step.body} className={styles.dayStep}>
+                        <b className={styles.dayTime}>{step.time}</b>
+                        <span className={styles.dayBody}>{step.body}</span>
+                      </li>
+                    ))}
+                  </ol>
+                  <div className={styles.dayExtras}>
               {day.title.startsWith("1/12") && (
-                <p>마티나 라운지: 면세구역 4층 252번 게이트 맞은편, 06:00–22:00. 적격 현대카드 NOL 실물과 당일 탑승권 필요. 무료는 조건을 충족한 카드 명의자 본인만. <a href="https://img.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=NOLHC">카드 혜택 ↗</a> · <a href="https://www.highwaybus.com/gp/info/busStopInfoDetail?lineId=533&amp;stationCd=1139">유후인행 버스 승차장 안내 ↗</a></p>
+                <p className={styles.dayNote}>마티나 라운지: 면세구역 4층 252번 게이트 맞은편, 06:00–22:00. 적격 현대카드 NOL 실물과 당일 탑승권 필요. 무료는 조건을 충족한 카드 명의자 본인만. <a href="https://img.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=NOLHC">카드 혜택 ↗</a> · <a href="https://www.highwaybus.com/gp/info/busStopInfoDetail?lineId=533&amp;stationCd=1139">유후인행 버스 승차장 안내 ↗</a></p>
               )}
               {day.title.startsWith("1/13") && (
-                <p><a href="https://owls-cats-forest.com/free/mameshiba-yufuin">마메시바 카페 공식 안내 ↗</a> · <a href="https://www.nishitetsu.jp/bus/highwaybus/rosen/yufuin/">유후인호 시간표 ↗</a> · <a href="https://canalcity.co.jp/event/detail/40">캐널시티 쇼 시간표 ↗</a></p>
+                <p className={styles.dayNote}><a href="https://owls-cats-forest.com/free/mameshiba-yufuin">마메시바 카페 공식 안내 ↗</a> · <a href="https://www.nishitetsu.jp/bus/highwaybus/rosen/yufuin/">유후인호 시간표 ↗</a> · <a href="https://canalcity.co.jp/event/detail/40">캐널시티 쇼 시간표 ↗</a></p>
               )}
-              {day.title.startsWith("1/12") && <FlightCards flights={OUT_FLIGHTS} />}
-              {day.title.startsWith("1/15") && <FlightCards flights={RETURN_FLIGHTS} />}
-            </article>
-          ))}
+                    {(day.title.startsWith("1/12") || day.title.startsWith("1/15")) && (
+                      <details className={styles.dayFlight}>
+                        <summary>항공편 상세 보기</summary>
+                        <FlightCards flights={day.title.startsWith("1/12") ? OUT_FLIGHTS : RETURN_FLIGHTS} />
+                      </details>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
         </section>
 
         <section id="s1" className="rv">
@@ -331,44 +354,13 @@ export default function FukuokaView() {
               <div className="why">1월 13일 저녁 · 코스, 단품, 음료</div>
             </div>
           </div>
-          <div className={styles.gyuIntro}>
-            <p><b>1월 13일 18:30 방문 목표</b> · 야쿠인오도리역 도보 1분</p>
-            <p>16:00–23:00 · 음식 주문 22:00까지 · 화요일 휴무</p>
-            <p>메뉴판 6장 한국어판 · 가격은 엔화(세금 포함) · <a href="https://yakiniku-gyuho.com/ko/menu/">공식 메뉴 ↗</a></p>
-          </div>
-          <div className={styles.gyuPicks}>
-            <div><span>첫 방문이라면</span><b>규호 코스</b><small>1인 ¥7,990 · 2인 ¥15,980 (음료 별도)</small></div>
-            <div><span>가볍게 먹는다면</span><b>와규 8종 모둠</b><small>¥4,900 · 미니 스키야키와 냉면 추가 추천</small></div>
-          </div>
-          <nav className={styles.gyuJump} aria-label="규호 메뉴 분류">
-            <a href="#gyu-0">코스</a>
-            <a href="#gyu-9">고기 단품</a>
-            <a href="#gyu-1">고기 초밥</a>
-            <a href="#gyu-2">내장·구이</a>
-            <a href="#gyu-4">밥·디저트</a>
-            <a href="#gyu-5">주류</a>
-            <a href="#gyu-8">무알코올</a>
-          </nav>
-          <div className={styles.gyuGrid}>
-            {[0, 9, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => {
-              const category = GYUHO_MENU[i];
-              return (
-                <div id={`gyu-${i}`} key={category.title} className={i === 0 ? styles.gyuFull : styles.gyuGroup}>
-                  <h3>{i === 9 ? "고기 단품" : category.title}</h3>
-                  {i === 9 && <p className={styles.gyuNote}>사진에는 없고 공식 메뉴에 있는 항목</p>}
-                  <dl className={styles.gyuList}>
-                    {category.items.map(({name, price, detail}) => (
-                      <div key={name} className={styles.gyuRow}>
-                        <dt>{name}</dt><dd>{price}</dd>
-                        {detail && <dd className={styles.gyuDetail}>{detail}</dd>}
-                      </div>
-                    ))}
-                  </dl>
-                  {category.notes.map(note => <p key={note} className={styles.gyuNote}>{note}</p>)}
-                </div>
-              );
-            })}
-          </div>
+          <details className={styles.placeholder}>
+            <summary><b>🥩 1/13 저녁 · 야키니쿠 규호 한국어 메뉴</b></summary>
+            <p>야쿠인오도리역 도보 1분. 16:00–23:00, 음식 주문 마감 22:00, 화요일 휴무. 18:30 방문 목표로, 식당 예약은 미확정.</p>
+            <p>첫 방문은 규호 코스 1인 ¥7,990(2인 ¥15,980, 음료 별도). 가볍게는 와규 8종 모둠 ¥4,900 + A5 미니 스키야키 ¥1,090 + 모리오카 냉면 ¥890.</p>
+            {GYUHO_MENU.map((line) => <p key={line} style={{ marginTop: 8 }}>{line}</p>)}
+            <a href="https://yakiniku-gyuho.com/ko/menu/">규호 공식 메뉴 ↗</a>
+          </details>
         </section>
 
         <footer className={styles.footer}>
