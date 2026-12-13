@@ -136,6 +136,7 @@ export default function FukuokaView() {
               {day.title.startsWith("1/13") && (
                 <p className={styles.dayNote}><a href="https://owls-cats-forest.com/free/mameshiba-yufuin">마메시바 카페 공식 안내 ↗</a> · <a href="https://www.nishitetsu.jp/bus/highwaybus/rosen/yufuin/">유후인호 시간표 ↗</a> · <a href="https://canalcity.co.jp/event/detail/40">캐널시티 쇼 시간표 ↗</a></p>
               )}
+                    {day.title.startsWith("1/14") && <p className={styles.dayNote}><a href="https://namiha.jp/info/">나미하노유 공식 운영시간·요금 ↗</a></p>}
                     {(day.title.startsWith("1/12") || day.title.startsWith("1/15")) && (
                       <details className={styles.dayFlight}>
                         <summary>항공편 상세 보기</summary>
@@ -410,16 +411,47 @@ export default function FukuokaView() {
               <div className="why">1월 12일 저녁 19:00 목표 · 유후인역 도보 약 3분</div>
             </div>
           </div>
-          <div className={styles.dayCard}>
-            <div className={styles.dayHeader}><h3>둘이 가면 이렇게 주문</h3></div>
-            <ol className={styles.daySteps}>
-              <li className={styles.dayStep}><b className={styles.dayTime}>메인</b><span className={styles.dayBody}><b>초밥</b> · 모둠이 있으면 1접시, 아니면 도미(鯛)부터 몇 점씩.</span></li>
-              <li className={styles.dayStep}><b className={styles.dayTime}>곁들임</b><span className={styles.dayBody}><b>토리텐(とり天)</b> · 오이타식 닭튀김 한 접시를 나눠 먹기.</span></li>
-              <li className={styles.dayStep}><b className={styles.dayTime}>회가 당기면</b><span className={styles.dayBody}><b>모둠회 5종</b> · 초밥 대신 고르거나, 둘이 더 배고플 때 추가.</span></li>
-            </ol>
-            <div className={styles.dayExtras}>
-              <p className={styles.dayNote}>가와카미 3064-1 2층 · 현금 지참 권장 · 식당 예약 미확정</p>
-              <p className={styles.dayNote}><a href="https://autoreserve.com/ja/restaurants/TT8wSwULuwdKuXdjKxxn">매장 안내 ↗</a> · <a href="https://qaz001.tistory.com/328">메뉴 사진과 방문 후기 ↗</a></p>
+          <div className={styles.gyuPaper} data-menu="ushio">
+            <div className={styles.gyuCover}>
+              <p className={styles.gyuEyebrow}>YUFUIN <span aria-hidden="true">·</span> SUSHI DINING</p>
+              <p className={styles.gyuMark} lang="ja">鮨Dining 潮</p>
+              <p className={styles.gyuSub}>스시 다이닝 우시오 <span aria-hidden="true">/</span> 한국어 주문 가이드</p>
+            </div>
+            <div className={styles.gyuIntro}>
+              <p><b>1월 12일 19:00 방문 목표</b> · 가와카미 3064-1 2층, 유후인역 도보 약 3분</p>
+              <p>식당 예약 미확정 · 현금 지참 권장</p>
+              <p>공개 방문 기록에서 확인된 메뉴 위주. 현재 메뉴판과 개별 가격은 매장에서 확인.</p>
+            </div>
+            <div className={styles.gyuPicks}>
+              <div><span>둘이 가면</span><b>도미 초밥 + 토리텐</b><small>초밥은 몇 점씩, 오이타식 닭튀김은 한 접시 나눠 먹기.</small></div>
+              <div><span>회가 더 당기면</span><b>모둠회 5종</b><small>먹을 수 있는 생선 종류는 그날 물어보기.</small></div>
+            </div>
+            <nav className={styles.gyuJump} aria-label="우시오 메뉴 분류">
+              <a href="#ushio-sushi">초밥·마키</a><a href="#ushio-sashimi">회</a><a href="#ushio-sides">곁들임</a>
+            </nav>
+            <div className={styles.gyuGrid}>
+              <div id="ushio-sushi" className={styles.gyuGroup}>
+                <h3>초밥·마키</h3>
+                <dl className={styles.gyuList}>
+                  <div className={styles.gyuRow}><dt>도미 초밥 (鯛)</dt><dd>추천</dd></div>
+                  <div className={styles.gyuRow}><dt>매실 마키 (梅巻き)</dt><dd>새콤한 맛</dd></div>
+                  <div className={styles.gyuRow}><dt>모둠 초밥</dt><dd>가능 여부 문의</dd></div>
+                </dl>
+              </div>
+              <div id="ushio-sashimi" className={styles.gyuGroup}>
+                <h3>회</h3>
+                <dl className={styles.gyuList}>
+                  <div className={styles.gyuRow}><dt>모둠회 5종</dt><dd>둘이 나눠 먹기</dd></div>
+                  <div className={styles.gyuRow}><dt>모둠회 3종</dt><dd>과거 후기 참고</dd></div>
+                </dl>
+              </div>
+              <div id="ushio-sides" className={styles.gyuFull}>
+                <h3>곁들임</h3>
+                <dl className={styles.gyuList}>
+                  <div className={styles.gyuRow}><dt>토리텐 (とり天)</dt><dd>추천</dd><dd className={styles.gyuDetail}>오이타식 닭튀김.</dd></div>
+                </dl>
+                <p className={styles.gyuNote}><a href="https://autoreserve.com/ja/restaurants/TT8wSwULuwdKuXdjKxxn">매장 안내 ↗</a> · <a href="https://qaz001.tistory.com/328">최근 방문 후기 ↗</a> · <a href="https://tabelog.com/oita/A4402/A440201/44011270/dtlmenu/photo/?sby=D">공개 메뉴판 사진(2022) ↗</a></p>
+              </div>
             </div>
           </div>
         </section>
