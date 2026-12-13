@@ -114,7 +114,7 @@ export default function FukuokaView() {
                 ))}
               </ol>
               {day.title.startsWith("1/12") && (
-                <p>마티나 라운지: 면세구역 4층 252번 게이트 맞은편, 06:00–22:00. 적격 현대카드 NOL 실물과 당일 탑승권 필요. 무료는 조건을 충족한 카드 명의자 본인만. <a href="https://img.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=NOLHC">카드 혜택 ↗</a> · <a href="https://www.highwaybus.com/gp/info/busStopInfoDetail?lineId=482&amp;stationCd=1139">유후인행 버스 승차장 안내 ↗</a></p>
+                <p>마티나 라운지: 면세구역 4층 252번 게이트 맞은편, 06:00–22:00. 적격 현대카드 NOL 실물과 당일 탑승권 필요. 무료는 조건을 충족한 카드 명의자 본인만. <a href="https://img.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=NOLHC">카드 혜택 ↗</a> · <a href="https://www.highwaybus.com/gp/info/busStopInfoDetail?lineId=533&amp;stationCd=1139">유후인행 버스 승차장 안내 ↗</a></p>
               )}
               {day.title.startsWith("1/13") && (
                 <p><a href="https://owls-cats-forest.com/free/mameshiba-yufuin">마메시바 카페 공식 안내 ↗</a> · <a href="https://www.nishitetsu.jp/bus/highwaybus/rosen/yufuin/">유후인호 시간표 ↗</a></p>
