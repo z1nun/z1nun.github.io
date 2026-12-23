@@ -114,6 +114,18 @@ table.shots td:last-child{width:9.5em;font-size:13.5px;color:var(--mute)}
 
 /* 콘티 그림 카드 */
 .sb{display:grid;grid-template-columns:repeat(auto-fill,minmax(146px,1fr));gap:20px 12px;margin:20px 0 26px}
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:20px 0 30px}
+@media (max-width:720px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.clips{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:26px 16px;margin:20px 0 30px}
+.clip{grid-column:span 6;margin:0}
+.clip.n2{grid-column:span 3}
+.clip.n1{grid-column:span 2}
+.clip .shot{grid-column:span var(--k)}
+.frs{display:grid;grid-template-columns:repeat(var(--k),minmax(0,1fr));gap:10px}
+.clip .ct{margin:0 0 9px;padding-top:8px;border-top:2px solid var(--line);font-size:12.5px;line-height:1.4;color:var(--mute)}
+.clip .ct b{color:var(--ink);margin-right:7px}
+.clip .row{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:14px}
+@media (max-width:720px){.clips{grid-template-columns:minmax(0,1fr)}.clip,.clip.n1,.clip.n2,.clip .shot{grid-column:auto}.clip .row{grid-template-columns:minmax(0,1fr)}.frs{grid-template-columns:repeat(min(var(--k),2),minmax(0,1fr))}}
 .shot{margin:0}
 .shot .fr{position:relative;border-radius:12px;overflow:hidden;line-height:0;box-shadow:0 0 0 1px rgba(20,38,43,.12),0 8px 18px -10px rgba(20,38,43,.4)}
 .shot svg{display:block;width:100%;height:auto}
@@ -155,8 +167,8 @@ a.card.main:hover,a.card.main:focus-visible{border-color:#d9a514;box-shadow:0 14
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<header class="top"><div class="bar"><a class="brand" href="/tofu/"><svg viewBox="0 0 20 25" width="17" height="21" aria-hidden="true"><rect x="6.4" y="1" width="7.2" height="6" rx="1.6" fill="none" stroke="#14262b" stroke-width="1.6"/><rect x="2" y="6" width="16" height="15.5" rx="3.2" fill="#f5b921" stroke="#14262b" stroke-width="1.5"/><path d="M7.2 9.5v8.5M12.8 9.5v8.5" stroke="#14262b" stroke-width="1.2" stroke-linecap="round" opacity=".4"/><circle cx="6" cy="23" r="1.5" fill="#14262b"/><circle cx="14" cy="23" r="1.5" fill="#14262b"/></svg>TOFU WORLD</a><nav class="groups" aria-label="문서 묶음"><div class="g"><a href="/tofu/captions-12.html">업로드<i>3</i></a><div class="drop"><a href="/tofu/captions-12.html">12월 제목·캡션</a><a href="/tofu/captions-1.html">1월 제목·캡션</a><a href="/tofu/upload.html">업로드 가이드</a></div></div><div class="g"><a href="/tofu/conti.html">콘티<i>2</i></a><div class="drop"><a href="/tofu/conti.html">2026년 12월 콘티</a><a href="/tofu/conti-2027-01.html">2027년 1월 콘티</a></div></div><div class="g on"><a href="/tofu/overview.html">기획·지침<i>6</i></a><div class="drop"><a href="/tofu/overview.html">채널 개요</a><a href="/tofu/guide.html">제작 지침</a><a href="/tofu/daily.html" class=on aria-current=page>일상컷 지침</a><a href="/tofu/plan.html">구성 기록·계획</a><a href="/tofu/longform.html">롱폼 계획</a><a href="/tofu/research.html">AI 동물 채널 조사</a></div></div><div class="g"><a href="/tofu/log-2026-12.html">제작 로그<i>1</i></a><div class="drop"><a href="/tofu/log-2026-12.html">2026년 12월 로그</a></div></div></nav></div></header>
-<nav class="sub" aria-label="기획·지침 문서"><div class="in"><a href="/tofu/overview.html">채널 개요</a><a href="/tofu/guide.html">제작 지침</a><a href="/tofu/daily.html" class=on aria-current=page>일상컷 지침</a><a href="/tofu/plan.html">구성 기록·계획</a><a href="/tofu/longform.html">롱폼 계획</a><a href="/tofu/research.html">AI 동물 채널 조사</a></div></nav>
+<header class="top"><div class="bar"><a class="brand" href="/tofu/"><svg viewBox="0 0 20 25" width="17" height="21" aria-hidden="true"><rect x="6.4" y="1" width="7.2" height="6" rx="1.6" fill="none" stroke="#14262b" stroke-width="1.6"/><rect x="2" y="6" width="16" height="15.5" rx="3.2" fill="#f5b921" stroke="#14262b" stroke-width="1.5"/><path d="M7.2 9.5v8.5M12.8 9.5v8.5" stroke="#14262b" stroke-width="1.2" stroke-linecap="round" opacity=".4"/><circle cx="6" cy="23" r="1.5" fill="#14262b"/><circle cx="14" cy="23" r="1.5" fill="#14262b"/></svg>TOFU WORLD</a><nav class="groups" aria-label="문서 묶음"><div class="g"><a href="/tofu/captions-12.html">업로드<i>3</i></a><div class="drop"><a href="/tofu/captions-12.html">12월 제목·캡션</a><a href="/tofu/captions-1.html">1월 제목·캡션 · 보류</a><a href="/tofu/upload.html">업로드 가이드</a></div></div><div class="g"><a href="/tofu/conti-uni-01.html">콘티<i>4</i></a><div class="drop"><a href="/tofu/conti-uni-01.html">두부와 우니 1편</a><a href="/tofu/conti-uni-02.html">두부와 우니 2편</a><a href="/tofu/conti.html">2026년 12월 콘티</a><a href="/tofu/conti-2027-01.html">2027년 1월 콘티 · 보류</a></div></div><div class="g on"><a href="/tofu/overview.html">기획·지침<i>8</i></a><div class="drop"><a href="/tofu/overview.html">채널 개요</a><a href="/tofu/guide.html">제작 지침</a><a href="/tofu/daily.html" class=on aria-current=page>일상컷 지침</a><a href="/tofu/plan.html">구성 기록·계획</a><a href="/tofu/history.html">제작 회고</a><a href="/tofu/terminal.html">Higgsfield 터미널 가이드</a><a href="/tofu/longform.html">롱폼 계획</a><a href="/tofu/research.html">AI 동물 채널 조사</a></div></div><div class="g"><a href="/tofu/log-2026-12.html">제작 로그<i>1</i></a><div class="drop"><a href="/tofu/log-2026-12.html">2026년 12월 로그</a></div></div></nav></div></header>
+<nav class="sub" aria-label="기획·지침 문서"><div class="in"><a href="/tofu/overview.html">채널 개요</a><a href="/tofu/guide.html">제작 지침</a><a href="/tofu/daily.html" class=on aria-current=page>일상컷 지침</a><a href="/tofu/plan.html">구성 기록·계획</a><a href="/tofu/history.html">제작 회고</a><a href="/tofu/terminal.html">Higgsfield 터미널 가이드</a><a href="/tofu/longform.html">롱폼 계획</a><a href="/tofu/research.html">AI 동물 채널 조사</a></div></nav>
 <main class="wrap"><article class="doc"><p class="crumb"><a href="/tofu/">TOFU WORLD</a><span>›</span>기획·지침</p><h1 id="tofu-daily-일상컷-이미지릴스-지침">TOFU DAILY 일상컷 이미지·릴스 지침</h1><nav class="toc" aria-label="이 페이지 목차"><details><summary>이 페이지 목차</summary><ol><li><a href="#기본-룩-사람처럼-지내는-진짜-아기-두부">기본 룩: 사람처럼 지내는 진짜 아기 두부</a></li><li><a href="#레퍼런스-네-장에서-읽은-것-첫-묶음">레퍼런스 네 장에서 읽은 것 (첫 묶음)</a></li><li><a href="#이-포맷의-문법">이 포맷의 문법</a></li><li><a href="#여행편과-다른-점">여행편과 다른 점</a></li><li><a href="#사람-같은-두부">사람 같은 두부</a></li><li><a href="#주제를-받으면-하는-일">주제를 받으면 하는 일</a></li><li><a href="#이미지-프롬프트">이미지 프롬프트</a></li><li><a href="#사진-묶음-45-네-장">사진 묶음 (4:5, 네 장)</a></li><li><a href="#두-번째-유형-작은-두부-넓은-풍경">두 번째 유형: 작은 두부, 넓은 풍경</a></li><li><a href="#릴스">릴스</a></li><li><a href="#예시-세-주제">예시 세 주제</a></li><li><a href="#검수">검수</a></li><li><a href="#생성-교훈">생성 교훈</a></li><li><a href="#쓰지-않는-것">쓰지 않는 것</a></li><li><a href="#시험-계획">시험 계획</a></li><li><a href="#정하지-않은-것">정하지 않은 것</a></li><li><a href="#주제-은행">주제 은행</a></li></ol></details></nav><script>(function(){var d=document.querySelector('.toc details'),m=matchMedia('(min-width:1120px)');function s(){d.open=m.matches}s();m.addEventListener&&m.addEventListener('change',s)})();</script>
 <p>사람처럼 옷을 입고 출근하고, 장을 보고, 버스를 기다리는 두부의 일상 사진과 릴스를 만드는 지침입니다. 제작자가 주제 하나를 던지면 Claude가 이 문서의 순서대로 이미지 프롬프트와 릴스 프롬프트를 씁니다.</p>
 <p>2026-12-09 제작자 제안으로 만들었습니다("이런 이미지들이 수요가 있는 것 같아서 테스트해 보고 싶다"). 지금은 <strong>시험 단계</strong>입니다. 같은 날 DAILY001~008을 뽑았고, 거기서 배운 것은 「생성 교훈」에 있습니다. 생성해 보고 틀린 곳은 이 문서를 고칩니다.</p>
@@ -174,12 +186,17 @@ a.card.main:hover,a.card.main:focus-visible{border-color:#d9a514;box-shadow:0 14
 <li><strong>마지막 줄</strong> — 영상과 같이 진짜 두부를 밝힙니다: <code>Tofu is my real dog 🐶 These pictures are made with AI.</code></li>
 </ul>
 </li>
+<li><strong>★콘텐츠 이름은 셋입니다(2026-12-10 제작자).</strong> TOFU TRAVEL(여행 영상), TOFU DAILY(쉬는 날의 일상 사진), <strong>TOFU DAYDREAM</strong>(두부의 꿈과 공상 사진). DAYDREAM은 현실에서 있을 수 없는 크기와 장면을 씁니다 — 자기보다 큰 간식 산, 구름 위, 거대한 물건 속의 아주 작은 아기 두부. 번호와 이름은 <code>DAYDREAM### · 제목</code>이고 파일은 <code>데일리/</code>에 함께 둡니다. 캡션 첫 줄은 <code>Tofu's daydream:</code>이나 <code>Last night I dreamed …</code>입니다. 앞의 「상상」(일진·양아치·회사원 두부)도 이제 DAYDREAM으로 올려도 됩니다.<ul>
+<li>DAYDREAM001 · 간식 산에 파묻힌 두부(<code>i-T0UqHFCd2z</code>): 베개만 한 뼈다귀 비스킷과 서핑보드만 한 고구마 말랭이 언덕 한가운데, 위아래 하늘색 잠옷을 입고 다리를 뻗고 앉아 자기보다 큰 비스킷을 껴안고 갉아 먹는 아기 두부. 파스텔 아침빛과 옅은 안개. 첫 판(<code>i-8hdxLwzpR6</code>, <code>안 씀</code>)은 간식이 보통 크기여서 두부가 커 보였고, 누운 자세라 아랫배 분홍 부분이 보였습니다 → <strong>간식은 「베개만 한」처럼 두부보다 크게 적고, 두부는 「몇 걸음 물러나 작게」, 옷은 위아래 잠옷처럼 배를 다 덮는 것으로 씁니다.</strong> 간식은 강아지 간식만 씁니다(사람 음식을 권하지 않음).</li>
+<li><strong>★배경은 현실감이 있어야 합니다(2026-12-10 제작자: "배경이 어느 정도 현실성이 있어야 할 것 같은데, 그냥 간식 배경에 누끼 딴 두부가 올라간 느낌").</strong> 거대한 간식 언덕(둘째 판 <code>i-T0UqHFCd2z</code>)은 합성처럼 보였습니다. 셋째 판(<code>i-wbVqRsXEuL</code>)은 실제 아파트 거실, 주인이 문간에서 찍은 폰 사진, 창빛이 두부와 간식에 같이 닿고, 부스러기가 바닥과 털에 흩어진 장면이라 진짜 사진처럼 보였습니다. 현실감은 ① 실제 장소(살림이 보이는 방) ② 누가 어디서 찍었는지(폰, 문간) ③ 두부와 물건에 같은 빛과 그림자 ④ 흩어진 부스러기, 털에 묻은 것처럼 닿아 있는 흔적에서 나옵니다. 물건 크기만 키우면 합성처럼 보이므로, 꿈 장면도 실제 방 안에서 양(더미의 높이)으로 크게 만듭니다.</li>
+</ul>
+</li>
 <li><strong>유형은 정해 두지 않습니다.</strong> "꼭 넓은 풍경 같은 것을 해 달라는 게 아니라 두부로 다양한 이미지를 만들어 보고 싶다." 이 문서의 「일상컷」과 「작은 두부, 넓은 풍경」은 틀이 아니라 예시입니다. 주제의 느낌(힙한, 포근한, 쓸쓸한, 신나는)에 맞춰 두부의 자세, 옷의 유무, 화면 속 크기, 사진의 룩을 그때마다 정합니다. 어느 이미지든 지키는 것은 네 가지입니다: 진짜 아기 강아지일 것, 사람의 자세일 것, 사람 옷을 작게 줄인 옷일 것, 웃길 것. 자세, 옷, 앵글, 분위기는 매번 바꿉니다(「기본 룩」).</li>
 <li><strong>친구 고양이 우니(UNI)</strong> — 제작자가 캐스팅 스튜디오에 등록한 회색 실버 태비 스코티시 폴드 고양이입니다(접힌 귀, 큰 호박색 눈, 통통한 몸). 캔버스 참조 노드는 <code>UNI · 전신 이미지</code> (<code>i-4BH6Ddt7Ok</code>)입니다. 캐스팅 스튜디오의 카드 이름은 MCP로 바꿀 수 없어 아직 「새 캐릭터」이고(<code>ed2e012b…</code>), 캔버스의 그룹 이름도 MCP로 바꿀 수 없습니다. 둘 다 제작자가 웹에서 <code>UNI</code>로 바꿉니다.</li>
 <li><strong>(지난 결정) 사람처럼 보이게 하라는 뜻은 아닙니다(2026-12-09 제작자 정정).</strong> 바로 아래 줄(「사람 같은 느낌」)을 쓴 뒤 제작자가 고쳐 말했습니다: 의인화라고 했다고 사람같이 보여 달라는 것이 아니다. 원하는 것은 <strong>두 발로 서고, 배가 볼록 나온, 짧고 통통한 귀여운 동물</strong>입니다. 프롬프트에 <code>like a person</code>, <code>behaves like a small person</code> 같은 말을 넣지 않습니다. DAILY001 다시 뽑은 판이 사람 몸에 강아지 머리를 얹은 모습이 된 것도 이 말과 헐렁한 바지 때문으로 봅니다(추정). 아래 「사람 같은 두부」 절은 옷, 자세, 하는 일의 예로만 보고, 몸에 대한 지시는 이 줄을 따릅니다.</li>
 <li><strong>프롬프트는 짧게 씁니다.</strong> 제작자가 "짧고 귀여운" 프롬프트를 원했습니다. 사진 룩 한 줄, 누가 무엇을 하는지 두세 줄, 몸(두 발, 짧고 통통함, 볼록한 배) 한 줄, 맺음 한 줄이면 됩니다. 이 문서의 긴 고정 문단은 문제가 생긴 곳을 고칠 때 필요한 문장만 가져다 씁니다.</li>
 <li><strong>(지난 결정, 「기본 룩」으로 바뀜) 두부는 사람 같은 느낌이어야 합니다.</strong> 담요에 싸인 진짜 강아지 모습(DAILY002 옛 판)을 보고 한 말입니다. 그 뒤 제작자가 진짜 강아지가 사람 같은 행동 하나를 하는 사진을 기준으로 골랐으므로, 지금은 옷과 자세보다 「행동 하나」로 사람 같음을 냅니다. 어떤 주제든 두부는 옷을 입고, 사람의 자세로, 사람이 하는 일을 합니다(아래 「사람 같은 두부」). 옷 없이 네 발인 강아지 사진은 TOFU DAILY의 기본이 아닙니다.</li>
-<li><strong>지금은 이미지만 만듭니다.</strong> Instagram 피드에 사진으로 올립니다. 릴스(영상)는 만들지 않으며, 아래 「릴스」 절은 나중에 쓸 때를 위해 남겨 둡니다.</li>
+<li><strong>지금은 이미지만 만듭니다.</strong> Instagram 피드에 사진으로 올립니다. 릴스(영상)는 만들지 않으며, 아래 「릴스」 절은 나중에 쓸 때를 위해 남겨 둡니다. 2026-12-21부터 옷 입은 두부와 우니의 영상은 두부와 우니 시리즈로 만듭니다(<code>docs/tofu-uni/README.md</code>). 그 시리즈는 이 문서의 「기본 룩」을 함께 봅니다.</li>
 </ul>
 <p>여행편(<a href="guide.html"><code>PRODUCTION_GUIDE.md</code></a>)과는 문법이 다릅니다. 여행편의 규칙(이야기 세 단계, 결과 얼굴, 샷 2~3초)은 이 포맷에 적용하지 않습니다. 차이는 아래 「여행편과 다른 점」에 있습니다.</p>
 <h2 id="기본-룩-사람처럼-지내는-진짜-아기-두부">기본 룩: 사람처럼 지내는 진짜 아기 두부</h2>
@@ -542,7 +559,7 @@ a.card.main:hover,a.card.main:focus-visible{border-color:#d9a514;box-shadow:0 14
 <tbody>
 <tr>
 <td class="nw">모델</td>
-<td>Nano Banana Pro (<code>nebula-ultra</code>). 참조 이미지는 7장까지 걸 수 있습니다</td>
+<td>Nano Banana Pro (<code>nano_banana_pro</code>). 참조 이미지는 14장까지 걸 수 있습니다</td>
 </tr>
 <tr>
 <td class="nw">참조 이미지</td>
@@ -562,7 +579,7 @@ a.card.main:hover,a.card.main:focus-visible{border-color:#d9a514;box-shadow:0 14
 </tr>
 </tbody>
 </table></div>
-<p>모델이 받는 비율과 화질은 2026-12-09에 Newtake에서 확인했습니다. 이미지 한 장의 크레딧은 약 11~14로 알고 있고, 2K에서의 실제 값은 첫 생성 때 확인합니다.</p>
+<p>모델이 받는 비율과 화질, 참조 장수는 2026-12-20에 Higgsfield에서 조회했습니다. 이미지 한 장의 크레딧은 첫 생성 때 확인합니다.</p>
 <h3 id="룩">룩</h3>
 <p>룩은 「어떤 카메라로, 어떤 빛에서, 누가 찍었나」입니다. 여섯 가지를 돌려 쓰고, 같은 룩을 세 주제 연속으로 쓰지 않습니다.</p>
 <div class="tw"><table>
@@ -1469,7 +1486,7 @@ One continuous shot with no cuts. No text, no music, no voices. Sound: the paper
 <td>비 오는 정류장 지붕 아래에서 버스가 오는 쪽을 봄</td>
 </tr>
 </tbody>
-</table></div><p class="src">원본 <code>tofu-world/DAILY_GUIDE.md</code> · 페이지 생성 2026-12-10 00:04. 내용은 원본 마크다운을 고친 뒤 <code>tools/build_site.py</code>로 다시 만듭니다.</p></article></main><script>
+</table></div><p class="src">원본 <code>tofu-world/DAILY_GUIDE.md</code> · 페이지 생성 2026-12-23 11:05. 내용은 원본 마크다운을 고친 뒤 <code>tools/build_site.py</code>로 다시 만듭니다.</p></article></main><script>
 document.addEventListener('click',function(e){var b=e.target.closest('.copy');if(!b)return;
 var t=b.parentNode.querySelector('pre').innerText.replace(/\n$/,'');
 function ok(){b.textContent='복사됨';b.classList.add('done');setTimeout(function(){b.textContent='복사';b.classList.remove('done')},1400)}

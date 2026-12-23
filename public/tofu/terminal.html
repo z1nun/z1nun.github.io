@@ -1,0 +1,243 @@
+<!doctype html><html lang="ko" class="locked"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="/drama/gate.css?v=3"><script src="/drama/gate.js?v=3"></script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@900&amp;text=TOFUWRLD%20&amp;display=swap">
+<title>Higgsfield 터미널 가이드 · TOFU WORLD</title><style>
+:root{
+  /* 배치: 위쪽 메뉴 두 줄(묶음 → 그 묶음의 문서), 본문 한 단, 넓은 화면에서는 오른쪽에 이 페이지 목차.
+     색은 채널 배너에서 가져왔다: 바다의 청록, 두부의 노란 캐리어. */
+  --paper:#fff;--bg:#f4f8f8;--soft:#eaf1f1;--line:#dbe5e6;
+  --ink:#14262b;--body:#2c4046;--mute:#5d7176;
+  --sea:#0d6f7b;--sea-soft:#e1f0f1;--sun:#f5b921;--sun-soft:#fff5d6;
+  --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+  --brand:"Nunito",var(--font);
+  --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+  --bar:56px;--page:1128px;--rail:240px;--gap:48px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--bar) + 20px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--body);font:16px/1.75 var(--font);word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+a{color:var(--sea);text-underline-offset:3px;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--sea);outline-offset:2px;border-radius:6px}
+
+/* 위쪽 메뉴 1단: 이름과 묶음 */
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.93);-webkit-backdrop-filter:saturate(1.5) blur(10px);backdrop-filter:saturate(1.5) blur(10px);border-bottom:1px solid var(--line)}
+.bar{max-width:var(--page);margin:0 auto;padding:0 20px;height:var(--bar);display:flex;align-items:stretch;gap:28px}
+.brand{display:flex;align-items:center;gap:9px;flex:none;font:900 19px/1 var(--brand);letter-spacing:.01em;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand svg{display:block;flex:none}
+.groups{display:flex;gap:2px;min-width:0;overflow-x:auto;scrollbar-width:none}
+.groups::-webkit-scrollbar{display:none}
+.g{position:relative;display:flex;flex:none}
+.g>a{display:flex;align-items:center;gap:6px;padding:3px 14px 0;font-size:15px;font-weight:600;color:var(--mute);text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent}
+.g>a:hover{color:var(--ink)}
+.g>a:focus-visible{outline-offset:-4px}
+.g.on>a{color:var(--ink);font-weight:700;border-bottom-color:var(--sun)}
+.g>a i{font-style:normal;font-size:12px;font-weight:600;color:var(--mute);background:var(--soft);border-radius:999px;min-width:20px;padding:1px 6px;text-align:center;line-height:1.5}
+.drop{display:none;position:absolute;top:100%;left:0;min-width:210px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 18px 40px -18px rgba(20,38,43,.35)}
+.drop a{display:block;padding:8px 12px;border-radius:9px;font-size:14.5px;line-height:1.5;color:var(--body);text-decoration:none;white-space:nowrap}
+.drop a:hover{background:var(--bg);color:var(--ink)}
+.drop a.on{color:var(--sea);font-weight:700}
+@media (hover:hover) and (min-width:760px){.groups{overflow:visible}.g:hover .drop,.g:focus-within .drop{display:block}}
+
+/* 위쪽 메뉴 2단: 지금 묶음의 문서 */
+.sub{background:var(--bg);border-bottom:1px solid var(--line)}
+.sub .in{max-width:var(--page);margin:0 auto;padding:9px 20px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.sub .in::-webkit-scrollbar{display:none}
+.sub a{flex:none;padding:4px 13px;border-radius:999px;font-size:14px;font-weight:500;color:var(--mute);text-decoration:none;white-space:nowrap;border:1px solid transparent}
+.sub a:hover{color:var(--ink);background:var(--soft)}
+.sub a.on{color:var(--sea);font-weight:700;background:var(--paper);border-color:#bcd9dc}
+
+/* 본문 */
+.wrap{max-width:var(--page);margin:0 auto;padding:36px 20px 120px}
+.doc{position:relative;max-width:820px}
+.crumb{display:flex;gap:8px;align-items:center;font-size:13.5px;font-weight:600;color:var(--mute);margin:0 0 10px}
+.crumb a{color:var(--mute);text-decoration:none}.crumb a:hover{color:var(--sea)}
+.crumb span{color:#b3c2c5}
+h1,h2,h3,h4{color:var(--ink);text-wrap:balance}
+h1{font-size:33px;line-height:1.3;font-weight:800;letter-spacing:-.02em;margin:0 0 20px}
+h2{font-size:23px;line-height:1.4;font-weight:800;letter-spacing:-.015em;margin:60px 0 16px;padding-top:30px;border-top:1px solid var(--line)}
+h3{font-size:18px;line-height:1.5;font-weight:700;margin:38px 0 10px}
+h4{font-size:16px;font-weight:700;margin:24px 0 6px}
+h2+h3{margin-top:18px}
+p{margin:12px 0}
+strong{font-weight:700;color:var(--ink)}
+ul,ol{padding-left:22px;margin:12px 0}li{margin:5px 0}li::marker{color:#9db0b4}
+li>ul,li>ol{margin:4px 0}
+code{font:.86em var(--mono);color:#0a515a;background:var(--soft);border-radius:5px;padding:2px 6px}
+hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+blockquote{margin:18px 0;padding:10px 18px;background:var(--sun-soft);border-left:4px solid var(--sun);border-radius:0 12px 12px 0;color:var(--ink)}
+blockquote p{margin:4px 0}
+.ep{display:inline-block;font-size:.62em;font-weight:800;line-height:1;letter-spacing:.03em;font-variant-numeric:tabular-nums;color:var(--sea);background:var(--sea-soft);border-radius:6px;padding:.45em .6em;margin-right:.65em;vertical-align:.2em}
+.when{font-size:.62em;font-weight:600;letter-spacing:0;color:var(--mute);margin-left:.7em;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* 표 */
+.tw{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.6}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;font-weight:700;color:var(--mute);background:var(--bg);white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#f9fbfb}
+td code,.nw{white-space:nowrap}
+table.shots td:first-child{width:1%;white-space:nowrap;font-weight:700;color:var(--sea);font-variant-numeric:tabular-nums}
+table.shots td:last-child{width:9.5em;font-size:13.5px;color:var(--mute)}
+
+/* 복사 상자 */
+.copybox{position:relative;margin:10px 0 18px}
+.copybox pre{margin:0;font:14.5px/1.7 var(--font);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 92px 14px 16px;white-space:pre-wrap;word-break:break-word}
+.copy{position:absolute;top:9px;right:9px;font:700 13px/1.4 var(--font);color:var(--sea);background:var(--paper);border:1px solid #bcd9dc;border-radius:8px;padding:6px 14px;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.copy:hover,.copy.done{background:var(--sea);border-color:var(--sea);color:#fff}
+
+/* 이 페이지 목차: 좁은 화면에서는 제목 아래 접힌 상자, 넓은 화면에서는 오른쪽에 붙어 따라온다 */
+.toc{margin:0 0 30px}
+.toc summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none;font-size:14px;font-weight:700;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 16px}
+.toc summary::-webkit-details-marker{display:none}
+.toc summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:translateY(-2px) rotate(45deg)}
+.toc details[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.toc ol{list-style:none;margin:10px 0 0;padding:0;font-size:14px}
+.toc li{margin:0}
+.toc a{display:block;padding:5px 14px;line-height:1.45;color:var(--mute);text-decoration:none;border-left:2px solid var(--line)}
+.toc a:hover{color:var(--ink)}
+.toc a.on{color:var(--ink);font-weight:700;border-left-color:var(--sun)}
+.toc ol ol{display:none;margin:0;font-size:13px}
+.toc ol ol a{padding-left:26px}
+.toc li.open>ol{display:block}
+.toc li.open>a{color:var(--ink);font-weight:700}
+@media (min-width:1120px){
+  .doc{margin-right:calc(var(--rail) + var(--gap))}
+  .doc.wide{margin-right:0;max-width:none}
+  .toc{position:absolute;top:0;bottom:0;left:calc(100% + var(--gap));width:var(--rail);margin:0}
+  .toc details{position:sticky;top:calc(var(--bar) + 28px);max-height:calc(100vh - var(--bar) - 56px);overflow-y:auto;scrollbar-width:thin;padding-bottom:8px}
+  .toc summary{pointer-events:none;background:none;border:0;border-radius:0;padding:0 0 10px 16px;font-size:12.5px;color:var(--mute);letter-spacing:.04em}
+  .toc summary::after{display:none}
+  .toc ol{margin-top:0}
+}
+
+/* 콘티 그림 카드 */
+.sb{display:grid;grid-template-columns:repeat(auto-fill,minmax(146px,1fr));gap:20px 12px;margin:20px 0 26px}
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:20px 0 30px}
+@media (max-width:720px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.clips{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:26px 16px;margin:20px 0 30px}
+.clip{grid-column:span 6;margin:0}
+.clip.n2{grid-column:span 3}
+.clip.n1{grid-column:span 2}
+.clip .shot{grid-column:span var(--k)}
+.frs{display:grid;grid-template-columns:repeat(var(--k),minmax(0,1fr));gap:10px}
+.clip .ct{margin:0 0 9px;padding-top:8px;border-top:2px solid var(--line);font-size:12.5px;line-height:1.4;color:var(--mute)}
+.clip .ct b{color:var(--ink);margin-right:7px}
+.clip .row{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:14px}
+@media (max-width:720px){.clips{grid-template-columns:minmax(0,1fr)}.clip,.clip.n1,.clip.n2,.clip .shot{grid-column:auto}.clip .row{grid-template-columns:minmax(0,1fr)}.frs{grid-template-columns:repeat(min(var(--k),2),minmax(0,1fr))}}
+.shot{margin:0}
+.shot .fr{position:relative;border-radius:12px;overflow:hidden;line-height:0;box-shadow:0 0 0 1px rgba(20,38,43,.12),0 8px 18px -10px rgba(20,38,43,.4)}
+.shot svg{display:block;width:100%;height:auto}
+.shot .no{position:absolute;top:7px;left:7px;font-size:12px;font-weight:800;line-height:1;color:var(--ink);background:var(--sun);border-radius:999px;min-width:22px;padding:5px 6px;text-align:center}
+.shot .tag{position:absolute;top:7px;right:7px;font-size:11px;font-weight:600;line-height:1;color:#fff;background:rgba(20,38,43,.72);border-radius:6px;padding:4px 6px}
+.shot figcaption{padding:9px 2px 0;font-size:13px;line-height:1.55}
+.shot figcaption b{color:var(--ink);margin-right:6px;font-variant-numeric:tabular-nums}
+.shot figcaption em{font-style:normal;font-size:12px;font-weight:600;color:var(--sea)}
+.shot figcaption p{margin:3px 0 0;color:var(--body)}
+
+/* 첫 화면 */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.hero{display:block;width:100%;height:auto;aspect-ratio:4/1;object-fit:cover;border-radius:18px;background:#3d8a94}
+.lead{font-size:17px;line-height:1.7;color:var(--mute);margin:20px 0 0;max-width:42em}
+.hub section{margin-top:40px}
+.hub h2{display:flex;align-items:center;gap:14px;border:0;padding:0;margin:0 0 14px;font-size:14px;font-weight:700;letter-spacing:.02em;color:var(--mute)}
+.hub h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(252px,1fr));gap:12px}
+a.card{display:flex;flex-direction:column;gap:4px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;color:var(--ink);text-decoration:none;transition:border-color .15s,box-shadow .15s,transform .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--sea);box-shadow:0 14px 26px -18px rgba(13,111,123,.6);transform:translateY(-1px)}
+a.card b{font-size:16.5px;font-weight:700;line-height:1.45}
+a.card span{font-size:14px;line-height:1.6;color:var(--mute)}
+a.card.main{background:var(--sun-soft);border-color:#efd27a}
+a.card.main:hover,a.card.main:focus-visible{border-color:#d9a514;box-shadow:0 14px 26px -18px rgba(180,130,0,.7)}
+.src{margin-top:72px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+
+/* 잠금 화면(/drama/gate.css)을 이 사이트의 색으로 */
+#gate{background:var(--bg);color:var(--ink);font-family:var(--font)}
+#gate input{background:var(--paper);border-color:var(--line);color:var(--ink)}
+#gate button{background:var(--sea)}
+#gate input:focus-visible,#gate button:focus-visible{outline-color:var(--sea)}
+
+@media (max-width:720px){
+  .bar{padding:0 14px;gap:14px}.brand{font-size:17px}.g>a{padding:3px 10px 0;font-size:14.5px}.g>a i{display:none}
+  .sub .in{padding:8px 14px}.wrap{padding:26px 16px 90px}
+  h1{font-size:27px}h2{font-size:20.5px;margin-top:48px;padding-top:24px}h3{font-size:17px}
+  .hero{aspect-ratio:auto;height:150px;border-radius:14px}
+  th,td{padding:9px 11px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header class="top"><div class="bar"><a class="brand" href="/tofu/"><svg viewBox="0 0 20 25" width="17" height="21" aria-hidden="true"><rect x="6.4" y="1" width="7.2" height="6" rx="1.6" fill="none" stroke="#14262b" stroke-width="1.6"/><rect x="2" y="6" width="16" height="15.5" rx="3.2" fill="#f5b921" stroke="#14262b" stroke-width="1.5"/><path d="M7.2 9.5v8.5M12.8 9.5v8.5" stroke="#14262b" stroke-width="1.2" stroke-linecap="round" opacity=".4"/><circle cx="6" cy="23" r="1.5" fill="#14262b"/><circle cx="14" cy="23" r="1.5" fill="#14262b"/></svg>TOFU WORLD</a><nav class="groups" aria-label="문서 묶음"><div class="g"><a href="/tofu/captions-12.html">업로드<i>3</i></a><div class="drop"><a href="/tofu/captions-12.html">12월 제목·캡션</a><a href="/tofu/captions-1.html">1월 제목·캡션 · 보류</a><a href="/tofu/upload.html">업로드 가이드</a></div></div><div class="g"><a href="/tofu/conti-uni-01.html">콘티<i>4</i></a><div class="drop"><a href="/tofu/conti-uni-01.html">두부와 우니 1편</a><a href="/tofu/conti-uni-02.html">두부와 우니 2편</a><a href="/tofu/conti.html">2026년 12월 콘티</a><a href="/tofu/conti-2027-01.html">2027년 1월 콘티 · 보류</a></div></div><div class="g on"><a href="/tofu/overview.html">기획·지침<i>8</i></a><div class="drop"><a href="/tofu/overview.html">채널 개요</a><a href="/tofu/guide.html">제작 지침</a><a href="/tofu/daily.html">일상컷 지침</a><a href="/tofu/plan.html">구성 기록·계획</a><a href="/tofu/history.html">제작 회고</a><a href="/tofu/terminal.html" class=on aria-current=page>Higgsfield 터미널 가이드</a><a href="/tofu/longform.html">롱폼 계획</a><a href="/tofu/research.html">AI 동물 채널 조사</a></div></div><div class="g"><a href="/tofu/log-2026-12.html">제작 로그<i>1</i></a><div class="drop"><a href="/tofu/log-2026-12.html">2026년 12월 로그</a></div></div></nav></div></header>
+<nav class="sub" aria-label="기획·지침 문서"><div class="in"><a href="/tofu/overview.html">채널 개요</a><a href="/tofu/guide.html">제작 지침</a><a href="/tofu/daily.html">일상컷 지침</a><a href="/tofu/plan.html">구성 기록·계획</a><a href="/tofu/history.html">제작 회고</a><a href="/tofu/terminal.html" class=on aria-current=page>Higgsfield 터미널 가이드</a><a href="/tofu/longform.html">롱폼 계획</a><a href="/tofu/research.html">AI 동물 채널 조사</a></div></nav>
+<main class="wrap"><article class="doc"><p class="crumb"><a href="/tofu/">TOFU WORLD</a><span>›</span>기획·지침</p><h1 id="tofu-world-higgsfield-터미널-제작-가이드">TOFU WORLD · Higgsfield 터미널 제작 가이드</h1><nav class="toc" aria-label="이 페이지 목차"><details><summary>이 페이지 목차</summary><ol><li><a href="#결제-경로부터-고른다">결제 경로부터 고른다</a></li><li><a href="#제작-순서">제작 순서</a></li><li><a href="#터미널-실무">터미널 실무</a></li><li><a href="#최종-검사">최종 검사</a></li></ol></details></nav><script>(function(){var d=document.querySelector('.toc details'),m=matchMedia('(min-width:1120px)');function s(){d.open=m.matches}s();m.addEventListener&&m.addEventListener('change',s)})();</script>
+<p>2026-12-20. 신규 제작의 기본 경로는 <strong>터미널</strong>이다. 직접 확인한 것은 맥에 설치된 CLI 1.2.2와 <code>magi_2</code> 모델 스키마 및 명령 도움말이다. 여기서 유료 영상 생성·결제·소재 업로드는 하지 않았다.</p>
+<h2 id="결제-경로부터-고른다">결제 경로부터 고른다</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>경로</th>
+<th>인증·결제</th>
+<th>언제 쓰나</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>공식 <code>higgsfield</code> CLI</td>
+<td><code>higgsfield auth login</code>으로 로그인한 계정·워크스페이스 크레딧. <code>account status</code>와 <code>generate cost</code>로 확인.</td>
+<td>이미 웹 크레딧으로 제작할 때 또는 작업 견적·확인</td>
+</tr>
+<tr>
+<td>터미널에서 공식 API 호출</td>
+<td><a href="https://open.higgsfield.ai/" target="_blank" rel="noopener">API 대시보드</a>의 API 키와 <strong>별도 선불 잔액</strong>. 웹 구독과 섞이지 않는다.</td>
+<td>구독 없이 소량부터 쓰려는 지금의 두부 제작 기본안</td>
+</tr>
+</tbody>
+</table></div>
+<p>2026-12-20 확인한 MAGI‑2 공식 안내는 <strong>API $0.08/요청 초</strong>, 25초 $2·30초 $2.40(세금 제외, 재시도 별도). <a href="https://higgsfield.ai/blog/higgsfield-magi-2" target="_blank" rel="noopener">모델·가격 안내</a> · <a href="https://open.higgsfield.ai/terms-of-service" target="_blank" rel="noopener">API 별도 과금 약관</a>. 새 작업 전 실제 단가·잔액·상한을 다시 본다. CLI에서 API 달러 잔액이 쓰인다고 가정하지 않는다. 새 구독·충전·유료 생성·공개는 별도 판단이다.</p>
+<p>2026-12-20 저녁 Higgsfield 연결 도구(MCP)로 조회한 웹 계정은 요금제 basic, 잔액 78크레딧이다. <code>magi_2</code> 9:16·1080p 견적은 4초 10크레딧, 20초 50크레딧(초당 2.5크레딧)으로 나왔다. 이 잔액으로는 30초 한 편(계산상 75크레딧)이 한도다. Claude의 샌드박스 안에서는 CLI의 <code>account status</code>와 <code>generate cost</code>가 네트워크에 막혀 응답하지 않았다.</p>
+<h2 id="제작-순서">제작 순서</h2>
+<ol>
+<li>콘티에서 샷마다 <strong>시작 상태 → 하나의 행동 → 끝 상태</strong>를 적는다. 다음 샷과 방향·시선·소품 위치·광원을 맞춘다. 여러 컷을 한 번에 만들다가 원인이나 결과가 사라지면 그 순간만 분리한다.</li>
+<li>정체성 참조(두부)와 장면 구도(승인 이미지), 모션 참조(사용권이 있는 영상)를 구분한다. 기존 <strong>TOFU 전신 / TOFU 노트 / TOFU 2leg · Expression grid 3x3</strong>는 승인본을 찾아 재사용하는 대상이며, 옛 노드 ID로는 새 플랫폼에서 불러오지 못한다. 격자는 표정용이지 9칸 화면으로 생성하거나 첫 프레임에 쓰지 않는다. 첫·마지막 프레임을 강제해야 할 때는 두부가 이미 맞게 들어 있는 개별 프레임을 사용한다.</li>
+<li><strong>모드 구분:</strong> 1.2.2에서 확인한 <code>magi_2</code> 스키마는 시작·끝 이미지 모드와 이미지·영상·오디오 레퍼런스 모드를 한 작업에서 섞을 수 없다. 끝 이미지는 시작 이미지가 있어야 한다. 구도·정체성·동작 레퍼런스를 같이 주는 경우 레퍼런스 모드로 전달하되 특정 이미지가 정확한 첫 프레임이라는 보장은 없다. API도 <a href="https://open.higgsfield.ai/models/sand/magi-2/reference-to-video/api-reference" target="_blank" rel="noopener">선택한 엔드포인트의 필드</a>를 먼저 확인한다.</li>
+<li>먼저 어려운 4~6초 1–2샷을 본다. 예: 왁뿌볼은 초반부터 깊게 눌러 터지는 동작과 드라이한 원음 싱크를 먼저 확인한다. 9:16 1080p 기준. 무음에서 이야기를, 헤드폰에서 숨은 컷·소리·깨지는 시점을 검수한다. 와이드 롱폼이 목표인 새 시리즈는 16:9 마스터와 9:16 구도를 콘티부터 따로 고려한다.</li>
+<li>응답의 작업 ID를 따로 적고, 타임아웃이면 기존 작업의 상태를 다시 확인한다. 즉시 재생성하지 않는다. 원본·프롬프트·참조 역할·시도 횟수·가격·정본 파일·게시 여부를 <a href="log-2026-12.html">월별 로그</a> 형식으로 남긴다. 소재 원본은 보존하고 공개 링크나 자격 증명을 로그에 넣지 않는다.</li>
+</ol>
+<h2 id="터미널-실무">터미널 실무</h2>
+<p><strong>공식 CLI:</strong> 이미 설치되어 있다. 미설치 Mac은 <a href="https://github.com/higgsfield-ai/cli#install" target="_blank" rel="noopener">공식 설치 안내</a>를 따른다. 아래 조회·텍스트 견적은 영상 작업을 만들지 않는다. 견적에 <strong>로컬 파일 경로를 넣으면 자동 업로드될 수 있으니</strong> 승인받기 전에는 넣지 않는다.</p>
+<div class="copybox"><pre>higgsfield version
+higgsfield model get magi_2 --json
+higgsfield account status
+higgsfield generate cost magi_2 --prompt &quot;One short locked-off studio shot.&quot; --duration 6 --aspect_ratio 9:16 --resolution 1080p --json
+</pre><button type="button" class="copy">복사</button></div>
+<p>웹 크레딧 경로를 고르고 참조 업로드·비용을 승인한 뒤에만 <code>higgsfield upload create</code>로 승인 파일을 올리고 반환된 미디어 ID를 사용한다. 1.2.2의 <code>higgsfield generate create --help</code>에서 <code>--image-references</code>, <code>--video-references</code>, <code>--audio-references</code>, <code>--start-image</code>, <code>--end-image</code>를 확인했다. <code>generate create</code>가 실제 생성 요청이고, 이후 <code>generate get &lt;job_id&gt;</code> 또는 <code>generate wait &lt;job_id&gt;</code>로 같은 요청을 조회한다.</p>
+<p><strong>종량제 API:</strong> <a href="https://open.higgsfield.ai/quick-start" target="_blank" rel="noopener">공식 Quick Start</a>와 <a href="https://open.higgsfield.ai/models/sand/magi-2/reference-to-video/api-reference" target="_blank" rel="noopener">MAGI‑2 예제</a>의 Python·TypeScript SDK 예제로 터미널에서 실행한다. 시크릿은 환경 변수로만 주입한다. <code>image_urls</code>에는 사용 허락한 캐릭터 참조, <code>video_urls</code>에는 사용권과 업로드를 승인한 동작 참조만 넣는다. <code>aspect_ratio=9:16</code>, <code>resolution=1080p</code>, <code>generate_audio=true</code>, 첫 실험 <code>duration=6</code>으로 시작한다. 공식 문서상 동영상 요청 길이는 4~30초. SDK의 완료 상태와 내려받은 원본까지 검수한 뒤에만 성공으로 기록한다. 토큰이나 참조 파일 자체를 Git에 올리지 않는다.</p>
+<h2 id="최종-검사">최종 검사</h2>
+<ul>
+<li>처음 보는 사람이 자막 없이 사건의 <strong>원인과 결과</strong>를 둘 다 설명할 수 있는가?</li>
+<li>두부의 두 눈·주둥이·털 비율과 소품의 전후 상태가 이어지는가? 9그리드, 손·발 변형, 갑작스러운 두발 보행이 없는가?</li>
+<li>컷 전후 한 프레임씩, 특히 EP019처럼 10~12초·15~16초에 짧은 인서트나 오디오 튐이 없는가?</li>
+<li>게시용 파일·썸네일·영문 캡션·AI 표시는 원본과 구분했는가? 여행편의 상단 <code>DAY NN · CITY</code>는 필요한 버전에서만, 하단 중앙 설명 자막은 넣지 않는다.</li>
+</ul><p class="src">원본 <code>tofu-world/HIGGSFIELD_TERMINAL.md</code> · 페이지 생성 2026-12-23 11:05. 내용은 원본 마크다운을 고친 뒤 <code>tools/build_site.py</code>로 다시 만듭니다.</p></article></main><script>
+document.addEventListener('click',function(e){var b=e.target.closest('.copy');if(!b)return;
+var t=b.parentNode.querySelector('pre').innerText.replace(/\n$/,'');
+function ok(){b.textContent='복사됨';b.classList.add('done');setTimeout(function(){b.textContent='복사';b.classList.remove('done')},1400)}
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok)}
+else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();ok()}});
+(function(){var box=document.querySelector('.toc details');if(!box)return;
+var wide=matchMedia('(min-width:1120px)'),map={},heads=[],cur=null,wait=false;
+[].forEach.call(box.querySelectorAll('a'),function(a){map[decodeURIComponent(a.getAttribute('href').slice(1))]=a});
+[].forEach.call(document.querySelectorAll('.doc h2[id],.doc h3[id]'),function(h){if(map[h.id])heads.push(h)});
+if(!heads.length)return;
+function spy(){wait=false;var pick=heads[0],i;
+for(i=0;i<heads.length;i++){if(heads[i].getBoundingClientRect().top<=96)pick=heads[i];else break}
+if(pick===cur)return;cur=pick;
+[].forEach.call(box.querySelectorAll('.on,.open'),function(n){n.classList.remove('on','open')});
+var a=map[pick.id],li=a.parentNode;a.classList.add('on');
+while(li&&li.parentNode.parentNode!==box)li=li.parentNode.parentNode;
+if(li)li.classList.add('open');
+if(wide.matches){var y=a.offsetTop;if(y<box.scrollTop+8||y>box.scrollTop+box.clientHeight-48)box.scrollTop=Math.max(0,y-box.clientHeight/2)}}
+addEventListener('scroll',function(){if(!wait){wait=true;requestAnimationFrame(spy)}},{passive:true});
+box.addEventListener('click',function(e){if(e.target.closest('a')&&!wide.matches)box.open=false});
+spy()})();
+</script></body></html>
