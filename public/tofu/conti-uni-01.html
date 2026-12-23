@@ -126,6 +126,10 @@ table.shots td:last-child{width:9.5em;font-size:13.5px;color:var(--mute)}
 .clip .ct b{color:var(--ink);margin-right:7px}
 .clip .row{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:14px}
 @media (max-width:720px){.clips{grid-template-columns:minmax(0,1fr)}.clip,.clip.n1,.clip.n2,.clip .shot{grid-column:auto}.clip .row{grid-template-columns:minmax(0,1fr)}.frs{grid-template-columns:repeat(min(var(--k),2),minmax(0,1fr))}}
+.photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 14px;margin:20px 0 30px}
+@media (max-width:720px){.photos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.photos a.fr{display:block}
+.shot img{display:block;width:100%;height:auto}
 .shot{margin:0}
 .shot .fr{position:relative;border-radius:12px;overflow:hidden;line-height:0;box-shadow:0 0 0 1px rgba(20,38,43,.12),0 8px 18px -10px rgba(20,38,43,.4)}
 .shot svg{display:block;width:100%;height:auto}
@@ -439,7 +443,7 @@ a.card.main:hover,a.card.main:focus-visible{border-color:#d9a514;box-shadow:0 14
 <li><strong>고친 뒤 다시 검사:</strong> 새로 연 눈에 6~28번을 다시 맡겼다. 규칙을 어긴 컷은 없다고 했다. 12번 사진을 따로 만드는 것, 식당에서 둘을 붙이는 것, 21번의 가방, 22번의 창문을 더 고쳤고, 이 부분은 그림만 보고 확인했다.</li>
 <li><strong>남은 약점:</strong> 밀고 튀어나오는 장면이 빠져서 잔잔하다. 줄거리를 읽은 쪽은 10~15번에서 지루해질 수 있다고 했다. 14번은 13번의 귀를 가까이 보여 줄 뿐이고, 24~27번은 6~11번과 같은 구도를 일부러 되풀이한다.</li>
 <li><strong>확인하지 못한 것:</strong> 모델이 이 동작들을 자연스럽게 만드는지는 영상을 봐야 안다.</li>
-</ul><p class="src">원본 <code>tofu-world/docs/tofu-uni/episodes/01_월요일출근.md</code> · 페이지 생성 2026-12-23 11:05. 내용은 원본 마크다운을 고친 뒤 <code>tools/build_site.py</code>로 다시 만듭니다.</p></article></main><script>
+</ul><p class="src">원본 <code>tofu-world/docs/tofu-uni/episodes/01_월요일출근.md</code> · 페이지 생성 2026-12-23 16:12. 내용은 원본 마크다운을 고친 뒤 <code>tools/build_site.py</code>로 다시 만듭니다.</p></article></main><script>
 document.addEventListener('click',function(e){var b=e.target.closest('.copy');if(!b)return;
 var t=b.parentNode.querySelector('pre').innerText.replace(/\n$/,'');
 function ok(){b.textContent='복사됨';b.classList.add('done');setTimeout(function(){b.textContent='복사';b.classList.remove('done')},1400)}

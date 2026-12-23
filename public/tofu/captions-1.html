@@ -126,6 +126,10 @@ table.shots td:last-child{width:9.5em;font-size:13.5px;color:var(--mute)}
 .clip .ct b{color:var(--ink);margin-right:7px}
 .clip .row{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:14px}
 @media (max-width:720px){.clips{grid-template-columns:minmax(0,1fr)}.clip,.clip.n1,.clip.n2,.clip .shot{grid-column:auto}.clip .row{grid-template-columns:minmax(0,1fr)}.frs{grid-template-columns:repeat(min(var(--k),2),minmax(0,1fr))}}
+.photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 14px;margin:20px 0 30px}
+@media (max-width:720px){.photos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.photos a.fr{display:block}
+.shot img{display:block;width:100%;height:auto}
 .shot{margin:0}
 .shot .fr{position:relative;border-radius:12px;overflow:hidden;line-height:0;box-shadow:0 0 0 1px rgba(20,38,43,.12),0 8px 18px -10px rgba(20,38,43,.4)}
 .shot svg{display:block;width:100%;height:auto}
@@ -171,7 +175,7 @@ a.card.main:hover,a.card.main:focus-visible{border-color:#d9a514;box-shadow:0 14
 <nav class="sub" aria-label="업로드 문서"><div class="in"><a href="/tofu/captions-12.html">12월 제목·캡션</a><a href="/tofu/captions-1.html" class=on aria-current=page>1월 제목·캡션 · 보류</a><a href="/tofu/upload.html">업로드 가이드</a></div></nav>
 <main class="wrap"><article class="doc"><p class="crumb"><a href="/tofu/">TOFU WORLD</a><span>›</span>업로드</p><h1 id="제작게시-보류">제작·게시 보류</h1>
 <p>콘티와 캡션은 로컬 초안으로만 보관합니다. 현재 제작 대상도, 예약된 콘텐츠도 아닙니다.</p>
-<p><a href="guide.html">제작 기준</a> · <a href="history.html">확인된 공개 이력</a></p><p class="src">원본 <code>tofu-world/docs/travel/1월_제목캡션.md</code> · 페이지 생성 2026-12-23 11:05. 내용은 원본 마크다운을 고친 뒤 <code>tools/build_site.py</code>로 다시 만듭니다.</p></article></main><script>
+<p><a href="guide.html">제작 기준</a> · <a href="history.html">확인된 공개 이력</a></p><p class="src">원본 <code>tofu-world/docs/travel/1월_제목캡션.md</code> · 페이지 생성 2026-12-23 16:12. 내용은 원본 마크다운을 고친 뒤 <code>tools/build_site.py</code>로 다시 만듭니다.</p></article></main><script>
 document.addEventListener('click',function(e){var b=e.target.closest('.copy');if(!b)return;
 var t=b.parentNode.querySelector('pre').innerText.replace(/\n$/,'');
 function ok(){b.textContent='복사됨';b.classList.add('done');setTimeout(function(){b.textContent='복사';b.classList.remove('done')},1400)}

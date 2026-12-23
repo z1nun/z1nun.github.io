@@ -126,6 +126,10 @@ table.shots td:last-child{width:9.5em;font-size:13.5px;color:var(--mute)}
 .clip .ct b{color:var(--ink);margin-right:7px}
 .clip .row{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:14px}
 @media (max-width:720px){.clips{grid-template-columns:minmax(0,1fr)}.clip,.clip.n1,.clip.n2,.clip .shot{grid-column:auto}.clip .row{grid-template-columns:minmax(0,1fr)}.frs{grid-template-columns:repeat(min(var(--k),2),minmax(0,1fr))}}
+.photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 14px;margin:20px 0 30px}
+@media (max-width:720px){.photos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.photos a.fr{display:block}
+.shot img{display:block;width:100%;height:auto}
 .shot{margin:0}
 .shot .fr{position:relative;border-radius:12px;overflow:hidden;line-height:0;box-shadow:0 0 0 1px rgba(20,38,43,.12),0 8px 18px -10px rgba(20,38,43,.4)}
 .shot svg{display:block;width:100%;height:auto}
@@ -1486,7 +1490,7 @@ One continuous shot with no cuts. No text, no music, no voices. Sound: the paper
 <td>비 오는 정류장 지붕 아래에서 버스가 오는 쪽을 봄</td>
 </tr>
 </tbody>
-</table></div><p class="src">원본 <code>tofu-world/DAILY_GUIDE.md</code> · 페이지 생성 2026-12-23 11:05. 내용은 원본 마크다운을 고친 뒤 <code>tools/build_site.py</code>로 다시 만듭니다.</p></article></main><script>
+</table></div><p class="src">원본 <code>tofu-world/DAILY_GUIDE.md</code> · 페이지 생성 2026-12-23 16:12. 내용은 원본 마크다운을 고친 뒤 <code>tools/build_site.py</code>로 다시 만듭니다.</p></article></main><script>
 document.addEventListener('click',function(e){var b=e.target.closest('.copy');if(!b)return;
 var t=b.parentNode.querySelector('pre').innerText.replace(/\n$/,'');
 function ok(){b.textContent='복사됨';b.classList.add('done');setTimeout(function(){b.textContent='복사';b.classList.remove('done')},1400)}

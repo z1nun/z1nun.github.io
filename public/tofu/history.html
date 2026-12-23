@@ -126,6 +126,10 @@ table.shots td:last-child{width:9.5em;font-size:13.5px;color:var(--mute)}
 .clip .ct b{color:var(--ink);margin-right:7px}
 .clip .row{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:14px}
 @media (max-width:720px){.clips{grid-template-columns:minmax(0,1fr)}.clip,.clip.n1,.clip.n2,.clip .shot{grid-column:auto}.clip .row{grid-template-columns:minmax(0,1fr)}.frs{grid-template-columns:repeat(min(var(--k),2),minmax(0,1fr))}}
+.photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 14px;margin:20px 0 30px}
+@media (max-width:720px){.photos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.photos a.fr{display:block}
+.shot img{display:block;width:100%;height:auto}
 .shot{margin:0}
 .shot .fr{position:relative;border-radius:12px;overflow:hidden;line-height:0;box-shadow:0 0 0 1px rgba(20,38,43,.12),0 8px 18px -10px rgba(20,38,43,.4)}
 .shot svg{display:block;width:100%;height:auto}
@@ -238,7 +242,7 @@ a.card.main:hover,a.card.main:focus-visible{border-color:#d9a514;box-shadow:0 14
 <li><strong>브랜드는 여행보다 넓게:</strong> TOFU WORLD는 두부가 상상하는 모든 것이 현실이 되는 공간. 여행편을 없애지 않는다. ASMR·일상·스크립트 있는 초능력 이야기는 별도로 실험할 수 있다.</li>
 </ul>
 <h2 id="다음-연속편-기획-중-아직-제작공개하지-않음">다음 연속편 · 기획 중, 아직 제작·공개하지 않음</h2>
-<p>원소·마법 카드와 시각적인 힘을 예시로 삼아, 두부가 해결하는 사건이 <strong>쇼츠마다 앞으로 움직이고 롱폼에서 하나의 이야기</strong>가 되도록 설계한다. 카드 이름이나 레퍼런스 작품의 설정을 그대로 복제하지 않는다. 세계관과 카드 목록은 아직 확정하지 않았다. 30분은 검수된 챕터가 자연스럽게 쌓일 때의 목표이고, 짧은 클립을 억지로 늘리는 목표가 아니다. 먼저 한 사건을 스틸과 소리로 검수하고, 승인 후 어려운 짧은 샷만 Higgsfield에서 비교한다.</p><p class="src">원본 <code>tofu-world/PRODUCTION_HISTORY.md</code> · 페이지 생성 2026-12-23 11:05. 내용은 원본 마크다운을 고친 뒤 <code>tools/build_site.py</code>로 다시 만듭니다.</p></article></main><script>
+<p>원소·마법 카드와 시각적인 힘을 예시로 삼아, 두부가 해결하는 사건이 <strong>쇼츠마다 앞으로 움직이고 롱폼에서 하나의 이야기</strong>가 되도록 설계한다. 카드 이름이나 레퍼런스 작품의 설정을 그대로 복제하지 않는다. 세계관과 카드 목록은 아직 확정하지 않았다. 30분은 검수된 챕터가 자연스럽게 쌓일 때의 목표이고, 짧은 클립을 억지로 늘리는 목표가 아니다. 먼저 한 사건을 스틸과 소리로 검수하고, 승인 후 어려운 짧은 샷만 Higgsfield에서 비교한다.</p><p class="src">원본 <code>tofu-world/PRODUCTION_HISTORY.md</code> · 페이지 생성 2026-12-23 16:12. 내용은 원본 마크다운을 고친 뒤 <code>tools/build_site.py</code>로 다시 만듭니다.</p></article></main><script>
 document.addEventListener('click',function(e){var b=e.target.closest('.copy');if(!b)return;
 var t=b.parentNode.querySelector('pre').innerText.replace(/\n$/,'');
 function ok(){b.textContent='복사됨';b.classList.add('done');setTimeout(function(){b.textContent='복사';b.classList.remove('done')},1400)}

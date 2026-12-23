@@ -126,6 +126,10 @@ table.shots td:last-child{width:9.5em;font-size:13.5px;color:var(--mute)}
 .clip .ct b{color:var(--ink);margin-right:7px}
 .clip .row{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:14px}
 @media (max-width:720px){.clips{grid-template-columns:minmax(0,1fr)}.clip,.clip.n1,.clip.n2,.clip .shot{grid-column:auto}.clip .row{grid-template-columns:minmax(0,1fr)}.frs{grid-template-columns:repeat(min(var(--k),2),minmax(0,1fr))}}
+.photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 14px;margin:20px 0 30px}
+@media (max-width:720px){.photos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.photos a.fr{display:block}
+.shot img{display:block;width:100%;height:auto}
 .shot{margin:0}
 .shot .fr{position:relative;border-radius:12px;overflow:hidden;line-height:0;box-shadow:0 0 0 1px rgba(20,38,43,.12),0 8px 18px -10px rgba(20,38,43,.4)}
 .shot svg{display:block;width:100%;height:auto}
@@ -425,7 +429,7 @@ a.card.main:hover,a.card.main:focus-visible{border-color:#d9a514;box-shadow:0 14
 <li><strong>다시 만들기</strong> — <code>python3 tofu-world/tools/build_site.py</code>를 돌리면 <code>../plan/public/tofu/</code>에 페이지가 생깁니다. 새 달의 <code>docs/travel/N월_제목캡션.md</code>와 <code>logs/YYYY-MM.md</code>는 자동으로 추가됩니다.</li>
 <li><strong>로컬 검수</strong> — <code>python3 tofu-world/tools/build_site.py --out &lt;검수폴더&gt;</code>로 분리해서 확인합니다. plan 레포에 이미 있는 편집이나 공개 사이트는 승인 없이 덮어쓰거나 배포하지 않습니다. 보류 문서는 웹에서 공지만 보이고 카피는 로컬에 남습니다.</li>
 </ul>
-<p>두부는 별도의 캐릭터 브랜드로 운영합니다. YouTube, Instagram, TikTok 채널 이름은 모두 <strong>TOFU WORLD</strong>입니다(2026-12-06).</p><p class="src">원본 <code>tofu-world/README.md</code> · 페이지 생성 2026-12-23 11:05. 내용은 원본 마크다운을 고친 뒤 <code>tools/build_site.py</code>로 다시 만듭니다.</p></article></main><script>
+<p>두부는 별도의 캐릭터 브랜드로 운영합니다. YouTube, Instagram, TikTok 채널 이름은 모두 <strong>TOFU WORLD</strong>입니다(2026-12-06).</p><p class="src">원본 <code>tofu-world/README.md</code> · 페이지 생성 2026-12-23 16:12. 내용은 원본 마크다운을 고친 뒤 <code>tools/build_site.py</code>로 다시 만듭니다.</p></article></main><script>
 document.addEventListener('click',function(e){var b=e.target.closest('.copy');if(!b)return;
 var t=b.parentNode.querySelector('pre').innerText.replace(/\n$/,'');
 function ok(){b.textContent='복사됨';b.classList.add('done');setTimeout(function(){b.textContent='복사';b.classList.remove('done')},1400)}

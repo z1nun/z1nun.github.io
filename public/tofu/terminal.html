@@ -126,6 +126,10 @@ table.shots td:last-child{width:9.5em;font-size:13.5px;color:var(--mute)}
 .clip .ct b{color:var(--ink);margin-right:7px}
 .clip .row{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:14px}
 @media (max-width:720px){.clips{grid-template-columns:minmax(0,1fr)}.clip,.clip.n1,.clip.n2,.clip .shot{grid-column:auto}.clip .row{grid-template-columns:minmax(0,1fr)}.frs{grid-template-columns:repeat(min(var(--k),2),minmax(0,1fr))}}
+.photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 14px;margin:20px 0 30px}
+@media (max-width:720px){.photos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.photos a.fr{display:block}
+.shot img{display:block;width:100%;height:auto}
 .shot{margin:0}
 .shot .fr{position:relative;border-radius:12px;overflow:hidden;line-height:0;box-shadow:0 0 0 1px rgba(20,38,43,.12),0 8px 18px -10px rgba(20,38,43,.4)}
 .shot svg{display:block;width:100%;height:auto}
@@ -218,7 +222,7 @@ higgsfield generate cost magi_2 --prompt &quot;One short locked-off studio shot.
 <li>두부의 두 눈·주둥이·털 비율과 소품의 전후 상태가 이어지는가? 9그리드, 손·발 변형, 갑작스러운 두발 보행이 없는가?</li>
 <li>컷 전후 한 프레임씩, 특히 EP019처럼 10~12초·15~16초에 짧은 인서트나 오디오 튐이 없는가?</li>
 <li>게시용 파일·썸네일·영문 캡션·AI 표시는 원본과 구분했는가? 여행편의 상단 <code>DAY NN · CITY</code>는 필요한 버전에서만, 하단 중앙 설명 자막은 넣지 않는다.</li>
-</ul><p class="src">원본 <code>tofu-world/HIGGSFIELD_TERMINAL.md</code> · 페이지 생성 2026-12-23 11:05. 내용은 원본 마크다운을 고친 뒤 <code>tools/build_site.py</code>로 다시 만듭니다.</p></article></main><script>
+</ul><p class="src">원본 <code>tofu-world/HIGGSFIELD_TERMINAL.md</code> · 페이지 생성 2026-12-23 16:12. 내용은 원본 마크다운을 고친 뒤 <code>tools/build_site.py</code>로 다시 만듭니다.</p></article></main><script>
 document.addEventListener('click',function(e){var b=e.target.closest('.copy');if(!b)return;
 var t=b.parentNode.querySelector('pre').innerText.replace(/\n$/,'');
 function ok(){b.textContent='복사됨';b.classList.add('done');setTimeout(function(){b.textContent='복사';b.classList.remove('done')},1400)}
